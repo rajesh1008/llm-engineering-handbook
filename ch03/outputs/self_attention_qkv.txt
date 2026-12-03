@@ -1,0 +1,19 @@
+# ch03 self_attention_qkv.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+input (2, 6, 16) -> output (2, 6, 8) | weights (2, 6, 6)
+rows of the weight matrix sum to 1: True
+parameters: 384 (3 matrices of 16 x 8)
+matches F.scaled_dot_product_attention: True
+
+score spread and softmax saturation for random q, k (64 keys, 200 queries):
+  d_k | std(q.k) | max weight | max weight | softmax Jacobian | softmax Jacobian
+      |          |   unscaled |     scaled |   norm, unscaled |     norm, scaled
+    4 |     2.03 |      0.272 |      0.104 |           0.2577 |           0.1795
+   16 |     3.94 |      0.600 |      0.109 |           0.2837 |           0.1833
+   64 |     7.94 |      0.786 |      0.107 |           0.2165 |           0.1838
+  256 |    16.01 |      0.872 |      0.105 |           0.1505 |           0.1835
+ 1024 |    32.10 |      0.947 |      0.106 |           0.0705 |           0.1836
+
+score(i attends to j) != score(j attends to i):
+  token 0 -> token 3: -1.230   token 3 -> token 0: +1.266

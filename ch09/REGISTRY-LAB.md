@@ -1,0 +1,2 @@
+# Section 9.6
+Run `python ch09/registry_lab.py` from the repository root, and `python -m pytest -q tests/test_ch09_registry.py`. The executed backend is a lexical surrogate, not an LLM. The protected split hashes and item-level outcomes are saved in outputs/registry_lab.json. For an actual local model experiment replace the scorer with the label-scoring path from prompt_lab.py; the real model experiment remains outstanding. No runtime credentials required.

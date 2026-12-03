@@ -1,0 +1,38 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "acl_temporal_deletion_audit": {
+    "unfiltered_top4": [
+      "POL-100",
+      "EXC-01",
+      "END-E4",
+      "POL-100-OLD"
+    ],
+    "unfiltered_forbidden_leaks": [
+      "POL-100-OLD"
+    ],
+    "authorised_graphrag_bundle": [
+      "POL-100",
+      "END-E4",
+      "EXC-01"
+    ],
+    "authorised_forbidden_leaks": [],
+    "all_required_clauses_retrieved": true
+  },
+  "colbert_vs_single_vector": {
+    "single_vector_top1_acc": 0.0,
+    "colbert_maxsim_top1_acc": 0.908
+  },
+  "vector_index_memory_1m_1536d": {
+    "n_vectors": 1000000,
+    "dim": 1536,
+    "flat_fp32_gb": 5.722,
+    "hnsw_fp32_gb": 5.96,
+    "hnsw_fp16_gb": 3.099,
+    "ivf_pq8_gb": 0.067,
+    "pq_compression_ratio": 85.3
+  }
+}

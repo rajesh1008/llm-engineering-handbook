@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker></defs>
+  <text x="450" y="30" text-anchor="middle" font-size="20" font-weight="bold" fill="#0b4f8a">Prefix caching: chained block hashes reward stable content first</text>
+  <text x="20" y="70" font-size="15" font-weight="bold" fill="#2e7d32">Layout A: stable first (system, tools, policy) then the changing parts</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="20" y="85" width="120" height="44" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="80" y="104">block 1</text><text x="80" y="120">system</text>
+    <rect x="150" y="85" width="120" height="44" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="210" y="104">block 2</text><text x="210" y="120">tools</text>
+    <rect x="280" y="85" width="120" height="44" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="340" y="104">block 3</text><text x="340" y="120">policy</text>
+    <rect x="410" y="85" width="120" height="44" rx="6" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="470" y="104">block 4</text><text x="470" y="120">policy</text>
+    <rect x="540" y="85" width="120" height="44" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><text x="600" y="104">block 5</text><text x="600" y="120">timestamp</text>
+    <rect x="670" y="85" width="210" height="44" rx="6" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><text x="775" y="104">blocks 6+</text><text x="775" y="120">claim note, question</text>
+  </g>
+  <text x="20" y="152" font-size="13" fill="#2e7d32">Cache hit on blocks 1-4 for every request: measured 82% of blocks reused across 8 requests (Listing 9.8)</text>
+  <text x="20" y="200" font-size="15" font-weight="bold" fill="#c62828">Layout B: timestamp first, same content otherwise</text>
+  <g font-size="12" text-anchor="middle">
+    <rect x="20" y="215" width="120" height="44" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2"/><text x="80" y="234">block 1</text><text x="80" y="250">timestamp</text>
+    <rect x="150" y="215" width="120" height="44" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2"/><text x="210" y="234">block 2</text><text x="210" y="250">system</text>
+    <rect x="280" y="215" width="120" height="44" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2"/><text x="340" y="234">block 3</text><text x="340" y="250">tools</text>
+    <rect x="410" y="215" width="120" height="44" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2"/><text x="470" y="234">block 4</text><text x="470" y="250">policy</text>
+    <rect x="540" y="215" width="340" height="44" rx="6" fill="#fdecea" stroke="#c62828" stroke-width="2"/><text x="710" y="234">every later block</text><text x="710" y="250">different hash, because the parent hash differs</text>
+  </g>
+  <text x="20" y="282" font-size="13" fill="#c62828">One changed early token makes every later hash differ: measured 3% of blocks reused</text>
+  <rect x="20" y="305" width="860" height="105" rx="10" fill="#e8f1fb" stroke="#1565c0" stroke-width="2"/>
+  <text x="40" y="332" font-size="14" font-weight="bold" fill="#1565c0">Hash of block i</text>
+  <text x="40" y="356" font-size="13" fill="#1b1b1b">h(i) = SHA-256( h(i-1)  ||  tokens of block i  ||  extra: adapter id, image hashes, tenant cache salt )</text>
+  <text x="40" y="380" font-size="13" fill="#1b1b1b">Only full blocks are cached. A different salt per tenant gives 0 shared blocks by design, which also closes the</text>
+  <text x="40" y="398" font-size="13" fill="#1b1b1b">cross-tenant timing side channel that a globally shared cache opens (Gu et al., 2025).</text>
+</svg>

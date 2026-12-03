@@ -1,0 +1,14 @@
+test_all_review (test_routing_lab.RoutingTests.test_all_review) ... ok
+test_disjoint (test_routing_lab.RoutingTests.test_disjoint) ... ok
+test_duplicate (test_routing_lab.RoutingTests.test_duplicate) ... ok
+test_gate (test_routing_lab.RoutingTests.test_gate) ... ok
+test_high_risk (test_routing_lab.RoutingTests.test_high_risk) ... ok
+test_no_feasible (test_routing_lab.RoutingTests.test_no_feasible) ... ok
+test_restricted (test_routing_lab.RoutingTests.test_restricted) ... ok
+test_threshold (test_routing_lab.RoutingTests.test_threshold) ... ok
+test_totals (test_routing_lab.RoutingTests.test_totals) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK

@@ -1,0 +1,12 @@
+# ch06 mtp.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. kgpt d=192, 4 layers, 600 steps of 16 x 128 tokens, peak lr 3e-3, same data order
+                      objective | extra params | ms/step | val loss t+1 | acc t+1 | val loss t+2 | acc t+2
+                next token only |            0 |     162 |        5.502 |   17.3% |            - |       -
+   next token + 0.3 x MTP (D=1) |      480,192 |     231 |        5.475 |   17.5% |        5.476 |   17.5%
+   next token + 1.0 x MTP (D=1) |      480,192 |     292 |        5.428 |   17.9% |        5.369 |   18.5%
+
+2. Self-speculative greedy decoding with the MTP head as the draft (16 validation prompts, 48 new tokens)
+   lambda 0.3: draft accepted 78% of the time; 1.77 tokens per main-model pass (1.00 without drafts)
+   lambda 1.0: draft accepted 71% of the time; 1.71 tokens per main-model pass (1.00 without drafts)

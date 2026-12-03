@@ -1,0 +1,1 @@
+Run `python alignment_lab.py` with Python and CPU PyTorch. Tested with PyTorch 2.10.0+cpu; no downloads. Outputs are synthetic paired-feature results, not VLM or OCR benchmarks. The generated fixtures have no customer data. Real OCR/OCR-free and GPU experiments remain pending.

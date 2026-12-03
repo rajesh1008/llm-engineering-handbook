@@ -1,0 +1,8 @@
+# ch04 ffn_seeds.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+same setup as feed_forward.py (400 steps, 6 layers, d=192, parameter-matched), seeds 0, 1, 2
+        feed-forward |  seed 0 |  seed 1 |  seed 2 |    mean |  spread
+    GELU, 2 matrices |  1.8813 |  1.8853 |  1.8980 |  1.8882 |  0.0167
+    ReLU, 2 matrices |  1.7358 |  1.7363 |  1.7335 |  1.7352 |  0.0029
+  SwiGLU, 3 matrices |  1.7019 |  1.7133 |  1.7017 |  1.7056 |  0.0116

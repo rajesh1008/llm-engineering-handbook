@@ -1,0 +1,13 @@
+test_chunk (__main__.Tests.test_chunk) ... ok
+test_convolution (__main__.Tests.test_convolution) ... ok
+test_invalid (__main__.Tests.test_invalid) ... ok
+test_recall (__main__.Tests.test_recall) ... ok
+test_reset (__main__.Tests.test_reset) ... ok
+test_scan_nonzero_state (__main__.Tests.test_scan_nonzero_state) ... ok
+test_small_rate (__main__.Tests.test_small_rate) ... ok
+test_zero_rate (__main__.Tests.test_zero_rate) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.468s
+
+OK

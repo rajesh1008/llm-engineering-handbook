@@ -1,0 +1,44 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "mps",
+  "dtype": "torch.bfloat16",
+  "benchmarks": [
+    {
+      "batch_size": 1,
+      "prompt_len": 256,
+      "decode_tokens": 32,
+      "ttft_ms": 56.38,
+      "tpot_ms": 15.29,
+      "decode_throughput_tok_s": 65.4,
+      "mps_allocated_mb": 963.8
+    },
+    {
+      "batch_size": 4,
+      "prompt_len": 256,
+      "decode_tokens": 32,
+      "ttft_ms": 262.99,
+      "tpot_ms": 17.63,
+      "decode_throughput_tok_s": 226.9,
+      "mps_allocated_mb": 975.4
+    },
+    {
+      "batch_size": 8,
+      "prompt_len": 256,
+      "decode_tokens": 32,
+      "ttft_ms": 303.75,
+      "tpot_ms": 17.89,
+      "decode_throughput_tok_s": 447.2,
+      "mps_allocated_mb": 989.6
+    },
+    {
+      "batch_size": 16,
+      "prompt_len": 256,
+      "decode_tokens": 32,
+      "ttft_ms": 524.76,
+      "tpot_ms": 32.68,
+      "decode_throughput_tok_s": 489.6,
+      "mps_allocated_mb": 1028.9
+    }
+  ]
+}

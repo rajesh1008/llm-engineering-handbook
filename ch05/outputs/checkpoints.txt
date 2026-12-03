@@ -1,0 +1,38 @@
+# ch05 checkpoints.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+trained a 4,999,424-parameter GQA model for 80 steps (23 s); val loss 6.7639
+
+1. Writing the weights
+   torch.save(state_dict)                 ok     20.01 MB
+   torch.save(model) (pickles the class)  ok     20.02 MB
+   safetensors save_file(state_dict)      FAILS RuntimeError: Some tensors share memory, this will lead to duplicate memory on disk and potential differences when loading t
+   safetensors save_model(model)          ok     20.00 MB
+   resume checkpoint (weights + AdamW moments + step + RNG)  60.05 MB: 4,999,424 weights, 9,998,848 optimizer values
+
+2. Reading them back
+   torch.load(state_dict file)                    ok    OrderedDict, 9 ms
+   torch.load(pickled model)                      FAILS UnpicklingError: Weights only load failed. This file can still be loaded, to do so you have two options, do those steps only if
+   torch.load(pickled model, weights_only=False)  ok    GPT, 8 ms
+   safetensors load_file                          ok    dict, 1 ms
+   keys in sf_model: 38 (state_dict has 39; missing: ['tok.weight'])
+
+3. A checkpoint saved from a wrapped model ('module.' prefix, as DistributedDataParallel writes)
+   strict=False: no exception | missing 39 keys | unexpected 39 keys | val loss 9.0565
+   strict=True : RuntimeError: Error(s) in loading state_dict for GPT: / Missing key(s) in state_dict: "tok.weight", "blocks.0.n1.weight", "blocks.0.attn.q.weight", "blocks.0.attn.k.w
+   prefix stripped, strict=True: val loss 6.7639
+
+4. Exported to kestrel-tiny/: config.json, generation_config.json, model.safetensors (20.00 MB), tokenizer.json (0.55 MB), tokenizer_config.json
+   with max_shard_size='8MB': model-00001-of-00003.safetensors, model-00002-of-00003.safetensors, model-00003-of-00003.safetensors, model.safetensors.index.json
+   index maps 38 tensors to 3 files; reloaded sharded copy equal = True
+   reloaded with AutoModelForCausalLM as LlamaForCausalLM: max |logit diff| over 257 tokens 0.00e+00
+   30 greedy tokens, our loop vs library generate: identical = True
+   config.json says: model_type=llama, tie_word_embeddings=True, num_key_value_heads=2
+
+5. Storing in bfloat16
+   file 10.00 MB (float32 20.00 MB) | val loss 6.7639 -> 6.7639 | KL 2.76e-06 nats/token
+
+6. Integrity
+   sha256(model.safetensors) = 6b0c0a9854a8d981...
+   truncated copy: sha256 6c7e37493c64c0f0... (differs: True)
+   load_file(truncated): SafetensorError: Error while deserializing header: incomplete metadata, file not fully covered

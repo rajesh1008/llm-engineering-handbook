@@ -1,0 +1,33 @@
+# ch03 causal_mask.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+mask for 5 tokens (1 = blocked):
+tensor([[0, 1, 1, 1, 1],
+        [0, 0, 1, 1, 1],
+        [0, 0, 0, 1, 1],
+        [0, 0, 0, 0, 1],
+        [0, 0, 0, 0, 0]], dtype=torch.int32)
+
+causal attention weights (row i may only look at columns 0..i):
+  1.000 0.000 0.000 0.000 0.000
+  0.501 0.499 0.000 0.000 0.000
+  0.323 0.376 0.301 0.000 0.000
+  0.267 0.202 0.300 0.231 0.000
+  0.208 0.227 0.222 0.162 0.181
+
+-inf masking equals zero-and-renormalise: True
+causal=True : change in outputs at positions 0-4 after editing token 4: 0.0000 0.0000 0.0000 0.0000 0.3374
+causal=False: change in outputs at positions 0-4 after editing token 4: 1.0225 0.5229 0.6958 2.1444 0.3374
+
+left-padded batch, real-token outputs match unpadded run: True
+pad query rows are entirely -inf, softmax gives: [nan, nan, nan] ...
+NaN has leaked into the pad positions' outputs: True
+after the fix: any NaN? False | real tokens still match: True
+
+train mode, dropout 0.5, row 4 on three forward passes:
+  0.000 0.000 0.000 0.000 0.000 | row sum 0.000
+  0.000 0.000 0.000 0.000 0.362 | row sum 0.362
+  0.000 0.000 0.445 0.324 0.362 | row sum 1.130
+  surviving weights are scaled by 1/(1-p) = 2, so rows no longer sum to 1
+eval mode, row 4:             0.208 0.227 0.222 0.162 0.181
+built-in is_causal=True matches: True

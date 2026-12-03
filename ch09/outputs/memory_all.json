@@ -1,0 +1,75 @@
+{
+ "cost": {
+  "u": 38.225806451612904,
+  "s": 19,
+  "state_tokens": 43,
+  "totals": {
+   "full history": 20672,
+   "window (last 6 turns)": 7334,
+   "state only": 1984,
+   "state + window": 8710
+  }
+ },
+ "recall": {
+  "T=8|full history": {
+   "acc": 0.75,
+   "acc_corrected": 0.7,
+   "tokens": 305.125
+  },
+  "T=8|window (last 6 turns)": {
+   "acc": 0.625,
+   "acc_corrected": 0.95,
+   "tokens": 272.125
+  },
+  "T=8|state only": {
+   "acc": 1.0,
+   "acc_corrected": 1.0,
+   "tokens": 94.0
+  },
+  "T=8|state + window": {
+   "acc": 0.95,
+   "acc_corrected": 0.9,
+   "tokens": 320.125
+  },
+  "T=16|full history": {
+   "acc": 0.65,
+   "acc_corrected": 0.55,
+   "tokens": 636.475
+  },
+  "T=16|window (last 6 turns)": {
+   "acc": 0.0,
+   "acc_corrected": 0.0,
+   "tokens": 300.95
+  },
+  "T=16|state only": {
+   "acc": 1.0,
+   "acc_corrected": 1.0,
+   "tokens": 94.0
+  },
+  "T=16|state + window": {
+   "acc": 0.8,
+   "acc_corrected": 0.8,
+   "tokens": 348.95
+  },
+  "T=32|full history": {
+   "acc": 0.475,
+   "acc_corrected": 0.35,
+   "tokens": 1291.35
+  },
+  "T=32|window (last 6 turns)": {
+   "acc": 0.0,
+   "acc_corrected": 0.0,
+   "tokens": 295.325
+  },
+  "T=32|state only": {
+   "acc": 1.0,
+   "acc_corrected": 1.0,
+   "tokens": 94.5
+  },
+  "T=32|state + window": {
+   "acc": 0.75,
+   "acc_corrected": 0.7,
+   "tokens": 343.825
+  }
+ }
+}

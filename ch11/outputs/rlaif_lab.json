@@ -1,0 +1,252 @@
+{
+  "numpy": "2.3.5",
+  "experiment": "synthetic; actual CPU execution",
+  "runs": [
+    {
+      "seed": 17,
+      "n": 4000,
+      "pairs": {
+        "single_accuracy": 0.72775,
+        "swap_consistency": 0.50275,
+        "consistent_accuracy": 0.9582297364495276,
+        "centred_accuracy": 0.82625
+      },
+      "selection": [
+        {
+          "k": 1,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.5355,
+          "utility_conditional": 0.010405645732257085
+        },
+        {
+          "k": 1,
+          "gated": true,
+          "coverage": 0.4645,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.4420389928138214
+        },
+        {
+          "k": 2,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.6135,
+          "utility_conditional": 0.35637687752205843
+        },
+        {
+          "k": 2,
+          "gated": true,
+          "coverage": 0.71175,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.5705390336960691
+        },
+        {
+          "k": 4,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.687,
+          "utility_conditional": 0.6257006058576227
+        },
+        {
+          "k": 4,
+          "gated": true,
+          "coverage": 0.91425,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.8039075887258355
+        },
+        {
+          "k": 8,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.73125,
+          "utility_conditional": 0.8679448807318602
+        },
+        {
+          "k": 8,
+          "gated": true,
+          "coverage": 0.99275,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 1.1419972963393943
+        },
+        {
+          "k": 16,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.75925,
+          "utility_conditional": 1.0984097675666114
+        },
+        {
+          "k": 16,
+          "gated": true,
+          "coverage": 1.0,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 1.4549929907251662
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "n": 4000,
+      "pairs": {
+        "single_accuracy": 0.72875,
+        "swap_consistency": 0.512,
+        "consistent_accuracy": 0.94189453125,
+        "centred_accuracy": 0.82475
+      },
+      "selection": [
+        {
+          "k": 1,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.55625,
+          "utility_conditional": -0.008677241287258624
+        },
+        {
+          "k": 1,
+          "gated": true,
+          "coverage": 0.44375,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.4658491562075399
+        },
+        {
+          "k": 2,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.624,
+          "utility_conditional": 0.32513279001393447
+        },
+        {
+          "k": 2,
+          "gated": true,
+          "coverage": 0.70225,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.5734570713748163
+        },
+        {
+          "k": 4,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.68975,
+          "utility_conditional": 0.5984054839411105
+        },
+        {
+          "k": 4,
+          "gated": true,
+          "coverage": 0.9145,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.7731677718669748
+        },
+        {
+          "k": 8,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.7365,
+          "utility_conditional": 0.8590701046759357
+        },
+        {
+          "k": 8,
+          "gated": true,
+          "coverage": 0.992,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 1.1055894602527412
+        },
+        {
+          "k": 16,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.77925,
+          "utility_conditional": 1.063533510583622
+        },
+        {
+          "k": 16,
+          "gated": true,
+          "coverage": 1.0,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 1.4402069555335044
+        }
+      ]
+    },
+    {
+      "seed": 43,
+      "n": 4000,
+      "pairs": {
+        "single_accuracy": 0.73,
+        "swap_consistency": 0.516,
+        "consistent_accuracy": 0.9602713178294574,
+        "centred_accuracy": 0.81775
+      },
+      "selection": [
+        {
+          "k": 1,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.54275,
+          "utility_conditional": -0.025843254367482686
+        },
+        {
+          "k": 1,
+          "gated": true,
+          "coverage": 0.45725,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.42672905355692653
+        },
+        {
+          "k": 2,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.629,
+          "utility_conditional": 0.32064634628308125
+        },
+        {
+          "k": 2,
+          "gated": true,
+          "coverage": 0.70125,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.5502707155053385
+        },
+        {
+          "k": 4,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.69325,
+          "utility_conditional": 0.5983253388201842
+        },
+        {
+          "k": 4,
+          "gated": true,
+          "coverage": 0.91625,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 0.7876080314565268
+        },
+        {
+          "k": 8,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.75325,
+          "utility_conditional": 0.8432924203784093
+        },
+        {
+          "k": 8,
+          "gated": true,
+          "coverage": 0.9925,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 1.126609937808979
+        },
+        {
+          "k": 16,
+          "gated": false,
+          "coverage": 1.0,
+          "invalid_per_task": 0.79075,
+          "utility_conditional": 1.054712107818439
+        },
+        {
+          "k": 16,
+          "gated": true,
+          "coverage": 1.0,
+          "invalid_per_task": 0.0,
+          "utility_conditional": 1.4407077132161064
+        }
+      ]
+    }
+  ]
+}

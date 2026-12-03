@@ -1,0 +1,22 @@
+# ch07 act_quant.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+=== SmolLM2-135M ===
+1. Input activations of each linear layer on calibration text: largest channel max |x| vs the median channel
+   block |            q/k/v input |           o_proj input |          gate/up input |        down_proj input
+       0 |      1.5 vs  0.07 (  0) |      0.5 vs  0.05 (  0) |      1.5 vs  0.27 (  0) |      8.5 vs  1.51 ( 16)
+       1 |      5.2 vs  0.34 (  0) |      2.9 vs  0.84 (  0) |      1.3 vs  0.34 (  0) |     18.6 vs  1.00 (  3)
+       2 |      4.8 vs  0.45 (  0) |      2.8 vs  0.79 (  0) |      1.3 vs  0.37 (  0) |     91.3 vs  1.04 (  6)
+      15 |      9.1 vs  0.62 (  1) |      4.0 vs  1.14 (  0) |      2.5 vs  0.42 (  0) |     10.1 vs  1.51 ( 12)
+      28 |      6.1 vs  1.00 (  1) |      9.6 vs  3.58 ( 28) |     14.1 vs  0.77 (  1) |   2642.9 vs  7.99 (1217)
+      29 |      7.9 vs  1.05 (  1) |     14.7 vs  4.18 (123) |     29.4 vs  0.83 (  2) |    466.8 vs  9.63 (1356)
+   (in brackets: number of channels whose max |x| exceeds 6)
+
+2. INT8 weights (per channel) and INT8 activations, every linear layer in the blocks
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+                  W8A8 per-tensor |    134.5 |    39.07 |       87.79 |  0.7790 |  57.0% |   100% |   42%
+                   W8A8 per-token |    134.5 |    20.69 |       46.79 |  0.0863 |  90.8% |   100% |   80%
+     W8A8 per-tensor + smooth 0.5 |    134.5 |    24.52 |       52.77 |  0.2229 |  75.2% |   100% |   57%
+      W8A8 per-token + smooth 0.5 |    134.5 |    19.87 |       42.03 |  0.0174 |  95.6% |   100% |   82%
+   W8A8 per-tensor, x>6 in 16-bit |    134.5 |    20.52 |       43.75 |  0.0511 |  88.6% |   100% |   75%
+

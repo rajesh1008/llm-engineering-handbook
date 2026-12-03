@@ -1,0 +1,39 @@
+# ch08 adapt_compare.py (summary of separately executed runs)
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+Task: Kestrel claims triage, 100 in-distribution and 100 shifted-phrasing test notes; exact match on all three fields.
+run         trainable prompt tok exact in exact shift valid shift urg shift ref shift  train s
+prompt0             0        120       0%          0%          0%        0%        0%        0
+prompt3             0        468       7%          5%        100%       22%       64%        0
+qwen3shot           0        435      12%          4%        100%       22%       60%        0
+full       134,515,008         54      49%         24%        100%       46%       64%      240
+lora_qv       460,800         54      18%          6%        100%       33%       61%      389
+lora_all    2,442,240         54      32%         19%        100%       33%       64%     2730
+dora_all    2,597,760         54      35%         18%        100%       32%       64%     1065
+qlora_all   2,442,240         54      39%          8%        100%       25%       57%      140
+
+Retention (SmolLM2-135M base and its fine-tuned variants)
+run        wiki ppl  KL nats   top-1
+base          25.45   0.0000  100.0%
+full          25.41   0.0137   92.2%
+lora_qv       26.92   0.0859   83.9%
+lora_all      26.70   0.0768   82.9%
+dora_all      26.63   0.0753   83.2%
+qlora_all     33.90   0.3273   68.1%
+
+Loss logs (step, training loss)
+   full       [[0, 3.5203], [10, 0.2965], [20, 0.1704], [30, 0.0766], [40, 0.0741], [50, 0.0795], [60, 0.0988], [70, 0.0553], [79, 0.0643]]
+   lora_qv    [[0, 3.5203], [10, 2.9817], [20, 1.8812], [30, 0.9238], [40, 0.4039], [50, 0.223], [60, 0.1666], [70, 0.1307], [79, 0.1633]]
+   lora_all   [[0, 3.5203], [10, 1.6358], [20, 0.2672], [30, 0.0947], [40, 0.0795], [50, 0.1216], [60, 0.1103], [70, 0.0647], [79, 0.0708]]
+   dora_all   [[0, 3.5203], [10, 1.571], [20, 0.2794], [30, 0.093], [40, 0.0777], [50, 0.1186], [60, 0.1107], [70, 0.0642], [79, 0.0718]]
+   qlora_all  [[0, 3.5685], [10, 1.6741], [20, 0.2958], [30, 0.1076], [40, 0.0956], [50, 0.1277], [60, 0.1157], [70, 0.0716], [79, 0.0738]]
+
+Sample replies on the shifted split
+   prompt0    '{\n  "claim": {\n    "motor": {\n      "home": {\n        "home_address": "123 Main Street'
+   prompt3    '{"line": "home", "urgency": "fast_track", "refer": false}'
+   qwen3shot  '{"line": "travel", "urgency": "fast_track", "refer": false}'
+   full       '{"line": "travel", "urgency": "urgent", "refer": false}'
+   lora_qv    '{"line": "home", "urgency": "standard", "refer": false}'
+   lora_all   '{"line": "travel", "urgency": "standard", "refer": false}'
+   dora_all   '{"line": "travel", "urgency": "standard", "refer": false}'
+   qlora_all  '{"line": "travel", "urgency": "urgent", "refer": false}'

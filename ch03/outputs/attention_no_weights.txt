@@ -1,0 +1,26 @@
+# ch03 attention_no_weights.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+query = 'damage'
+scores  : flood=1.05 damage=1.15 to=0.00 the=0.03 insured=0.44 kitchen=0.51
+weights : flood=0.254 damage=0.280 to=0.089 the=0.091 insured=0.138 kitchen=0.148 (sum 1.000)
+context : [0.427, 0.447, 0.185, 0.374]
+
+all queries at once: S = X X^T, A = softmax(S), C = A X
+attention weights (rows = query, columns = key):
+             flood   damage       to      the  insured  kitchen
+    flood    0.296    0.253    0.088    0.090    0.125    0.147
+   damage    0.254    0.280    0.089    0.091    0.138    0.148
+       to    0.108    0.108    0.293    0.265    0.119    0.108
+      the    0.113    0.114    0.272    0.251    0.130    0.121
+  insured    0.158    0.173    0.123    0.131    0.193    0.220
+  kitchen    0.169    0.169    0.101    0.111    0.200    0.251
+matrix row for 'damage' equals loop result: True
+
+weights for query 'damage' as scores are multiplied by a factor:
+  x0.25  max=0.193 on 'damage', entropy=1.785 nats
+  x1.0   max=0.280 on 'damage', entropy=1.694 nats
+  x4.0   max=0.547 on 'damage', entropy=1.002 nats
+  x16.0  max=0.832 on 'damage', entropy=0.453 nats
+
+shuffled input gives the same context vectors, shuffled: True

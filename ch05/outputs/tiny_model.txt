@@ -1,0 +1,39 @@
+# ch05 tiny_model.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+run 1: 4,999,424 parameters, 1000 steps x 16 x 256 = 4,096,000 tokens (0.15 epochs of 27,256,825; 0.82 tokens per parameter), 417 s
+    step |       lr |  train | train EMA |    val | val ppl | grad norm | update/weight | Kestrel ppl
+       1 | 6.00e-05 |  9.041 |     9.041 |  8.974 |  7891.2 |     3.225 |      8.46e-03 |      7987.5
+     100 | 2.98e-03 |  6.441 |     6.568 |  6.482 |   653.3 |     0.496 |      2.58e-02 |      2306.1
+     200 | 2.84e-03 |  5.947 |     5.966 |  5.906 |   367.3 |     0.445 |      2.25e-02 |      1693.5
+     300 | 2.57e-03 |  5.599 |     5.674 |  5.617 |   275.1 |     0.436 |      1.77e-02 |      1593.3
+     400 | 2.20e-03 |  5.455 |     5.450 |  5.411 |   223.8 |     0.463 |      1.26e-02 |      1483.7
+     500 | 1.77e-03 |  5.281 |     5.289 |  5.213 |   183.7 |     0.493 |      9.77e-03 |      1414.0
+     600 | 1.32e-03 |  5.029 |     5.119 |  5.078 |   160.5 |     0.479 |      6.67e-03 |      1382.5
+     700 | 9.15e-04 |  4.942 |     5.002 |  4.980 |   145.5 |     0.461 |      4.53e-03 |      1185.7
+     800 | 5.87e-04 |  5.014 |     4.940 |  4.902 |   134.6 |     0.467 |      2.94e-03 |      1144.2
+     900 | 3.75e-04 |  5.017 |     4.874 |  4.841 |   126.5 |     0.508 |      1.83e-03 |      1096.9
+    1000 | 3.00e-04 |  4.809 |     4.818 |  4.805 |   122.2 |     0.497 |      1.45e-03 |      1079.9
+
+   samples (prompt 'The film was released in', T 1.0, min-p 0.1, seed 0):
+   step    0: 'imentmiralvin Typ band band heavily distinct Hay worstOCrimboundampionshipouther Constipp� TV x athlet earliver men'
+   step  100: ' the P @.@ 5 of the nhrar , and the Fl . The American , " I , a first'
+   step  300: ' the DNS of The Clace , who said it " I \'t ] the album " , and I had'
+   step 1000: ' the 2009 album . \n The album was released on June 4 , 1997 at the UP , which was released on September'
+
+run 2: the same recipe on the first 200,000 tokens only (20.5 epochs), 273 s
+    step |  train |    val | gap (val - train) | Kestrel ppl
+       1 |  9.046 |  8.976 |            -0.070 |      7955.9
+     100 |  6.150 |  6.613 |             0.463 |      2255.0
+     200 |  4.925 |  6.306 |             1.380 |      2595.7
+     300 |  4.082 |  6.352 |             2.270 |      3259.8
+     400 |  3.402 |  6.539 |             3.137 |      4521.1
+     500 |  2.678 |  6.822 |             4.144 |      7546.5
+     600 |  2.157 |  7.146 |             4.989 |      9698.4
+     700 |  1.636 |  7.489 |             5.853 |     14634.8
+     800 |  1.233 |  7.799 |             6.566 |     19704.1
+     900 |  0.972 |  8.052 |             7.081 |     26300.3
+    1000 |  0.752 |  8.244 |             7.492 |     29675.3
+   best validation loss 6.306 at step 200; final 8.244
+
+figure written: figures/ch05/tiny_curves.png

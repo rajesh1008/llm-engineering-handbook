@@ -1,0 +1,20 @@
+# ch04 then_and_now.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+400 steps x 32 x 128 bytes of WikiText-103, lr 1e-3, 50-step warm-up, cosine decay, clipping 1.0
+                                                    rung |    params | KV B/token | val loss | bits/byte |  secs
+  GPT-2 recipe (LayerNorm, GELU 4d, learned pos, biases) | 2,743,296 |      4,608 |   2.3013 |     3.320 |    75
+                          + RMSNorm instead of LayerNorm | 2,740,800 |      4,608 |   2.3060 |     3.327 |    56
+                 + SwiGLU at 8/3 d (same FFN parameters) | 2,742,336 |      4,608 |   2.1877 |     3.156 |    75
+              + RoPE instead of a learned position table | 2,717,760 |      4,608 |   1.7070 |     2.463 |    61
+                                         + no bias terms | 2,705,856 |      4,608 |   1.7019 |     2.455 |    75
+                     + GQA, 2 KV heads for 6 query heads | 2,410,944 |      1,536 |   1.7070 |     2.463 |   108
+                                               + QK-norm | 2,411,328 |      1,536 |   1.6756 |     2.417 |   134
+
+(extra model for the next table: the last rung with no position information at all, val loss 2.2366)
+
+loss on 256-byte windows, trained on 128 (positions 0-127 seen in training, 128-255 never seen)
+               position scheme | pos 0-127 | pos 128-255
+  learned table (GPT-2 recipe) | cannot run: IndexError: index out of range in self
+ RoPE, base 10,000 (last rung) |    1.6670 |      1.8184
+                   none (NoPE) |    2.2301 |      2.3830

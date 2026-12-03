@@ -1,0 +1,2 @@
+# Speech engineering lab (§10.6)
+Run `python ch10/speech_lab.py` with NumPy 2.3.5 and CPU PyTorch 2.10.0 (tested). Numerical CTC and constructed partial-hypothesis simulation only. For optional actual ASR use `python ch10/whisper_probe.py /path/to/pinned/snapshot authorised.wav --device -1`; Transformers and ffmpeg required. The optional path was syntax-checked only. Do not use personal audio without authorisation. Use speaker-disjoint licensed datasets for accuracy; no production claims from these fixtures.

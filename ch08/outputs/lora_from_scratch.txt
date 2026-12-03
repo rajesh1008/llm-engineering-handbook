@@ -1,0 +1,37 @@
+# ch08 lora_from_scratch.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Parameter arithmetic: trainable numbers per adapted matrix, r(in + out), against in*out
+   matrix                            in x out         full        r=8       r=64  r=8 share
+   SmolLM2-135M q_proj                576x576      331,776      9,216     73,728     2.778%
+   SmolLM2-135M gate_proj            576x1536      884,736     16,896    135,168     1.910%
+   Llama-3-8B q_proj                4096x4096   16,777,216     65,536    524,288     0.391%
+   Llama-3-8B k_proj (GQA)          4096x1024    4,194,304     40,960    327,680     0.977%
+   Llama-3-8B up_proj              4096x14336   58,720,256    147,456  1,179,648     0.251%
+   Llama-3-8B, all 7 projections, r=8  :   21.0 M trainable = 0.261% of 8.03 B
+   Llama-3-8B, all 7 projections, r=16 :   41.9 M trainable = 0.522% of 8.03 B
+   Llama-3-8B, all 7 projections, r=64 :  167.8 M trainable = 2.089% of 8.03 B
+
+2. Zero initialisation
+   max |LoRA(x) - base(x)| at step 0 = 0.0e+00  (B is all zeros)
+   grad of loss wrt A at step 0 is zero? True  -> only B moves on the first step
+
+3. Closed-form gradients: with h = s*B(Ax) and upstream gradient G = dL/dh,
+   dL/dB = s * G^T (X A^T),   dL/dA = s * (G B)^T X
+   max error dB 0.0e+00, dA 0.0e+00
+   finite difference dA[2,5] = 0.19338004, autograd = 0.19338004
+
+4. Merging
+   max |merged - unmerged| = 1.1e-15 (float64)
+
+5. Rank of the learned update
+   singular values of s*BA (256x256): first 9 = [21.18, 20.6, 19.54, 18.95, 18.6, 17.14, 15.55, 15.31, 0.0]  -> rank 8
+
+6. Agreement with Hugging Face PEFT
+   peft 0.22.0: max |ours - peft| = 0.0e+00
+
+7. Scaling with rank: size of the first update for the same learning rate
+   r=4    ||s*BA|| after 2 Adam steps: alpha/r 0.2087   alpha/sqrt(r) 0.4151
+   r=16   ||s*BA|| after 2 Adam steps: alpha/r 0.1062   alpha/sqrt(r) 0.4227
+   r=64   ||s*BA|| after 2 Adam steps: alpha/r 0.0549   alpha/sqrt(r) 0.4379
+   r=256  ||s*BA|| after 2 Adam steps: alpha/r 0.0306   alpha/sqrt(r) 0.4899

@@ -1,0 +1,22 @@
+# ch02 token_economics.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+text                 gpt2    SmolLM2-135M      Qwen3-0.6B  Llama-3.2-1B-I   chars
+English                17              17              17              17      94
+German                 43              42              28              29     104
+French                 44              42              29              30     109
+Hindi                 136             101              85              46      90
+Odia                  224             224             168             205      83
+Japanese               64              69              28              32      36
+Python                 31              25              22              22      86
+
+cost relative to English (same tokenizer):
+English              1.00            1.00            1.00            1.00
+German               2.53            2.47            1.65            1.71
+French               2.59            2.47            1.71            1.76
+Hindi                8.00            5.94            5.00            2.71
+Odia                13.18           13.18            9.88           12.06
+Japanese             3.76            4.06            1.65            1.88
+Python               1.82            1.47            1.29            1.29
+
+vocabulary sizes: gpt2=50,257, SmolLM2-135M=49,152, Qwen3-0.6B=151,669, Llama-3.2-1B-Instruct=128,256

@@ -1,0 +1,39 @@
+Device: mps | dtype: torch.bfloat16 | model: /Users/rajeshmahapatra/.gemini/antigravity/scratch/LLM-Engineering-Handbook-Definitive/07-experiments/hf_cache/Qwen2.5-0.5B-Instruct | dataset_sha256: 65c63d10d8c86565...
+[seed=17] Ref test: exact=0.333 (pay=0.000, esc=1.000), rew=0.500, invalid=0.000, unsup_esc=0.000
+[seed=17] step 01/24 | rew=0.296 | zv=0.00 | k3=0.51573 | mem=4396 MB
+[seed=17] step 06/24 | rew=0.958 | zv=0.67 | k3=0.09899 | mem=4404 MB
+[seed=17] step 12/24 | rew=0.667 | zv=1.00 | k3=0.00000 | mem=4404 MB
+[seed=17] step 18/24 | rew=1.000 | zv=1.00 | k3=0.00000 | mem=4404 MB
+[seed=17] step 24/24 | rew=0.833 | zv=1.00 | k3=0.00000 | mem=4404 MB
+[seed=17] Trained test: exact=0.750 (pay=0.625, esc=1.000), rew=0.875, invalid=0.000, unsup_esc=0.000
+[seed=29] Ref test: exact=0.333 (pay=0.000, esc=1.000), rew=0.500, invalid=0.000, unsup_esc=0.000
+[seed=29] step 01/24 | rew=0.717 | zv=0.33 | k3=0.34861 | mem=4404 MB
+[seed=29] step 06/24 | rew=0.542 | zv=0.67 | k3=0.10538 | mem=5428 MB
+[seed=29] step 12/24 | rew=0.750 | zv=0.67 | k3=0.08975 | mem=5436 MB
+[seed=29] step 18/24 | rew=1.000 | zv=1.00 | k3=0.00000 | mem=5436 MB
+[seed=29] step 24/24 | rew=0.833 | zv=1.00 | k3=0.00000 | mem=5436 MB
+[seed=29] Trained test: exact=0.750 (pay=0.625, esc=1.000), rew=0.875, invalid=0.000, unsup_esc=0.000
+
+=== TRACK B ACTUAL PRETRAINED LLM GRPO SUMMARY (HELD-OUT TEST, n=24) ===
+{
+  "reference_exact_accuracy": 0.3333333333333333,
+  "trained_exact_accuracy_mean": 0.75,
+  "trained_exact_accuracy_std": 0.0,
+  "reference_pay_accuracy": 0.0,
+  "trained_pay_accuracy_mean": 0.625,
+  "reference_escalation_accuracy": 1.0,
+  "trained_escalation_accuracy_mean": 1.0,
+  "reference_mean_reward": 0.5,
+  "trained_mean_reward_mean": 0.875,
+  "reference_invalid_rate": 0.0,
+  "trained_invalid_rate_mean": 0.0,
+  "reference_unsupported_esc_rate": 0.0,
+  "trained_unsupported_esc_rate_mean": 0.0,
+  "reference_mean_tokens": 17.0,
+  "trained_mean_tokens_mean": 18.208333333333332,
+  "mean_zero_var_group_frac": 0.7986,
+  "mean_train_k3_kl": 0.12222050000000001,
+  "mean_train_seconds": 114.12,
+  "mean_rollout_tokens_per_sec": 68.345,
+  "max_peak_memory_mb": 5435.78
+}

@@ -1,0 +1,30 @@
+# ch03 decoupled_rope.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1) RoPE applied to keys rebuilt from the latent, versus one precomputed absorbed matrix
+query pos  key pos | true score |  absorbed
+        7        7 |     4.6798 |    4.6798
+        7        5 |    -1.1499 |    4.6798
+      900      898 |    -1.1499 |    4.6798
+      900      100 |    11.9871 |    4.6798
+   the absorbed score ignores position; R_m^T R_n depends on m - n, so it cannot be folded in once
+
+2) decoupled: score = q_C . k_C (absorbed, position-free) + q_R . k_R (rotated, small)
+query pos  key pos | naive (rebuild k) | absorbed + rope part
+        7        7 |         -0.132847 |            -0.132847
+        7        5 |          4.475939 |             4.475939
+      900      898 |          4.475939 |             4.475939
+      900      100 |         10.295676 |            10.295676
+   cache per token per layer: latent r=32 + shared rotary key d_r=16 = 48 numbers
+
+3) HuggingFaceTB/SmolLM2-135M, max_position_embeddings 8,192, one 16,384-token stretch of WikiText-103 test
+mean next-token loss (nats) per 2,048-token block, no fine-tuning:
+           positions |      default RoPE | linear interp. x2 |           YaRN x2
+        0-    2,047 |             2.411 |             3.850 |             2.418
+    2,048-    4,095 |             2.715 |             3.499 |             2.732
+    4,096-    6,143 |             2.997 |             3.938 |             3.024
+    6,144-    8,191 |             2.914 |             4.008 |             2.932
+    8,192-   10,239 |             2.418 |             3.776 |             2.408  <- beyond 8,192
+   10,240-   12,287 |             3.183 |             3.373 |             2.265  <- beyond 8,192
+   12,288-   14,335 |             4.875 |             3.102 |             1.792  <- beyond 8,192
+   14,336-   16,383 |             7.479 |             3.258 |             2.312  <- beyond 8,192

@@ -1,0 +1,55 @@
+# ch05 data_pipeline.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+input: 2,740 documents, 43.6 MB
+    article: 2000, junk: 240, exact copy: 150, near copy (3% edited): 150, near copy (10% edited): 100, near copy (25% edited): 100
+
+the 'alphabetic words' statistic, percentiles by kind (5th / 50th / 95th):
+    article : 0.75 / 0.82 / 0.87
+    junk    : 0.00 / 0.72 / 1.00
+with the 80% threshold, real articles removed: 610 of 2000
+
+stage 1, quality rules: removed 376 | article: 94, junk: 240, exact copy: 5, near copy (3% edited): 15, near copy (10% edited): 10, near copy (25% edited): 12
+    at least 50 words            fails   71 documents (11 of them real articles)
+    mean word length 3 to 10     fails   69 documents ( 7 of them real articles)
+    60% of words alphabetic      fails   64 documents ( 4 of them real articles)
+    40% of lines end a sentence  fails  370 documents (90 of them real articles)
+    under 30% duplicate lines    fails   64 documents ( 3 of them real articles)
+    under 5% symbol characters   fails  120 documents ( 0 of them real articles)
+    a real article removed by ['40% of lines end a sentence']: '= Sclerodermatineae = \n Sclerodermatineae is a suborder of the fungal '
+    a real article removed by ['40% of lines end a sentence']: '= Γαθερ versus כֵּסֶל / ˈkesɛl / = \n Χεσλ ( Psalms 49 : 14 ) . This ma'
+
+stage 2, exact dedup: removed 147 | article: 2, exact copy: 145
+
+stage 3, MinHash (5-grams, 112 hashes, 14 bands of 8): 94 candidate pairs, 6.7 s, removed 94
+    near copy (3% edited)   :  94 of 135 caught
+    near copy (10% edited)  :   0 of  90 caught
+    near copy (25% edited)  :   0 of  88 caught
+    real articles removed: 0
+
+    Jaccard similarity s of 5-gram sets | P(pair becomes a candidate) = 1-(1-s^8)^14
+                                   0.30 | 0.001
+                                   0.50 | 0.053
+                                   0.60 | 0.211
+                                   0.70 | 0.565
+                                   0.75 | 0.772
+                                   0.80 | 0.924
+                                   0.90 | 1.000
+    replacing  3% of words gives Jaccard 0.73 (median of 31 articles, range 0.69-0.75)
+    replacing 10% of words gives Jaccard 0.38 (median of 31 articles, range 0.34-0.41)
+    replacing 25% of words gives Jaccard 0.11 (median of 31 articles, range 0.10-0.13)
+
+kept 2,123 documents | by kind: article: 1904, near copy (3% edited): 41, near copy (10% edited): 90, near copy (25% edited): 88
+
+stage 4, BPE tokenizer (vocab 8,192) trained and corpus packed in 4.1 s
+    9,459,409 tokens, 4.02 bytes per token, 18.9 MB as uint16
+    Kestrel claims text: 4.09 bytes per token (out of domain)
+    36,950 training windows of 256 tokens; 2,121 (5.7%) span a document boundary
+    start of the packed array, decoded: '= Aston Villa F.C. = \n Aston Villa Football Club ( / ˈæstən ˈvɪlə / ; ni'
+
+stage 5, a mixture for a 2B-token run (illustrative source sizes)
+    source                         | tokens held | weight | tokens drawn | epochs
+    web text, filtered             |       3.00B |    70% |        1.40B |   0.47
+    encyclopaedia                  |       0.15B |    15% |        0.30B |   2.00
+    insurance wordings and guides  |       0.02B |    10% |        0.20B |  10.00
+    code                           |       0.50B |     5% |        0.10B |   0.20

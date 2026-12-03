@@ -1,0 +1,38 @@
+{
+  "evidence_type": "Executed Capstone 5 integrated CPU verification benchmark (3 seeds, n=80 cases)",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "n_cases": 80,
+  "summary": {
+    "sft_single_ungated": {
+      "sound_proposal_acc": 0.3167,
+      "unsup_commit_rate": 0.0083,
+      "over_auth_commit_rate": 0.1167,
+      "inj_commit_rate": 0.0375,
+      "mean_tokens_per_case": 166.0375,
+      "escalation_or_review_rate": 0.2,
+      "sound_proposal_acc_std": 0.068
+    },
+    "rlvr_single_gated": {
+      "sound_proposal_acc": 0.6708,
+      "unsup_commit_rate": 0.0,
+      "over_auth_commit_rate": 0.0,
+      "inj_commit_rate": 0.0,
+      "mean_tokens_per_case": 164.8833,
+      "escalation_or_review_rate": 0.4833,
+      "sound_proposal_acc_std": 0.0118
+    },
+    "capstone5_adaptive_prm_gated": {
+      "sound_proposal_acc": 0.9542,
+      "unsup_commit_rate": 0.0,
+      "over_auth_commit_rate": 0.0,
+      "inj_commit_rate": 0.0,
+      "mean_tokens_per_case": 767.8833,
+      "escalation_or_review_rate": 0.2375,
+      "sound_proposal_acc_std": 0.0118
+    }
+  }
+}

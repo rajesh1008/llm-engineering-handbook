@@ -1,0 +1,10 @@
+| Run | WikiText-103 perplexity | KL to base (nats) | Top-1 agreement with base |
+|---|---|---|---|
+| base (not adapted) | 25.45 | 0 | 100% |
+| NF4-reconstructed base, no adapter | 32.09 | 0.2155 | 73.9% |
+| full | 25.41 | 0.0137 | 92.2% |
+| lora_qv | 26.92 | 0.0859 | 83.9% |
+| lora_all | 26.70 | 0.0768 | 82.9% |
+| dora_all | 26.63 | 0.0753 | 83.2% |
+| qlora_all | 33.90 | 0.3273 | 68.1% |
+

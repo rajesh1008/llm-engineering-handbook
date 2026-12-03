@@ -1,0 +1,60 @@
+{
+  "evidence_type": "Executed Track A CPU metrics & statistical inference laboratory",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "lexical_blindness": {
+    "factually_inverted": {
+      "token_f1": 0.9032,
+      "rouge_l": 0.9032
+    },
+    "valid_paraphrase": {
+      "token_f1": 0.3333,
+      "rouge_l": 0.25
+    }
+  },
+  "zero_error_n30_cis": {
+    "wald": [
+      0.0,
+      0.0
+    ],
+    "wilson": [
+      0.0,
+      0.1135
+    ],
+    "clopper_pearson": [
+      0.0,
+      0.1157
+    ]
+  },
+  "ci_coverage_p95_n30": {
+    "wald": 0.7799,
+    "wilson": 0.9363,
+    "clopper_pearson": 0.9831
+  },
+  "multiple_comparisons_20_slices": {
+    "uncorrected": {
+      "fwer": 0.6037,
+      "fdr": 0.2691,
+      "true_slice_power": 0.8875
+    },
+    "bonferroni": {
+      "fwer": 0.0423,
+      "fdr": 0.0227,
+      "true_slice_power": 0.5747
+    },
+    "bh_fdr": {
+      "fwer": 0.1047,
+      "fdr": 0.0453,
+      "true_slice_power": 0.6258
+    }
+  },
+  "bayesian_release_example": {
+    "prob_b_gt_a": 0.9284,
+    "delta_mean": 0.0595,
+    "cri95_lo": -0.0203,
+    "cri95_hi": 0.1391
+  }
+}

@@ -1,0 +1,35 @@
+# ch07 end_to_end.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Gates (set in Section 7.2 before any candidate was measured); baseline Kestrel perplexity 41.21
+   - Kestrel perplexity <= 1.05 x baseline
+   - KL from baseline <= 0.05 nats
+   - rare-fact accuracy >= 75%
+
+2. Candidates
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare | gates | weight MB (packed, 16-bit embeddings)
+          A  baseline in bfloat16 |    134.5 |    20.06 |       41.35 |  0.0029 |  97.5% |   100% |   82% |   PPP |       269
+   B  INT8 weights, per-channel RTN |    134.5 |    19.70 |       41.41 |  0.0075 |  96.6% |   100% |   82% |   PPP |       163
+       C  INT4 g128 weights, GPTQ |    134.5 |    24.90 |       57.47 |  0.2939 |  72.2% |   100% |   52% |   FFF |       112
+   D  INT8 dynamic W8A8 (real kernel) |     28.3 |    61.44 |      132.47 |  1.1951 |  47.3% |    88% |   18% |   FFF |       163
+       E  24 blocks + KD recovery |    113.3 |    25.50 |       60.13 |  0.2814 |  70.2% |   100% |   75% |   FFP |       227
+            F  E + INT4 g128 GPTQ |    113.3 |    31.87 |       84.58 |  0.5125 |  62.1% |   100% |   38% |   FFF |       101
+   G  E + INT8 dynamic (real kernel) |     28.3 |    87.92 |      170.74 |  1.5008 |  39.6% |    85% |   18% |   FFF |       142
+
+3. Decode speed on the box CPU (median ms per step, 8 threads), for candidates that have a real kernel here
+                              candidate | batch 1 | batch 16
+                       float32 baseline |   25.95 |    44.93
+                A  baseline in bfloat16 |  113.81 |    24.75
+       B  INT8 weights, per-channel RTN |       - |        -   (no INT8xbf16 kernel here)
+             C  INT4 g128 weights, GPTQ |       - |        -   (no INT4 kernel here)
+     D  INT8 dynamic W8A8 (real kernel) |   13.50 |    26.70
+             E  24 blocks + KD recovery |   11.20 |    20.86
+                  F  E + INT4 g128 GPTQ |       - |        -   (no INT4 kernel here)
+      G  E + INT8 dynamic (real kernel) |   10.69 |    25.08
+
+4. Projection to Kestrel's 8B model (arithmetic, not a measurement): weight GB and the bandwidth floor of Listing 7.1
+                    bf16, 32 blocks: weights  16.1 GB, KV at batch 32 x 2,048  8.6 GB, floor  8.22 ms/step, fits 24 GB: False
+                    INT8, 32 blocks: weights   9.1 GB, KV at batch 32 x 2,048  8.6 GB, floor  5.89 ms/step, fits 24 GB: True
+               INT4 g128, 32 blocks: weights   5.7 GB, KV at batch 32 x 2,048  8.6 GB, floor  4.77 ms/step, fits 24 GB: True
+   bf16, 26 blocks (6 of 32 removed): weights  13.4 GB, KV at batch 32 x 2,048  7.0 GB, floor  6.81 ms/step, fits 24 GB: True
+               INT4 g128, 26 blocks: weights   5.0 GB, KV at batch 32 x 2,048  7.0 GB, floor  4.01 ms/step, fits 24 GB: True

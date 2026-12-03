@@ -1,0 +1,12 @@
+# ch02 simple_tokenizers.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+word vocab size: 32, char vocab size: 40
+
+word ids : [11, 10, 2, 0, 16, 0, 17, 28, 27, 0, 1, 4, 0, 3]
+word back: 'Policy KST - <unk> covers <unk> damage up to <unk> , 000 <unk> .'
+unknown share: 4/14 tokens
+
+char ids : 53 ids for 53 characters
+char back: 'Policy KST-5520 covers flood damage up to 40,000 ???.'
+unknown chars: 3

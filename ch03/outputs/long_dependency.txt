@@ -1,0 +1,14 @@
+# ch03 long_dependency.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+chance accuracy = 1/16 = 0.062; 1,500 training steps of 128 sequences each
+
+pairs | GRU acc | attention acc
+    2 |   0.529 |         1.000
+    4 |   0.319 |         1.000
+    8 |   0.217 |         1.000
+   16 |   0.172 |         1.000
+   32 |   0.140 |         1.000
+   48 |   0.112 |         1.000
+
+parameters: GRU reader 32,144, attention reader 14,480

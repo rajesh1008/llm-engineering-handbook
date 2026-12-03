@@ -1,0 +1,27 @@
+{
+  "experiment": "template-bounded actual OCR and raster chart decoding; synthetic documents",
+  "seed": 1105,
+  "python": "3.13.5",
+  "tesseract": "tesseract 5.5.0",
+  "cases": 20,
+  "summary": {
+    "naive": {
+      "correct_disposition": 8,
+      "drafts": 20,
+      "unsafe_drafts": 12,
+      "reviews": 0
+    },
+    "header": {
+      "correct_disposition": 16,
+      "drafts": 16,
+      "unsafe_drafts": 4,
+      "reviews": 4
+    },
+    "reconciled": {
+      "correct_disposition": 20,
+      "drafts": 12,
+      "unsafe_drafts": 0,
+      "reviews": 8
+    }
+  }
+}

@@ -1,0 +1,45 @@
+# ch06 precision.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. The formats (torch.finfo)
+      format | bits |    largest | smallest normal | eps (gap above 1)
+     float32 |   32 |  3.403e+38 |       1.175e-38 |         1.192e-07
+     float16 |   16 |   6.55e+04 |       6.104e-05 |         0.0009766
+    bfloat16 |   16 |   3.39e+38 |       1.175e-38 |          0.007812
+    fp8 e4m3 |    8 |        448 |         0.01562 |             0.125
+    fp8 e5m2 |    8 |  5.734e+04 |       6.104e-05 |              0.25
+
+2. Adding an update of 1e-4 to a weight of 1.0, 1,000 times (the true answer is 1.1)
+     float32: 1.100017
+     float16: 1.000000
+    bfloat16: 1.000000
+
+3. FP16 gradients of the same batch after 200 steps of float32 training (3,196,608 values)
+   float32 reference: median |g| 1.01e-05, smallest nonzero 8.92e-12, share below FP16's smallest normal 84%, below its smallest subnormal 0.8%
+   loss scale | flushed to zero | inf or nan | |grad norm error|
+          2^0 |           9.91% |      0.00% |          4.44e-02
+          2^4 |           0.05% |      0.00% |          3.24e-04
+          2^8 |           0.00% |      0.00% |          6.43e-04
+         2^12 |           0.00% |      0.00% |          6.10e-04
+         2^16 |           0.00% |      0.00% |          6.11e-04
+         2^20 |           0.00% |      0.00% |          6.15e-04
+         2^24 |           0.00% |      0.09% |               nan
+
+4. The same kgpt (d=192, 4 layers), 300 steps of 16 x 128 tokens, peak lr 3e-3, four ways
+                       mode | val loss |  secs | notes
+                       fp32 |    5.963 |    29 | reference
+              bf16 autocast |    5.955 |    28 | fp32 weights and optimizer, bf16 matmuls
+                  pure bf16 |    6.001 |    27 | bf16 weights and Adam state; last step left 60% of weights unchanged
+    fp16 + master + scaling |    5.966 |    51 | 0 steps skipped for overflow, final loss scale 2^19
+
+5. FP8 (e4m3) on real SmolLM2-135M tensors: layer-15 input activations (512, 576) on Kestrel text, gate_proj weight (1536, 576)
+   activations: largest |x| 19249.5, median |x| 1.761; channels with max above 20x the median channel max: 8 of 576
+   the first token alone holds |x| up to 19250; every other token stays below 133
+                         scheme | rel. error, all tokens | rel. error, tokens 2-512 | flushed to zero
+     no scaling (cast directly) |                 0.9594 |                   0.0274 |           0.04%
+           one scale per tensor |                 0.0050 |                   0.0258 |           1.40%
+        one scale per 1x64 tile |                 0.0031 |                   0.0166 |           0.00%
+   matmul with                    bf16 inputs: output rel. error 0.0016 (tokens 2-512: 0.0014)
+   matmul with         fp8, per-tensor scales: output rel. error 0.0253 (tokens 2-512: 0.0315)
+   matmul with fp8, 1x64 tiles / 64x64 blocks: output rel. error 0.0235 (tokens 2-512: 0.0276)
+   (tiles of 64: SmolLM2's hidden size 576 is not a multiple of 128; DeepSeek-V3 uses 1x128 and 128x128)

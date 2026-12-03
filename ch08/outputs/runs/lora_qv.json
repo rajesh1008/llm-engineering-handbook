@@ -1,0 +1,78 @@
+{
+ "run": "lora_qv",
+ "trainable": 460800,
+ "total": 134975808,
+ "prompt_tokens_in": 53.87,
+ "loss_log": [
+  [
+   0,
+   3.5203
+  ],
+  [
+   10,
+   2.9817
+  ],
+  [
+   20,
+   1.8812
+  ],
+  [
+   30,
+   0.9238
+  ],
+  [
+   40,
+   0.4039
+  ],
+  [
+   50,
+   0.223
+  ],
+  [
+   60,
+   0.1666
+  ],
+  [
+   70,
+   0.1307
+  ],
+  [
+   79,
+   0.1633
+  ]
+ ],
+ "train_seconds": 389.3192946910858,
+ "lr": 0.0005,
+ "steps": 80,
+ "batch": 8,
+ "in": {
+  "exact": 0.18,
+  "valid": 1.0,
+  "line": 0.51,
+  "urgency": 0.51,
+  "refer": 0.7
+ },
+ "sample_in": [
+  "{\"line\": \"home\", \"urgency\": \"urgent\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"standard\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}"
+ ],
+ "shift": {
+  "exact": 0.06,
+  "valid": 1.0,
+  "line": 0.31,
+  "urgency": 0.33,
+  "refer": 0.61
+ },
+ "sample_shift": [
+  "{\"line\": \"home\", \"urgency\": \"standard\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"urgent\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"urgent\", \"refer\": true}"
+ ],
+ "retention": {
+  "wiki_ppl": 26.91902614544247,
+  "kl": 0.08588051795959473,
+  "top1": 0.83935546875
+ },
+ "seconds_total": 890.8479228019714
+}

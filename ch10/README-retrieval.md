@@ -1,0 +1,2 @@
+# Section 10.8 — Multimodal retrieval
+CPU, Python 3, NumPy 2.3.5 used for this run. From ch10: `python multimodal_retrieval.py` and `python -m unittest -v test_multimodal_retrieval`. Three distinct constructed feature scenarios, five budgets, three policies. No learned encoder, model download, actual document retrieval or GPU benchmark. All fixtures synthetic and no credentials. Compare with licensed scanned pages and pinned encoders before production use. Outputs in outputs/.

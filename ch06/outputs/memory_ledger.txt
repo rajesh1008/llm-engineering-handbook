@@ -1,0 +1,32 @@
+# ch06 memory_ledger.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Model states for training with AdamW in mixed precision (bytes per parameter: bf16 weights 2,
+   bf16 gradients 2, fp32 master weights 4, fp32 Adam moments 4 + 4 = 16), against an 80 GB accelerator
+   model           |   params | bf16 weights | gradients | optimizer | total states | 80 GB devices
+   SmolLM2-135M    |    0.13B |       0.3 GB |    0.3 GB |      2 GB |         2 GB |             1
+   Llama-3.2-1B    |    1.24B |       2.5 GB |    2.5 GB |     15 GB |        20 GB |             1
+   Llama-3.1-8B    |    8.03B |      16.1 GB |   16.1 GB |     96 GB |       128 GB |             2
+   Llama-3.1-70B   |   70.55B |     141.1 GB |  141.1 GB |    847 GB |      1129 GB |            15
+   Llama-3.1-405B  |  405.85B |     811.7 GB |  811.7 GB |   4870 GB |      6494 GB |            82
+
+2. Activation memory measured on this CPU (float32, batch 1, d=256, 4 heads, SwiGLU 688, vocab 8,192)
+   per layer = (saved bytes with 6 layers - with 2 layers) / 4; 'sbh units' = bytes / (seq x batch x hidden x 4 bytes)
+     seq |  per layer | sbh units | outside layers | per layer, recompute |  fwd+bwd | with recompute
+     256 |    8.61 MB |      32.8 |        17.7 MB |              0.26 MB |  0.040 s |   0.054 s (+36%)
+     512 |   14.84 MB |      28.3 |        27.0 MB |              0.52 MB |  0.062 s |   0.070 s (+11%)
+    1024 |   28.88 MB |      27.5 |        45.6 MB |              1.05 MB |  0.116 s |   0.135 s (+16%)
+    2048 |   63.24 MB |      30.2 |        82.9 MB |              2.10 MB |  0.593 s |   0.625 s (+6%)
+
+3. Activations for one 8,192-token sequence in 16-bit, from the per-layer formula sbh(34 + 5as/h)
+   model           | layers | formula, scores stored | fused attention (no s^2 term) | full recompute (2sbh kept)
+   Llama-3.2-1B    |     16 |                 181 GB |                        9.1 GB |                    0.54 GB
+   Llama-3.1-8B    |     32 |                 380 GB |                       36.5 GB |                    2.15 GB
+   Llama-3.1-70B   |     80 |                1901 GB |                      182.5 GB |                   10.74 GB
+
+4. Time to train, at C = 6ND FLOPs. This CPU, measured: 434 GFLOP/s on a 5M-parameter model
+   (best of 6 steps). Accelerator: 400 TFLOP/s achieved, the middle of the 380-430 per GPU in the Llama 3 report.
+   run                        |    FLOPs |       this CPU |  1 accelerator |  1,024 of them | 16,384 of them
+   SmolLM2-135M, 2T tokens    |  1.6e+21 |      118 years |      46.7 days |      1.1 hours |      0.1 hours
+   Llama-3.1-8B, 15T tokens   |  7.2e+23 |   52,847 years |       57 years |      20.4 days |       1.3 days
+   Llama 3 405B (reported)    |  3.8e+25 | 2,778,644 years |    3,016 years |        3 years |      67.1 days

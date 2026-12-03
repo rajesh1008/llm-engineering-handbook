@@ -1,0 +1,36 @@
+# ch05 next_token.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+20 tokens -> 19 training examples from one forward pass
+pos | context ends   | target         | p(target) |   loss | model's top guess
+  0 | 'The'          | ' policy'      |    0.0001 |  9.137 | ' first'
+  1 | ' policy'      | ' covered'     |    0.0002 |  8.761 | ' of'
+  2 | ' covered'     | ' escape'      |    0.0000 | 13.051 | ' by'
+  3 | ' escape'      | ' of'          |    0.0519 |  2.959 | ' from'
+  4 | ' of'          | ' water'       |    0.0023 |  6.062 | ' the'
+  5 | ' water'       | ' from'        |    0.2152 |  1.536 | ' from'
+  6 | ' from'        | ' a'           |    0.1189 |  2.130 | ' the'
+  7 | ' a'           | ' fixed'       |    0.0004 |  7.781 | ' well'
+  8 | ' fixed'       | ' installation' |    0.0002 |  8.387 | ' point'
+  9 | ' installation' | ','            |    0.1883 |  1.670 | ','
+ 10 | ','            | ' subject'     |    0.0003 |  8.037 | ' and'
+ 11 | ' subject'     | ' to'          |    0.9094 |  0.095 | ' to'
+ 12 | ' to'          | ' an'          |    0.0235 |  3.751 | ' the'
+ 13 | ' an'          | ' excess'      |    0.0006 |  7.406 | ' emergency'
+ 14 | ' excess'      | ' of'          |    0.7491 |  0.289 | ' of'
+ 15 | ' of'          | ' five'        |    0.0095 |  4.652 | ' '
+ 16 | ' five'        | ' hundred'     |    0.0268 |  3.619 | ' per'
+ 17 | ' hundred'     | ' pounds'      |    0.0794 |  2.533 | ' tons'
+ 18 | ' pounds'      | '.'            |    0.1111 |  2.197 | ' of'
+mean of the loss column: 4.9502 | F.cross_entropy: 4.9502 | perplexity: 141.21
+
+vocabulary 49,152: a uniform guess scores ln(V) = 10.803 nats per token (perplexity 49,152)
+the same architecture, freshly initialised: 10.991 nats per token
+
+position 5: max |autograd - (softmax - onehot)| = 7.45e-09
+  push on the target logit: -0.7848 | largest push on any other logit: +0.1185
+
+512 tokens of Kestrel claims text, mean loss 3.568 nats per token
+  tokens that start a word    : 435 tokens | mean loss 3.867 | share of total loss 92.3%
+  tokens that continue a word :  76 tokens | mean loss 1.853 | share of total loss  7.7%
+  the eight most surprising tokens: ' Insurance' (12.0), ' escape' (12.0), ' gradual' (11.9), ' tide' (14.7), ' ind' (12.3), ' escape' (12.7), ' lead' (12.6), 'search' (11.9)

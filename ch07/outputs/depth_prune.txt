@@ -1,0 +1,59 @@
+# ch07 depth_prune.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Block scores on 4096 calibration tokens (validation split). Calibration perplexity, all blocks: 18.05
+   block | influence (1 - cos) | perplexity ratio if removed alone
+       0 |              0.9772 |                          3586.107
+       1 |              0.1603 |                            48.839
+       2 |              0.0343 |                             1.645
+       3 |              0.0321 |                             1.178
+       4 |              0.0399 |                             1.227
+       5 |              0.0397 |                             1.199
+       6 |              0.0385 |                             1.262
+       7 |              0.0380 |                             1.167
+       8 |              0.0437 |                             1.831
+       9 |              0.0351 |                             1.658
+      10 |              0.0397 |                             1.382
+      11 |              0.0375 |                            25.592
+      12 |              0.0283 |                             1.140
+      13 |              0.0273 |                             1.167
+      14 |              0.0247 |                             1.117
+      15 |              0.0278 |                             1.150
+      16 |              0.0295 |                             1.223
+      17 |              0.0248 |                             1.097
+      18 |              0.0379 |                             1.281
+      19 |              0.0449 |                             1.199
+      20 |              0.0609 |                             1.447
+      21 |              0.0454 |                             1.234
+      22 |              0.0474 |                             1.268
+      23 |              0.0783 |                             1.699
+      24 |              0.1737 |                             1.967
+      25 |              0.0350 |                             1.225
+      26 |              0.0358 |                             1.226
+      27 |              0.0508 |                             1.320
+      28 |              0.0574 |                             4.067
+      29 |              0.2604 |                             6.092
+   Spearman rank correlation, influence vs leave-one-out: 0.75
+
+   greedy removal order (re-scored after each removal, 155 s): [17, 16, 15, 14, 13, 18, 12, 26, 25]
+
+2. Remove k of 30 blocks, no recovery training
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+              baseline, 30 blocks |    134.5 |    19.58 |       41.21 |  0.0000 | 100.0% |   100% |   82%
+   k=3 last blocks before the final one |    123.9 | 12737.60 |    49031.80 |  6.0114 |   9.7% |    68% |    8% | removed [26, 27, 28]
+             k=3 lowest influence |    123.9 |    29.67 |       62.81 |  0.3191 |  71.1% |   100% |   50% | removed [13, 14, 17]
+         k=3 lowest leave-one-out |    123.9 |    29.92 |       58.65 |  0.3749 |  69.7% |    95% |   45% | removed [12, 14, 17]
+         k=3 greedy leave-one-out |    123.9 |    29.58 |       52.47 |  0.3160 |  71.2% |   100% |   80% | removed [15, 16, 17]
+   k=6 last blocks before the final one |    113.3 | 452402270.58 | 5855986367.48 | 16.9998 |   0.0% |     2% |    2% | removed [23, 24, 25, 26, 27, 28]
+             k=6 lowest influence |    113.3 |    47.37 |       72.08 |  0.6885 |  58.1% |    60% |   35% | removed [12, 13, 14, 15, 16, 17]
+         k=6 lowest leave-one-out |    113.3 |    63.97 |       87.90 |  1.2309 |  47.9% |    20% |   15% | removed [7, 12, 13, 14, 15, 17]
+         k=6 greedy leave-one-out |    113.3 |    43.42 |       71.35 |  0.6277 |  57.6% |   100% |   62% | removed [13, 14, 15, 16, 17, 18]
+   k=9 last blocks before the final one |    102.7 | 8532558331.17 | 25647560829.95 | 20.2101 |   0.2% |     2% |    2% | removed [20, 21, 22, 23, 24, 25, 26, 27, 28]
+             k=9 lowest influence |    102.7 |   186.32 |      220.34 |  2.0787 |  30.6% |     2% |    5% | removed [2, 3, 12, 13, 14, 15, 16, 17, 25]
+         k=9 lowest leave-one-out |    102.7 |  1772.06 |      142.09 |  3.2958 |  27.0% |    25% |    5% | removed [3, 5, 7, 12, 13, 14, 15, 17, 19]
+         k=9 greedy leave-one-out |    102.7 |    82.60 |      108.51 |  1.3218 |  43.2% |    50% |   18% | removed [12, 13, 14, 15, 16, 17, 18, 25, 26]
+
+3. Greedy continuation, 24 new tokens, prompt from the Kestrel notes
+                     baseline: ...' the water had been drained from the house.\n\nThe policyholder was not the only one to be affected by the'
+     k=6 greedy leave-one-out: ...' the banker had been a banker. The banker had been a banker to the banker. The bank'
+              k=6 last blocks: ...'<filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename><filename>'

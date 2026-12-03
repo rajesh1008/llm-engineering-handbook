@@ -1,0 +1,32 @@
+{
+ "run": "qwen3shot",
+ "prompt_tokens_in": 434.73,
+ "in": {
+  "exact": 0.12,
+  "valid": 1.0,
+  "line": 0.45,
+  "urgency": 0.24,
+  "refer": 0.67
+ },
+ "sample_in": [
+  "{\"line\": \"travel\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"travel\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"travel\", \"urgency\": \"fast_track\", \"refer\": true}"
+ ],
+ "prompt_tokens_shift": 438.19,
+ "shift": {
+  "exact": 0.04,
+  "valid": 1.0,
+  "line": 0.35,
+  "urgency": 0.22,
+  "refer": 0.6
+ },
+ "sample_shift": [
+  "{\"line\": \"travel\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"travel\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"travel\", \"urgency\": \"fast_track\", \"refer\": false}"
+ ],
+ "trainable": 0,
+ "model": "Qwen/Qwen2.5-0.5B-Instruct",
+ "seconds_total": 338.9132969379425
+}

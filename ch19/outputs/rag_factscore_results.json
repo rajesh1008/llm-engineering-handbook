@@ -1,0 +1,65 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "factscore_demo": {
+    "gaming_1fact": {
+      "n_facts": 1,
+      "raw_precision": 1.0,
+      "length_penalty": 0.006737946999085467,
+      "factscore": 0.006737946999085467
+    },
+    "hallucinating_8fact": {
+      "n_facts": 8,
+      "raw_precision": 0.625,
+      "length_penalty": 1.0,
+      "factscore": 0.625
+    },
+    "grounded_7fact": {
+      "n_facts": 7,
+      "raw_precision": 1.0,
+      "length_penalty": 1.0,
+      "factscore": 1.0
+    }
+  },
+  "retrieval_comparison": {
+    "bm25": {
+      "recall_5": 0.4475,
+      "mrr": 0.5107569177505704,
+      "ndcg_5": 0.3772319746701302,
+      "all_hops_5": 0.17166666666666666
+    },
+    "dense": {
+      "recall_5": 0.47750000000000004,
+      "mrr": 0.5332490937326827,
+      "ndcg_5": 0.402607379239041,
+      "all_hops_5": 0.20333333333333334
+    },
+    "hybrid_rerank": {
+      "recall_5": 0.735,
+      "mrr": 0.7698624523624523,
+      "ndcg_5": 0.6454944858025042,
+      "all_hops_5": 0.5266666666666667
+    },
+    "graphrag_multihop": {
+      "recall_5": 0.8158333333333333,
+      "mrr": 0.8492844516594517,
+      "ndcg_5": 0.7268808501194105,
+      "all_hops_5": 0.665
+    }
+  },
+  "failure_attribution": {
+    "unconstrained_rag": {
+      "grounded_correct": 0.6341666666666667,
+      "retrieval_miss": 0.2125,
+      "faithfulness_hallucination": 0.15333333333333332
+    },
+    "citation_verified_rag": {
+      "grounded_correct": 0.765,
+      "retrieval_miss": 0.2125,
+      "faithfulness_hallucination": 0.022500000000000003
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "semantic_cache_sweep": {
+    "0.85": {
+      "hit_rate": 0.6333,
+      "false_hit_rate": 0.4473,
+      "cost_saving_pct": 62.0667
+    },
+    "0.9": {
+      "hit_rate": 0.409,
+      "false_hit_rate": 0.1571,
+      "cost_saving_pct": 40.082
+    },
+    "0.94": {
+      "hit_rate": 0.2547,
+      "false_hit_rate": 0.0352,
+      "cost_saving_pct": 24.9573
+    },
+    "0.97": {
+      "hit_rate": 0.0973,
+      "false_hit_rate": 0.0064,
+      "cost_saving_pct": 9.5387
+    }
+  },
+  "finops_cpst": {
+    "cheap_uncalibrated": {
+      "inference_only_gbp": 0.0029,
+      "expected_total_cost_gbp": 28.6529,
+      "cost_per_successful_task_gbp": 46.2143
+    },
+    "frontier_always": {
+      "inference_only_gbp": 0.0264,
+      "expected_total_cost_gbp": 3.2964,
+      "cost_per_successful_task_gbp": 3.6224
+    },
+    "calibrated_hybrid_router": {
+      "inference_only_gbp": 0.0075,
+      "expected_total_cost_gbp": 2.4225,
+      "cost_per_successful_task_gbp": 2.7219
+    }
+  },
+  "managed_vs_self_hosted": {
+    "hourly_cluster_cost_gbp": 14.0,
+    "max_mtok_per_hour": 16.2,
+    "breakeven_utilisation_pct": 61.7,
+    "cost_per_mtok_at_50pct_util_gbp": 1.728,
+    "cost_per_mtok_at_20pct_util_gbp": 4.321
+  },
+  "sre_burn_rate": {
+    "healthy": {
+      "monthly_error_budget_mins": 43.2,
+      "burn_rate_1h": 0.5,
+      "burn_rate_6h": 0.6,
+      "page_sev1": false,
+      "ticket_sev2": false
+    },
+    "sev1_outage": {
+      "monthly_error_budget_mins": 43.2,
+      "burn_rate_1h": 18.0,
+      "burn_rate_6h": 8.0,
+      "page_sev1": true,
+      "ticket_sev2": false
+    }
+  },
+  "sample_lineage_digest": "ccbee200b99cb24c",
+  "sample_otel_span": {
+    "trace_id": "tr-99a1",
+    "span_name": "gen_ai.chat kestrel-72b-fp8",
+    "attributes": {
+      "gen_ai.system": "vllm-sovereign",
+      "gen_ai.request.model": "kestrel-72b-fp8",
+      "gen_ai.usage.input_tokens": 1120,
+      "gen_ai.usage.output_tokens": 184,
+      "kestrel.tenant_id": "tenant-uk-commercial",
+      "kestrel.cache_hit": false,
+      "kestrel.latency_ms": 312.4,
+      "kestrel.cost_gbp": 0.0065
+    }
+  }
+}

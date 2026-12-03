@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="460" viewBox="0 0 900 460" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="460" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#0b4f8a">A LoRA-adapted linear layer</text>
+  <!-- input -->
+  <rect x="40" y="200" width="120" height="60" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+  <text x="100" y="236" text-anchor="middle" font-size="20" fill="#263238">input x</text>
+  <text x="100" y="285" text-anchor="middle" font-size="15" fill="#546e7a">d_in numbers</text>
+  <!-- frozen W -->
+  <rect x="300" y="70" width="260" height="110" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="430" y="115" text-anchor="middle" font-size="24" font-weight="bold" fill="#0d47a1">W (frozen)</text>
+  <text x="430" y="148" text-anchor="middle" font-size="16" fill="#1565c0">d_out × d_in pretrained weights</text>
+  <!-- A and B -->
+  <polygon points="260,300 400,330 400,370 260,400" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+  <text x="325" y="356" text-anchor="middle" font-size="22" font-weight="bold" fill="#e65100">A</text>
+  <text x="330" y="425" text-anchor="middle" font-size="15" fill="#e65100">r × d_in, random init</text>
+  <rect x="405" y="330" width="40" height="40" fill="#ffe0b2" stroke="#ef6c00" stroke-width="2"/>
+  <text x="425" y="356" text-anchor="middle" font-size="16" fill="#e65100">r</text>
+  <polygon points="450,330 590,300 590,400 450,370" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+  <text x="525" y="356" text-anchor="middle" font-size="22" font-weight="bold" fill="#e65100">B</text>
+  <text x="525" y="425" text-anchor="middle" font-size="15" fill="#e65100">d_out × r, zero init</text>
+  <text x="425" y="292" text-anchor="middle" font-size="18" fill="#e65100">scale s = α / r</text>
+  <!-- sum -->
+  <circle cx="730" cy="230" r="28" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/>
+  <text x="730" y="240" text-anchor="middle" font-size="30" font-weight="bold" fill="#2e7d32">+</text>
+  <rect x="790" y="200" width="95" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/>
+  <text x="837" y="236" text-anchor="middle" font-size="20" fill="#1b5e20">h</text>
+  <!-- arrows -->
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker></defs>
+  <path d="M160,220 C220,160 240,125 298,125" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M160,240 C210,300 230,350 258,350" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M560,125 C650,125 690,170 712,208" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M592,350 C680,350 705,300 718,256" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M758,230 L788,230" fill="none" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <text x="150" y="452" text-anchor="middle" font-size="16" fill="#455a64">h = W x + s · B (A x)</text><text x="450" y="452" text-anchor="middle" font-size="16" fill="#455a64">trainable: r (d_in + d_out)</text><text x="750" y="452" text-anchor="middle" font-size="16" fill="#455a64">merge: W ← W + s · B A</text>
+</svg>

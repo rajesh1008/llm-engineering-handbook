@@ -1,0 +1,33 @@
+# ch07 width_prune.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Feed-forward neurons removed in every block (intermediate width 1536), no recovery training
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+                         baseline |    134.5 |    19.58 |       41.21 |  0.0000 | 100.0% |   100% |   82%
+           25% of neurons, random |    114.6 |   233.62 |      587.09 |  3.0678 |  25.8% |    52% |    8%
+      25% of neurons, weight norm |    114.6 | 1152359.48 |   656423.72 | 10.8077 |   2.0% |     2% |    8%
+       25% of neurons, activation |    114.6 |    36.86 |       97.07 |  0.6184 |  64.5% |    85% |   12%
+           50% of neurons, random |     94.7 | 97274.43 |   119816.08 |  8.3493 |   2.0% |     8% |    2%
+      50% of neurons, weight norm |     94.7 | 5205558.83 |  3746753.25 | 12.5589 |   0.7% |     5% |    0%
+       50% of neurons, activation |     94.7 |   125.64 |      358.03 |  1.7037 |  45.4% |    38% |   10%
+
+2. Attention: one of three key-value groups (3 of 9 query heads) removed in every block
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+    1 of 3 KV groups, first group |    125.7 |   121.33 |      144.80 |  1.6784 |  39.6% |    90% |   12%
+   1 of 3 KV groups, smallest contribution |    125.7 |    42.55 |       70.12 |  0.5783 |  60.7% |   100% |   55%
+   KV cache per token: 23040 bytes with 3 groups in bf16, 15360 with 2
+
+3. Unstructured and 2:4 sparsity in every linear layer of every block (embeddings untouched)
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+           50% per row, magnitude |    134.5 |   454.74 |     1258.87 |  3.1791 |  19.7% |    35% |    8% | zeros in blocks 50%
+                   2:4, magnitude |    134.5 |  1249.29 |     1496.74 |  4.0795 |  17.1% |     5% |    2% | zeros in blocks 50%
+               50% per row, wanda |    134.5 |    42.52 |      100.13 |  0.8379 |  57.7% |    52% |   10% | zeros in blocks 50%
+                       2:4, wanda |    134.5 |   130.27 |      266.38 |  1.8780 |  39.6% |     5% |    2% | zeros in blocks 50%
+   one 576x1536 matrix at 50% zeros: dense float32 3.54 MB, CSR 5.31 MB (values + int64 indices); 2:4 packed would be about 1.82 MB (2 values + 2-bit indices per 4)
+   x[512x1536] @ W.T, best of 20: original dense 4.794 ms, 50% zeros stored dense 4.881 ms, 50% zeros as CSR 27.002 ms
+
+4. Prefill of 8 x 512 tokens, best of 5 (the sliced models do less arithmetic)
+                     baseline:  134.5 M parameters,    1541 ms
+       50% of neurons removed:   94.7 M parameters,    1524 ms
+     1 of 3 KV groups removed:  125.7 M parameters,    1956 ms
+      2:4 wanda, stored dense:  134.5 M parameters,    2092 ms

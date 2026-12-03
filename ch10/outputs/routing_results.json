@@ -1,0 +1,51 @@
+{
+  "evidence": "synthetic outcomes; hypothetical cost units; not LLM benchmark",
+  "threshold": 20,
+  "dev": {
+    "n": 500,
+    "small": 200,
+    "strong": 200,
+    "review": 100,
+    "wrong": 40,
+    "correct": 360,
+    "cost": 3800
+  },
+  "test": {
+    "small": {
+      "n": 500,
+      "small": 300,
+      "strong": 100,
+      "review": 100,
+      "wrong": 84,
+      "correct": 316,
+      "cost": 3100
+    },
+    "strong": {
+      "n": 500,
+      "small": 0,
+      "strong": 400,
+      "review": 100,
+      "wrong": 34,
+      "correct": 366,
+      "cost": 5200
+    },
+    "routed": {
+      "n": 500,
+      "small": 200,
+      "strong": 200,
+      "review": 100,
+      "wrong": 52,
+      "correct": 348,
+      "cost": 3800
+    }
+  },
+  "shift": {
+    "n": 500,
+    "small": 200,
+    "strong": 200,
+    "review": 100,
+    "wrong": 94,
+    "correct": 306,
+    "cost": 3800
+  }
+}

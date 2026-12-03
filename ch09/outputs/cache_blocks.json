@@ -1,0 +1,12 @@
+{
+ "blocks": {
+  "timestamp after policy": {
+   "hits": 217,
+   "total": 264
+  },
+  "timestamp before policy": {
+   "hits": 7,
+   "total": 264
+  }
+ }
+}

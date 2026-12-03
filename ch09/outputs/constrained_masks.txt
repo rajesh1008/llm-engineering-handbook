@@ -1,0 +1,10 @@
+# ch09 constrained_lab.py masks
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+Vocabulary 49,152 tokens; valid language 18 strings; 20 probe prefixes of '{"line": "motor", "urgency": "fast_track", "refer": false}'
+method                                     set-up     per mask
+naive scan of every token                       -       61.4 ms
+finite-language index (this chapter)         39 ms      127.3 us
+XGrammar JSON-schema grammar                 18 ms       90.0 us
+(set-up = building the index or compiling the grammar once per schema; wall-clock on a shared CPU)
+

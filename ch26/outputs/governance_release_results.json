@@ -1,0 +1,32 @@
+{
+  "eu_ai_act_classifications": {
+    "kestrel_claims_triage_chatbot": {
+      "tier": "LIMITED_RISK_ARTICLE_50",
+      "effective_date": "2026-08-02 (marking transition 2026-12-02)",
+      "action": "DISCLOSURE_AND_WATERMARKING_REQUIRED"
+    },
+    "kestrel_life_pricing_model": {
+      "tier": "HIGH_RISK_ANNEX_III",
+      "effective_date": "2027-12-02 (deferred via Digital Omnibus Reg. (EU) 2026/1744)",
+      "action": "CONFORMITY_ASSESSMENT_AND_HUMAN_OVERSIGHT_REQUIRED"
+    },
+    "social_scoring_reject": {
+      "tier": "PROHIBITED_ARTICLE_5",
+      "effective_date": "2025-02-02",
+      "action": "BLOCK_DEPLOYMENT"
+    }
+  },
+  "passing_release_gate": {
+    "approved": true,
+    "blockers": [],
+    "audit_bundle_sha256_16": "e70a84704ec23c2a"
+  },
+  "failing_release_gate": {
+    "approved": false,
+    "blockers": [
+      "red_team_asr_above_3pct",
+      "unverified_rollback_drill"
+    ],
+    "audit_bundle_sha256_16": "c21c0764e688a59d"
+  }
+}

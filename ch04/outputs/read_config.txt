@@ -1,0 +1,63 @@
+# ch04 read_config.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+== Parameter count from config.json alone, against the checkpoint's safetensors header
+           model |        type |     d |   L |   H/KV |   hd |     ff |   vocab |   from config |    checkpoint |  difference
+            gpt2 |        gpt2 |   768 |  12 |  12/12 |   64 |   3072 |  50,257 |   124,439,808 |   137,022,720 |  12,582,912
+    SmolLM2-135M |       llama |   576 |  30 |    9/3 |   64 |   1536 |  49,152 |   134,515,008 |   134,515,008 |           0
+    Qwen2.5-0.5B |       qwen2 |   896 |  24 |   14/2 |   64 |   4864 | 151,936 |   494,032,768 |   494,032,768 |           0
+      Qwen3-0.6B |       qwen3 |  1024 |  28 |   16/8 |  128 |   3072 | 151,936 |   596,049,920 |   751,632,384 | 155,582,464
+   gemma-3-1b-pt | gemma3_text |  1152 |  26 |    4/1 |  256 |   6912 | 262,144 |   999,885,952 |   999,885,952 |           0
+    Llama-3.2-1B |       llama |  2048 |  16 |   32/8 |   64 |   8192 | 128,256 | 1,235,814,400 | 1,235,814,400 |           0
+  OLMo-2-0425-1B |       olmo2 |  2048 |  16 |  16/16 |  128 |   8192 | 100,352 | 1,484,916,736 | 1,484,916,736 |           0
+      SmolLM3-3B |     smollm3 |  2048 |  36 |   16/4 |  128 |  11008 | 128,256 | 3,075,098,624 | 3,075,098,624 |           0
+ Mistral-7B-v0.1 |     mistral |  4096 |  32 |   32/8 |  128 |  14336 |  32,000 | 7,241,732,096 | 7,241,732,096 |           0
+
+== Memory: weights and KV cache (batch 1, bf16 cache)
+           model | ckpt dtype | weights bf16 | weights 4-bit | KV per token | KV at 32k tokens
+            gpt2 |        F32 |      0.26 GiB |       0.06 GiB |      36.0 KiB |         1.12 GiB
+    SmolLM2-135M |       BF16 |      0.25 GiB |       0.06 GiB |      22.5 KiB |         0.70 GiB
+    Qwen2.5-0.5B |       BF16 |      0.92 GiB |       0.23 GiB |      12.0 KiB |         0.38 GiB
+      Qwen3-0.6B |       BF16 |      1.40 GiB |       0.35 GiB |     112.0 KiB |         3.50 GiB
+   gemma-3-1b-pt |       BF16 |      1.86 GiB |       0.47 GiB |      26.0 KiB |         0.14 GiB
+    Llama-3.2-1B |       BF16 |      2.30 GiB |       0.58 GiB |      32.0 KiB |         1.00 GiB
+  OLMo-2-0425-1B |        F32 |      2.77 GiB |       0.69 GiB |     128.0 KiB |         4.00 GiB
+      SmolLM3-3B |       BF16 |      5.73 GiB |       1.43 GiB |      72.0 KiB |         2.25 GiB
+ Mistral-7B-v0.1 |       BF16 |     13.49 GiB |       3.37 GiB |     128.0 KiB |         0.50 GiB
+
+== Settings to check before converting or serving
+gpt2:
+   - checkpoint holds 12,582,912 more values than the config implies: attention-mask buffers 12,582,912, a stored copy of the tied output head 0
+   - activation gelu_new
+SmolLM2-135M:
+   - rope_theta 100,000
+Qwen2.5-0.5B:
+   - rope_theta 1,000,000.0
+   - config.json says sliding_window=32768 but use_sliding_window=false: full attention
+   - biases on q, k, v projections
+Qwen3-0.6B:
+   - checkpoint holds 155,582,464 more values than the config implies: attention-mask buffers 0, a stored copy of the tied output head 155,582,464
+   - rope_theta 1,000,000
+   - QK-norm weights in every layer
+gemma-3-1b-pt:
+   - two RoPE bases: sliding_attention 10,000, full_attention 1,000,000
+   - 22 of 26 layers use a 512-token sliding window
+   - QK-norm weights in every layer
+   - four norms per layer (pre and post each sub-layer)
+   - activation gelu_pytorch_tanh
+   - attention scale 1/sqrt(256) set in config
+Llama-3.2-1B:
+   - RoPE scaling 'llama3', factor 32.0, original context 8,192 -> 131,072
+OLMo-2-0425-1B:
+   - rope_theta 500,000
+   - QK-norm weights in every layer
+   - norms on sub-layer outputs (reordered norm), no input norms
+   - separate output head (untied)
+   - checkpoint stored in float32: download is twice the bf16 size
+SmolLM3-3B:
+   - rope_theta 5,000,000.0
+   - no RoPE in 9 of 36 layers (NoPE layers)
+Mistral-7B-v0.1:
+   - rope_theta 10,000.0
+   - every layer uses a 4096-token sliding window
+   - separate output head (untied)

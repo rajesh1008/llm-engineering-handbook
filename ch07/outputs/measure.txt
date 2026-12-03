@@ -1,0 +1,36 @@
+# ch07 measure.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. One model (SmolLM2-135M float32), one decoding step at batch 1, timed six ways (ms)
+   very first step after loading         30.29
+   mean of all 60 steps                  55.84
+   mean of steps 2-60 (warm)             56.27
+   median of warm steps                  33.72
+   best warm step                        17.62
+   95th percentile of warm steps        163.47
+   threads | median ms/step batch 1 | median ms/step batch 16
+         1 |                  57.06 |                  123.98
+         2 |                  32.75 |                   67.08
+         4 |                  21.22 |                   39.60
+         8 |                  35.68 |                   60.20
+
+2. Prefill and decode on the box CPU, 8 threads. Prefill: best of 5. Decode: median of 30 warm steps after a 64-token prompt
+                        variant | state MB | prefill 1x512 ms | decode b1 ms | decode b16 ms | tok/s b16 | CPU-s per 1k tok b16
+               float32 baseline |      538 |            241.1 |        18.65 |         31.23 |       512 |                22.24
+                       bfloat16 |      269 |            145.8 |        13.15 |         56.67 |       282 |                39.03
+               6 blocks removed |      453 |            303.3 |        23.33 |         44.48 |       360 |                34.76
+    half of FFN neurons removed |      379 |            261.4 |        16.20 |         22.36 |       716 |                16.32
+   INT8 dynamic (per-channel W) |      222 |            151.3 |        14.15 |         23.89 |       670 |                16.40
+
+3. Quality of the one variant that changes numerics in a way the rest of the chapter has not measured
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+                 float32 baseline |    134.5 |    19.58 |       41.21 |  0.0000 | 100.0% |   100% |   82%
+     INT8 dynamic (per-channel W) |     28.3 |    61.44 |      132.47 |  1.1951 |  47.3% |    88% |   18%
+
+4. Energy. Power counters on this machine: none visible (no /sys/class/powercap)
+   With an ASSUMED 15 W per busy core (an assumption, not measured): joules per 1,000 generated tokens at batch 16
+               float32 baseline:  22.24 CPU-s x 15 W =   333.5 J,  1.00x the baseline
+                       bfloat16:  39.03 CPU-s x 15 W =   585.5 J,  1.76x the baseline
+               6 blocks removed:  34.76 CPU-s x 15 W =   521.3 J,  1.56x the baseline
+    half of FFN neurons removed:  16.32 CPU-s x 15 W =   244.8 J,  0.73x the baseline
+   INT8 dynamic (per-channel W):  16.40 CPU-s x 15 W =   246.0 J,  0.74x the baseline

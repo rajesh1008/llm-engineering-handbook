@@ -1,0 +1,20 @@
+# ch06 data_parallel.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+model: 3,196,608 parameters; global batch 16 x 128 tokens split over 4 processes (gloo, 2 threads each)
+
+1. DDP gradient (mean of 4 quarter-batches) against one process on the full batch:
+   max |difference| 1.49e-08, largest gradient entry 4.72e-02 (relative 3.2e-07)
+
+2. 30 AdamW steps, same data and seed. Values per rank, in float32 numbers
+   scheme                             | loss @1 | loss @30 | max |loss - DDP| | weights held | optimizer state |   time
+   DDP (replicate everything)         |  9.0509 |   7.2774 |         0.00e+00 |    3,196,608 |       6,393,216 |   2.9s
+   ZeRO-1 (ZeroRedundancyOptimizer)   |  9.0509 |   7.2774 |         0.00e+00 |    3,196,608 |       3,145,728 |   2.9s
+   FSDP2 (fully_shard per block)      |  9.0509 |   7.2774 |         9.54e-07 |      799,152 |       1,598,304 |   7.1s
+   ZeRO-1 optimizer state on ranks 0-3: 3,145,728, 1,082,496, 1,082,496, 1,082,496 (sum 6,393,216; DDP holds 6,393,216 on every rank)
+
+3. Collectives on a 16 MB float32 tensor across 4 processes (best of 5)
+   all_reduce                     5.1 ms
+   reduce_scatter                 7.6 ms
+   all_gather                     4.0 ms
+   reduce_scatter + all_gather   11.6 ms

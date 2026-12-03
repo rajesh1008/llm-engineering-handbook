@@ -1,0 +1,11 @@
+test_duplicate_positive (__main__.Tests.test_duplicate_positive) ... ok
+test_empty_positive (__main__.Tests.test_empty_positive) ... ok
+test_gradient (__main__.Tests.test_gradient) ... ok
+test_permutation (__main__.Tests.test_permutation) ... ok
+test_shift_reproducible (__main__.Tests.test_shift_reproducible) ... ok
+test_uniform (__main__.Tests.test_uniform) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.402s
+
+OK

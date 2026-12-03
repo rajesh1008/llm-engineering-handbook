@@ -1,0 +1,49 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "agreement_imbalance_demo": {
+    "raw_agreement_mean": 0.8183333333333334,
+    "cohens_kappa_mean": 0.22113703964584197,
+    "krippendorff_alpha_mean": 0.1912593446489459
+  },
+  "rogan_gladen_calibration": {
+    "true_q1": 0.94,
+    "true_q0": 0.65,
+    "sweep": {
+      "0.45": {
+        "raw_mean": 0.6025,
+        "raw_bias_pp": 15.250000000000002,
+        "rg_mean": 0.44109394907628596,
+        "rg_bias_pp": -0.8906050923714048
+      },
+      "0.55": {
+        "raw_mean": 0.6508333333333334,
+        "raw_bias_pp": 10.083333333333332,
+        "rg_mean": 0.5192077510351967,
+        "rg_bias_pp": -3.079224896480337
+      },
+      "0.7": {
+        "raw_mean": 0.7641666666666667,
+        "raw_bias_pp": 6.4166666666666705,
+        "rg_mean": 0.7023380265567766,
+        "rg_bias_pp": 0.23380265567766179
+      },
+      "0.85": {
+        "raw_mean": 0.8591666666666667,
+        "raw_bias_pp": 0.9166666666666767,
+        "rg_mean": 0.8556634714922762,
+        "rg_bias_pp": 0.5663471492276195
+      }
+    }
+  },
+  "bias_audit": {
+    "position_bias_raw_slot1_winrate": 0.806,
+    "position_bias_swap_debiased_winrate": 0.5003333333333334,
+    "position_flip_rate": 0.6193333333333334,
+    "verbosity_true_winrate": 0.26866666666666666,
+    "verbosity_biased_judge_winrate": 0.7173333333333334
+  }
+}

@@ -1,0 +1,12 @@
+test_dpo_reference (test_modern_po.TestPO.test_dpo_reference) ... ok
+test_finite_difference (test_modern_po.TestPO.test_finite_difference) ... ok
+test_gradients (test_modern_po.TestPO.test_gradients) ... ok
+test_ipo_target (test_modern_po.TestPO.test_ipo_target) ... ok
+test_reject_boundary (test_modern_po.TestPO.test_reject_boundary) ... ok
+test_simpo_length (test_modern_po.TestPO.test_simpo_length) ... ok
+test_stable_odds (test_modern_po.TestPO.test_stable_odds) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.019s
+
+OK

@@ -1,0 +1,22 @@
+test_budget (__main__.Tests.test_budget) ... ok
+test_fifo (__main__.Tests.test_fifo) ... ok
+test_initial_event (__main__.Tests.test_initial_event) ... ok
+test_invalid (__main__.Tests.test_invalid) ... ok
+test_latest (__main__.Tests.test_latest) ... ok
+test_phase_formula (__main__.Tests.test_phase_formula) ... ok
+test_underload (__main__.Tests.test_underload) ... ok
+test_unsigned_difference (__main__.Tests.test_unsigned_difference) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.002s
+
+OK
+Synthetic 120-frame clips, 12 selected frames, 100 starts per duration
+duration frames | uniform hits | change hits
+1 10 100
+2 20 100
+5 50 100
+10 100 100
+Simulated queue: 120 arrivals at 50 ms, service 80 ms
+FIFO processed 120 dropped 0 mean age 1865.0 max age 3650
+latest processed 76 dropped 44 mean age 100.39 max age 130

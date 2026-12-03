@@ -1,0 +1,92 @@
+{
+  "python": "3.13.5",
+  "torch": "2.10.0+cpu",
+  "device": "CPU",
+  "evidence": "synthetic paired features, not image or language inference",
+  "rows": [
+    {
+      "seed": 11,
+      "objective": "diagonal",
+      "split": "ordinary",
+      "pair_recall1": 1.0,
+      "class_recall1": 1.0
+    },
+    {
+      "seed": 11,
+      "objective": "diagonal",
+      "split": "nuisance_shift",
+      "pair_recall1": 0.00390625,
+      "class_recall1": 0.154296875
+    },
+    {
+      "seed": 11,
+      "objective": "grouped",
+      "split": "ordinary",
+      "pair_recall1": 0.0390625,
+      "class_recall1": 0.6953125
+    },
+    {
+      "seed": 11,
+      "objective": "grouped",
+      "split": "nuisance_shift",
+      "pair_recall1": 0.017578125,
+      "class_recall1": 0.6640625
+    },
+    {
+      "seed": 23,
+      "objective": "diagonal",
+      "split": "ordinary",
+      "pair_recall1": 1.0,
+      "class_recall1": 1.0
+    },
+    {
+      "seed": 23,
+      "objective": "diagonal",
+      "split": "nuisance_shift",
+      "pair_recall1": 0.0,
+      "class_recall1": 0.125
+    },
+    {
+      "seed": 23,
+      "objective": "grouped",
+      "split": "ordinary",
+      "pair_recall1": 0.048828125,
+      "class_recall1": 0.693359375
+    },
+    {
+      "seed": 23,
+      "objective": "grouped",
+      "split": "nuisance_shift",
+      "pair_recall1": 0.01171875,
+      "class_recall1": 0.576171875
+    },
+    {
+      "seed": 37,
+      "objective": "diagonal",
+      "split": "ordinary",
+      "pair_recall1": 1.0,
+      "class_recall1": 1.0
+    },
+    {
+      "seed": 37,
+      "objective": "diagonal",
+      "split": "nuisance_shift",
+      "pair_recall1": 0.0,
+      "class_recall1": 0.123046875
+    },
+    {
+      "seed": 37,
+      "objective": "grouped",
+      "split": "ordinary",
+      "pair_recall1": 0.044921875,
+      "class_recall1": 0.69140625
+    },
+    {
+      "seed": 37,
+      "objective": "grouped",
+      "split": "nuisance_shift",
+      "pair_recall1": 0.021484375,
+      "class_recall1": 0.6328125
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "evidence_type": "Executed Track A CPU statistical experimental-design laboratory",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "paired_vs_unpaired": {
+    "n_prompts": 200,
+    "paired_power_mean": 0.5325,
+    "paired_power_std": 0.0124,
+    "unpaired_power_mean": 0.2658,
+    "unpaired_power_std": 0.0156,
+    "mean_discordant_rate": 0.1468,
+    "analytical_n_unpaired_5pp": 1094,
+    "analytical_n_paired_5pp_disc15": 469
+  },
+  "cluster_bootstrap": {
+    "nominal_coverage": 0.95,
+    "naive_iid_coverage_mean": 0.7667,
+    "cluster_boot_coverage_mean": 0.925,
+    "naive_ci_width_mean": 0.1302,
+    "cluster_ci_width_mean": 0.21
+  }
+}

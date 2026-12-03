@@ -1,0 +1,25 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "pii_redaction_demo": {
+    "entities_redacted": 4,
+    "redacted_text": "Claimant [EMAIL_1] (NI [UK_NINO_2], tel [UK_PHONE_4]) requested payout to [SORT_ACCT_3].",
+    "zero_raw_pii_remaining": true
+  },
+  "dp_gaussian_rmse_pp": {
+    "0.5": 0.4858,
+    "1.0": 0.2446,
+    "2.0": 0.1207,
+    "5.0": 0.0486,
+    "10.0": 0.0239
+  },
+  "fairness_audit": {
+    "unmitigated_equalised_odds_gap_pp": 19.72,
+    "mitigated_equalised_odds_gap_pp": 4.1,
+    "unmitigated_accuracy_pct": 82.65,
+    "mitigated_accuracy_pct": 87.07
+  }
+}

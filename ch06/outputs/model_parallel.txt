@@ -1,0 +1,23 @@
+# ch06 model_parallel.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Tensor parallelism over 4 ranks: one kgpt block (d=256, 4 heads, SwiGLU 688), batch 2 x 128
+   max |TP output - single-process output| 6.71e-08 (largest output value 0.16)
+   block matrices per rank 197,632 of 790,528; 2 all-reduces per block forward, 0.26 MB each
+   (and 2 more in the backward pass), on the critical path of every layer
+
+2. Naive pipeline: 4 stages, one block each, one batch (forward to the last stage, backward to the first)
+   step time (first compute starts to last compute ends, all ranks): 58.8 ms
+   rank |    params | max |grad - reference| | computing |  idle | timeline (ms from step start)
+      0 |   791,040 |               0.00e+00 |    8.7 ms |   85% | 0.0-2.4  52.5-58.8
+      1 |   791,040 |               0.00e+00 |    9.0 ms |   85% | 2.6-6.2  46.6-52.1
+      2 |   791,040 |               0.00e+00 |   10.0 ms |   83% | 6.4-9.9  40.0-46.4
+      3 |   791,040 |               0.00e+00 |   29.4 ms |   50% | 10.2-39.6
+
+3. Expert parallelism: 4 experts, one per rank, top-1 routing of 256 tokens per rank, all-to-all
+   rank | max |EP - local| | tokens sent to experts 0-3 | tokens my expert ran
+      0 |         2.68e-07 |           [57, 67, 57, 75] |                  229
+      1 |         2.68e-07 |           [59, 59, 59, 79] |                  254
+      2 |         2.09e-07 |           [55, 61, 66, 74] |                  251
+      3 |         2.68e-07 |           [58, 67, 69, 62] |                  290
+   load on the busiest expert / mean: 1.13 (every rank waits for it)

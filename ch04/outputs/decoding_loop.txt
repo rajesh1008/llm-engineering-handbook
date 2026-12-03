@@ -1,0 +1,28 @@
+# ch04 decoding_loop.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+prompt: 23 tokens
+our greedy tokens == library greedy tokens: True
+with cache == without cache:               True
+greedy continuation: ' was able to get the flat to clear the water and the shop was back to normal.\n\nThe policyholder was able to get the flat to clear the water and the shop was back to normal'
+
+120 greedy tokens: 94 of 117 4-grams are repeats
+tail: ' able to get the flat to clear the water and the shop was back to normal.\n\nThe policyholder was able to get the flat to clear the water and the shop was back to normal.\n\nThe policyholder was able to get the'
+
+temperature 0.7, three seeded samples, stop at the first full stop:
+  seed 0: ' was unable to find the cause.'
+  seed 1: ' then tried to blow out the water supply by using a hose.'
+  seed 2: ' reported that the flat contained a mine, which had been working since 1872, and the gas leak was a result of the explosion.'
+
+ms per generated token (median over each window), prompt of 23 tokens, 256 new tokens
+  new tokens | with cache |  no cache
+        1-16 |       12.7 |      23.6
+       65-80 |       15.2 |      53.1
+     129-144 |       12.0 |      61.1
+     241-255 |       12.5 |     104.0
+
+prefill versus decode on this CPU (batch 1, best of three runs)
+prompt tokens | prefill ms | prefill tok/s | decode ms/token | decode tok/s
+           16 |       17.7 |           905 |            10.4 |         96.1
+          128 |       50.6 |          2530 |            11.7 |         85.5
+          512 |      174.5 |          2934 |            14.2 |         70.6

@@ -1,0 +1,27 @@
+# ch06 moe.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. kgpt d=192, 4 layers, every FFN dense or MoE; 400 steps of 16 x 128 tokens, peak lr 3e-3, same data order
+                               model | params | active | val loss | secs | busiest expert / mean, layers 0-3 | starved
+                     dense, d_ff 512 |  3.20M |  3.20M |    5.763 |   36 |                                 - |       -
+                    dense, d_ff 1024 |  4.38M |  4.38M |    5.765 |   44 |                                 - |       -
+        8 x 512, top-2, no balancing | 11.46M |  4.38M |    5.867 |  114 |            1.46  2.81  3.94  3.99 |       5
+       8 x 512, top-2, aux loss 0.01 | 11.46M |  4.38M |    5.848 |  339 |            1.27  1.09  1.06  1.07 |       0
+      8 x 512, top-2, bias balancing | 11.46M |  4.38M |    5.905 |  147 |            1.02  1.03  1.06  1.01 |       0
+    16 x 256, top-3 + 1 shared, bias | 12.06M |  4.39M |    5.895 |  103 |            1.06  1.08  1.07  1.11 |       0
+   (starved = expert-layer pairs receiving under 10% of the mean load over the last 50 steps)
+
+2. Load per expert in layer 1 (share of routed slots / mean), last 50 steps
+        8 x 512, top-2, no balancing: 1.33 0.49 0.00 2.81 1.68 1.10 0.59 0.00
+       8 x 512, top-2, aux loss 0.01: 0.90 0.90 1.09 1.09 1.06 0.99 0.94 1.04
+      8 x 512, top-2, bias balancing: 1.00 0.99 1.00 1.03 1.00 1.01 1.00 0.98
+
+3. Layer 1 of the bias-balanced model on 40,960 validation tokens: tokens most over-represented in each expert's first choices (seen at least 20 times)
+   expert 0 (  3% of tokens): cl, r, st, f, d, un
+   expert 1 ( 16% of tokens): ', =, Rich, cycl, iff, bo
+   expert 2 ( 14% of tokens): a, The, –, @.@, :, \n
+   expert 3 (  5% of tokens): would, ., ", I, She, t
+   expert 4 ( 17% of tokens): ), 2, it, one, 1, 5
+   expert 5 ( 15% of tokens): z, S, s, S, T, C
+   expert 6 ( 13% of tokens): other, able, all, ating, her, ated
+   expert 7 ( 18% of tokens): by, as, is, were, was, ,

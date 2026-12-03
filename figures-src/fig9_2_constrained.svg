@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="430" viewBox="0 0 900 430" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="430" fill="#ffffff"/>
+  <defs><marker id="b" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker></defs>
+  <text x="450" y="28" text-anchor="middle" font-size="20" font-weight="bold" fill="#0b4f8a">One step of constrained decoding</text>
+  <rect x="20" y="70" width="170" height="90" rx="8" fill="#e8f1fb" stroke="#1565c0" stroke-width="2"/>
+  <text x="105" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#1565c0">Model forward</text>
+  <text x="105" y="122" text-anchor="middle" font-size="12" fill="#1b1b1b">logits z over all</text>
+  <text x="105" y="140" text-anchor="middle" font-size="12" fill="#1b1b1b">49,152 tokens</text>
+  <rect x="250" y="70" width="190" height="90" rx="8" fill="#fff4e5" stroke="#ef6c00" stroke-width="2"/>
+  <text x="345" y="100" text-anchor="middle" font-size="14" font-weight="bold" fill="#ef6c00">Constraint state</text>
+  <text x="345" y="122" text-anchor="middle" font-size="12" fill="#1b1b1b">text so far:</text>
+  <text x="345" y="141" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#4a148c">{"line": "</text>
+  <rect x="250" y="200" width="190" height="100" rx="8" fill="#fff4e5" stroke="#ef6c00" stroke-width="2"/>
+  <text x="345" y="228" text-anchor="middle" font-size="14" font-weight="bold" fill="#ef6c00">Allowed set A(state)</text>
+  <text x="345" y="250" text-anchor="middle" font-size="12" fill="#1b1b1b">tokens that keep the text a</text>
+  <text x="345" y="267" text-anchor="middle" font-size="12" fill="#1b1b1b">live prefix of a valid output:</text>
+  <text x="345" y="286" text-anchor="middle" font-size="12" font-family="Courier New, monospace" fill="#4a148c">mot, motor, home, h, tr...</text>
+  <rect x="500" y="110" width="180" height="110" rx="8" fill="#eaf6ea" stroke="#2e7d32" stroke-width="2"/>
+  <text x="590" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#2e7d32">Mask and choose</text>
+  <text x="590" y="163" text-anchor="middle" font-size="12" fill="#1b1b1b">z'(t) = z(t) if t in A</text>
+  <text x="590" y="181" text-anchor="middle" font-size="12" fill="#1b1b1b">z'(t) = -inf otherwise</text>
+  <text x="590" y="203" text-anchor="middle" font-size="12" fill="#1b1b1b">argmax or sample z'</text>
+  <rect x="730" y="110" width="150" height="110" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="805" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#6a1b9a">Append token</text>
+  <text x="805" y="163" text-anchor="middle" font-size="12" fill="#1b1b1b">advance state;</text>
+  <text x="805" y="181" text-anchor="middle" font-size="12" fill="#1b1b1b">EOS only legal on a</text>
+  <text x="805" y="199" text-anchor="middle" font-size="12" fill="#1b1b1b">complete output</text>
+  <path d="M190 95 L220 95 L220 52 L590 52 L590 106" fill="none" stroke="#37474f" stroke-width="2" marker-end="url(#b)"/>
+  <path d="M345 160 L345 196" stroke="#37474f" stroke-width="2" marker-end="url(#b)"/>
+  <path d="M440 250 L495 195" stroke="#37474f" stroke-width="2" marker-end="url(#b)"/>
+  <path d="M680 165 L726 165" stroke="#37474f" stroke-width="2" marker-end="url(#b)"/>
+  <path d="M805 220 L805 330 L105 330 L105 164" fill="none" stroke="#37474f" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#b)"/>
+  <path d="M760 220 L760 310 L440 310 L440 140" fill="none" stroke="#ef6c00" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#b)"/>
+  <text x="600" y="305" text-anchor="middle" font-size="12" fill="#ef6c00">update state</text>
+  <text x="450" y="348" text-anchor="middle" font-size="12" fill="#37474f">next step: feed the token back through the model (KV cache)</text>
+  <rect x="20" y="365" width="860" height="52" rx="8" fill="#fdecea" stroke="#c62828"/>
+  <text x="40" y="387" font-size="13" fill="#1b1b1b"><tspan font-weight="bold" fill="#c62828">Guarantee and price: </tspan>every output parses and validates; but greedy masking picks the best next token, not the most</text>
+  <text x="40" y="406" font-size="13" fill="#1b1b1b">probable valid output, and it renormalizes the model's distribution onto outputs the model may consider unlikely.</text>
+</svg>

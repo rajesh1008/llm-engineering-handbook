@@ -1,0 +1,40 @@
+# ch07 quantise.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+=== SmolLM2-135M ===
+1. Weight distribution: max |w| / RMS(w) per matrix, median and max over the layers
+   self_attn.q_proj   median   10.9   max   18.5   (a Gaussian matrix of this size: about 5)
+   self_attn.k_proj   median    9.1   max   17.8   (a Gaussian matrix of this size: about 5)
+   self_attn.v_proj   median    5.9   max   15.2   (a Gaussian matrix of this size: about 5)
+   self_attn.o_proj   median   11.7   max   37.1   (a Gaussian matrix of this size: about 5)
+   mlp.gate_proj      median   13.8   max   52.0   (a Gaussian matrix of this size: about 5)
+   mlp.up_proj        median   11.5   max   31.1   (a Gaussian matrix of this size: about 5)
+   mlp.down_proj      median   16.5   max   30.6   (a Gaussian matrix of this size: about 5)
+
+2. Relative error ||W - Q(W)|| / ||W|| for the down projection of block 15 (576x1536)
+   int8 per-tensor           0.0380    8.00 bits/weight
+   int8 per-channel          0.0106    8.01 bits/weight
+   int4 per-channel          0.1919    4.01 bits/weight
+   int4 per-channel asym     0.1615    4.01 bits/weight
+   int4 group 128            0.1334    4.12 bits/weight
+   int4 group 128 asym       0.1105    4.16 bits/weight
+   int4 group 32 asym        0.0846    4.62 bits/weight
+   int3 group 128 asym       0.2362    3.15 bits/weight
+   int3 group 32 asym        0.1811    3.59 bits/weight
+   int2 group 32 asym        0.4201    2.56 bits/weight
+
+3. Whole-model weight-only quantisation (round to nearest)
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare | weight MB
+                 float32 baseline |    134.5 |    19.58 |       41.21 |  0.0000 | 100.0% |   100% |   82% |       538
+                         bfloat16 |    134.5 |    24.65 |       49.70 |  0.0770 |  92.0% |   100% |   82% |       269
+                  int8 per-tensor |    134.5 |    20.24 |       43.35 |  0.0722 |  87.8% |   100% |   92% |       163
+                 int8 per-channel |    134.5 |    19.70 |       41.41 |  0.0075 |  96.6% |   100% |   82% |       163
+                 int4 per-channel |    134.5 |    44.11 |      107.67 |  0.8967 |  49.5% |    75% |   28% |       110
+            int4 per-channel asym |    134.5 |    33.30 |       70.94 |  0.5771 |  59.8% |    88% |   22% |       110
+                   int4 group 128 |    134.5 |    31.17 |       64.84 |  0.4917 |  62.7% |    95% |   42% |       111
+              int4 group 128 asym |    134.5 |    26.46 |       56.23 |  0.3292 |  70.1% |    88% |   32% |       112
+               int4 group 32 asym |    134.5 |    23.51 |       48.26 |  0.2236 |  73.9% |   100% |   60% |       118
+              int3 group 128 asym |    134.5 |   156.92 |      260.54 |  2.1686 |  33.0% |    42% |   10% |        98
+               int3 group 32 asym |    134.5 |    53.17 |      104.29 |  1.0632 |  50.3% |    98% |   42% |       104
+               int2 group 32 asym |    134.5 | 111236.77 |    80609.43 |  8.2338 |   2.3% |     0% |    5% |        91
+

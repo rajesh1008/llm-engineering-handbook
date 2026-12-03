@@ -1,0 +1,50 @@
+# ch07 baseline.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Baseline record
+   model           HuggingFaceTB/SmolLM2-135M
+   revision        93efa2f097d5
+   weights sha256  80521b40281d6ce7...  (269 MB on disk)
+   dtype, threads  torch.float32, 8
+   eval set wiki      32 windows x  512 tokens =  16384 tokens, digest b155fa400b41
+   eval set kl         8 windows x  256 tokens =   2048 tokens, digest a1e002f3b958
+   eval set kestrel    5 windows x  256 tokens =   1280 tokens, digest af39cae20d4e
+   eval set calib     16 windows x  256 tokens =   4096 tokens, digest 5b31964f20ca
+   fact probe      40 common + 40 rare capitals, 40-way choice within each half
+
+2. Baseline metrics (full suite took 21 s on the box)
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+             SmolLM2-135M float32 |    134.5 |    19.58 |       41.21 |  0.0000 | 100.0% |   100% |   82%
+
+3. Same model, same data, different numeric path (wiki perplexity to 4 decimals)
+   run 1, batch 8, 8 threads        19.5759
+   run 2, batch 8, 8 threads        19.5759   identical: True
+   batch 1, 8 threads               19.5759
+   first 8 windows, 1 thread        20.8544   (8 threads: 20.8544)
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+         same weights in bfloat16 |    134.5 |    19.98 |       41.32 |  0.0090 |  97.2% |   100% |   80%
+
+4. Same 16,384 test tokens, different window length (each window starts with no context)
+   window    64 tokens: perplexity 51.44
+   window   128 tokens: perplexity 33.62
+   window   256 tokens: perplexity 24.38
+   window   512 tokens: perplexity 19.58
+   window  1024 tokens: perplexity 16.04
+   window  2048 tokens: perplexity 13.85
+
+5. Uncertainty
+   wiki perplexity 19.58, 95% bootstrap interval over the 32 windows [17.28, 22.19]
+   rare-fact accuracy 82% on 40 items, 95% Wilson interval [68%, 91%]
+   variant with block 15 removed: perplexity 22.85, unpaired interval [20.04, 25.84]
+   paired ratio variant/baseline 1.1674, 95% interval [1.1526, 1.1818]; windows where the variant is worse: 32/32
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+                         baseline |    134.5 |    19.58 |       41.21 |  0.0000 | 100.0% |   100% |   82%
+                 block 15 removed |    131.0 |    22.85 |       46.47 |  0.1300 |  80.1% |   100% |   78%
+
+6. Baseline for the second model (its own tokenizer, so its perplexities are not comparable with SmolLM2's)
+   eval set wiki      32 windows x  512 tokens, digest 36823910239c
+   eval set kl         8 windows x  256 tokens, digest 8743c3151880
+   eval set kestrel    5 windows x  256 tokens, digest 0abcb6126760
+   eval set calib     16 windows x  256 tokens, digest cc1ba8ba1730
+                          variant | params M | wiki ppl | kestrel ppl | KL nats |  top-1 | common |  rare
+             Qwen2.5-0.5B float32 |    494.0 |    15.78 |       34.56 |       - |      - |   100% |   85%

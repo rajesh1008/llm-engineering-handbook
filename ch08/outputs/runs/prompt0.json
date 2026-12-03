@@ -1,0 +1,32 @@
+{
+ "run": "prompt0",
+ "prompt_tokens_in": 119.87,
+ "in": {
+  "exact": 0.0,
+  "valid": 0.0,
+  "line": 0.0,
+  "urgency": 0.0,
+  "refer": 0.0
+ },
+ "sample_in": [
+  "{\n  \"claim\": {\n    \"motor\": {\n      \"home\": {\n        \"home_type\": \"house\",\n        \"home",
+  "{\n  \"claim\": {\n    \"motor\": {\n      \"home\": {\n        \"home_type\": \"car\",\n        \"home",
+  "JSON:\n\n```json\n{\n  \"claim\": {\n    \"motor\": {\n      \"home\": {\n        \"travel\": {"
+ ],
+ "prompt_tokens_shift": 124.62,
+ "shift": {
+  "exact": 0.0,
+  "valid": 0.0,
+  "line": 0.0,
+  "urgency": 0.0,
+  "refer": 0.0
+ },
+ "sample_shift": [
+  "{\n  \"claim\": {\n    \"motor\": {\n      \"home\": {\n        \"home_address\": \"123 Main Street",
+  "{\n  \"claim\": {\n    \"motor\": {\n      \"home\": {\n        \"home_address\": \"123 Main Street",
+  "{\n  \"claim\": {\n    \"motor\": {\n      \"home\": {\n        \"home_type\": \"home\",\n        \"home"
+ ],
+ "trainable": 0,
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "seconds_total": 600.2177546024323
+}

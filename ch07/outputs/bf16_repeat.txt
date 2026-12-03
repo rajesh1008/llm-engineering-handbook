@@ -1,0 +1,8 @@
+# ch07 bf16_repeat.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+   run | float32 wiki ppl | float32 kestrel ppl | bfloat16 wiki ppl | bfloat16 kestrel ppl
+     1 |            19.58 |               41.21 |             23.00 |                46.15
+     2 |            19.58 |               41.21 |             23.60 |                42.03
+     3 |            19.58 |               41.21 |             20.90 |                41.92
+     4 |            19.58 |               41.21 |             19.95 |                41.47

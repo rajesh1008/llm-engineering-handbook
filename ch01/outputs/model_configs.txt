@@ -1,0 +1,16 @@
+# ch01 model_configs.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+model                            layers hidden heads  kv  experts active  KV bytes/token (bf16)
+HuggingFaceTB/SmolLM2-135M           30    576     9   3        0      0     23,040 (K+V)
+Qwen/Qwen3-0.6B                      28   1024    16   8        0      0    114,688 (K+V)
+unsloth/Llama-3.2-1B-Instruct        16   2048    32   8        0      0     32,768 (K+V)
+Qwen/Qwen3-30B-A3B                   48   2048    32   4      128      8     98,304 (K+V)
+deepseek-ai/DeepSeek-V3              61   7168   128 128      256      8     70,272 (latent (MLA))
+
+KV cache for one 32k-token conversation:
+  HuggingFaceTB/SmolLM2-135M         0.70 GiB
+  Qwen/Qwen3-0.6B                    3.50 GiB
+  unsloth/Llama-3.2-1B-Instruct      1.00 GiB
+  Qwen/Qwen3-30B-A3B                 3.00 GiB
+  deepseek-ai/DeepSeek-V3            2.14 GiB

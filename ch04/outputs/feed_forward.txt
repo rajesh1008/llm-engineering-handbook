@@ -1,0 +1,33 @@
+# ch04 feed_forward.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+unigram baseline (predict each byte from its training frequency): val loss 3.1685
+
+             x    -3.0    -1.0    -0.5     0.0     0.5     1.0     3.0
+          ReLU   0.000   0.000   0.000   0.000   0.500   1.000   3.000
+  GELU (exact)  -0.004  -0.159  -0.154   0.000   0.346   0.841   2.996
+   GELU (tanh)  -0.004  -0.159  -0.154   0.000   0.346   0.841   2.996
+  SiLU / Swish  -0.142  -0.269  -0.189   0.000   0.311   0.731   2.858
+max |GELU exact - GELU tanh| on [-6, 6]: 4.74e-04
+most negative output: GELU -0.1700 at x=-0.75, SiLU -0.2785 at x=-1.28
+
+classic, 4d    hidden  768:  294,912 parameters,  589,824 multiply-adds x2 per token
+SwiGLU, 4d     hidden  768:  442,368 parameters,  884,736 multiply-adds x2 per token
+SwiGLU, 8d/3   hidden  512:  294,912 parameters,  589,824 multiply-adds x2 per token
+
+400 steps x 32 sequences of 128 bytes, 6 layers, d=192, pre-norm RMSNorm, lr 1e-3
+          feed-forward | hidden |    params | val loss | bits/byte |  secs
+      ReLU, 2 matrices |    768 | 2,705,856 |   1.7358 |     2.504 |    60
+      GELU, 2 matrices |    768 | 2,705,856 |   1.8813 |     2.714 |    50
+     GeGLU, 3 matrices |    512 | 2,705,856 |   1.7033 |     2.457 |    42
+    SwiGLU, 3 matrices |    512 | 2,705,856 |   1.7019 |     2.455 |    60
+SwiGLU, wide (more params) |    768 | 3,590,592 |   1.6831 |     2.428 |    53
+     GELU, narrow (1d) |    192 | 1,378,752 |   1.8618 |     2.686 |    27
+
+model                              d ffn width  ratio         activation  FFN share of block
+gpt2                             768      3072   4.00           gelu_new               66.7%
+HuggingFaceTB/SmolLM2-135M       576      1536   2.67       silu (gated)               75.0%
+Qwen/Qwen3-0.6B                 1024      3072   3.00       silu (gated)               60.0%
+unsloth/gemma-3-1b-pt           1152      6912   6.00 gelu_pytorch_tanh (gated)               89.0%
+unsloth/Llama-3.2-1B-Instruct   2048      8192   4.00       silu (gated)               82.8%
+allenai/OLMo-2-0425-1B          2048      8192   4.00       silu (gated)               75.0%

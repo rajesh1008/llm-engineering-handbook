@@ -1,0 +1,2 @@
+# Section 10.7
+Run `python ch10/video_lab.py` with NumPy installed. All input frames are generated arrays; no external video, codec or pretrained model. Queue times are simulated, not wall-clock observations. For optional processor integration install a compatible Transformers, torchvision and torchcodec stack, pin the model revision, and supply a licensed local clip. `video_processor_probe_unexecuted.py` was syntax checked only. Verify actual sampled indices and timestamps, then extend to actual VLM inference and workload profiling before production use.

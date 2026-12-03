@@ -1,0 +1,20 @@
+# ch02 sliding_window.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+stream length: 122 tokens
+context=8 stride=8: 15 windows
+context=8 stride=4: 29 windows
+context=8 stride=1: 114 windows
+
+first window, input vs target (target is input shifted by one):
+         'Claim' -> 's'
+             's' -> ' for'
+          ' for' -> ' water'
+        ' water' -> ' damage'
+       ' damage' -> ' must'
+         ' must' -> ' be'
+           ' be' -> ' reported'
+     ' reported' -> ' within'
+
+one batch: inputs (4, 8), targets (4, 8), dtype torch.int64
+after embedding lookup: (4, 8, 16)  (batch, positions, embedding dim)

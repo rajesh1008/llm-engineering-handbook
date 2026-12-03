@@ -1,0 +1,63 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "tau_bench_reliability": {
+    "1": {
+      "pass_at_k": 0.6750000000000002,
+      "pass_pow_k": 0.6750000000000002
+    },
+    "2": {
+      "pass_at_k": 0.8732592592592594,
+      "pass_pow_k": 0.47674074074074074
+    },
+    "4": {
+      "pass_at_k": 0.971531746031746,
+      "pass_pow_k": 0.26219047619047614
+    },
+    "8": {
+      "pass_at_k": 0.9949629629629629,
+      "pass_pow_k": 0.10296296296296296
+    }
+  },
+  "horizon_compounding": {
+    "1": {
+      "unverified": 0.9258333333333333,
+      "step_verified": 0.9858333333333333
+    },
+    "3": {
+      "unverified": 0.765,
+      "step_verified": 0.9475000000000001
+    },
+    "5": {
+      "unverified": 0.6533333333333334,
+      "step_verified": 0.9216666666666667
+    },
+    "10": {
+      "unverified": 0.4366666666666667,
+      "step_verified": 0.8491666666666666
+    },
+    "15": {
+      "unverified": 0.2758333333333333,
+      "step_verified": 0.785
+    }
+  },
+  "multi_agent_attribution": {
+    "success": 0.715,
+    "planner_fail": 0.09666666666666666,
+    "retriever_fail": 0.08833333333333333,
+    "tool_exec_fail": 0.0675,
+    "verifier_miss": 0.0325
+  },
+  "db_state_contract_demo": {
+    "alt_valid_order_passed": true,
+    "unverified_write_errors": [
+      "policy_violation:unverified_write"
+    ],
+    "duplicate_payout_errors": [
+      "idempotency_breach:duplicate_payout"
+    ]
+  }
+}

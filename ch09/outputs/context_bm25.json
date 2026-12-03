@@ -1,0 +1,8 @@
+{
+ "bm25": {
+  "max_abs_diff": 8.881784197001252e-16,
+  "same_rank": 15,
+  "n": 15,
+  "mean_gold_rank": 4.0
+ }
+}

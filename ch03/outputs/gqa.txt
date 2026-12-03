@@ -1,0 +1,19 @@
+# ch03 gqa.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+d_model=1024, 16 query heads, head dim 64; decode attention over a 32,768-token cache
+KV heads | name | attn params | cache bytes/token/layer | naive repeat | grouped read
+      16 |  MHA |   4,194,304 |                   4,096 |     33.78 ms |      1.96 ms
+       8 |  GQA |   3,145,728 |                   2,048 |     33.88 ms |      0.84 ms
+       4 |  GQA |   2,621,440 |                   1,024 |     30.56 ms |      1.31 ms
+       2 |  GQA |   2,359,296 |                     512 |     31.33 ms |      1.11 ms
+       1 |  MQA |   2,228,224 |                     256 |     29.50 ms |      1.24 ms
+(naive and grouped paths give identical outputs; checked with allclose)
+
+GPT-2 small (12 heads per layer) on 537 tokens of Kestrel text, no retraining:
+  12 KV heads (original MHA): perplexity    51.39  cache x1
+   6 KV heads: mean-pooled   324.49 | keep-first-head   1754.13  cache x0.50
+   4 KV heads: mean-pooled   406.86 | keep-first-head   6063.62  cache x0.33
+   3 KV heads: mean-pooled   482.49 | keep-first-head   5126.80  cache x0.25
+   2 KV heads: mean-pooled   553.40 | keep-first-head   5112.27  cache x0.17
+   1 KV heads: mean-pooled   674.77 | keep-first-head   5997.67  cache x0.08

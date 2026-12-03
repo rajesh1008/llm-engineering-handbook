@@ -1,0 +1,23 @@
+# ch04 gpt_end_to_end.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+== gpt2: 512 tokens of Kestrel claims text
+   parameters: reference 124,439,808 | kgpt 124,439,808
+   max |logit difference| 3.55e-04 (logits range -338.7 to 178.2)
+   same top-1 token at 100.0% of positions | perplexity reference 51.762, kgpt 51.762
+   loaded with the library's default dtype (torch.float32): max |logit difference| vs float32 0.00e+00, same top-1 100.0%
+
+== HuggingFaceTB/SmolLM2-135M: 512 tokens of Kestrel claims text
+   parameters: reference 134,515,008 | kgpt 134,515,008
+   max |logit difference| 0.00e+00 (logits range -28.4 to 41.3)
+   same top-1 token at 100.0% of positions | perplexity reference 35.436, kgpt 35.436
+   loaded with the library's default dtype (torch.bfloat16): max |logit difference| vs float32 2.69e+00, same top-1 95.9%
+
+== HuggingFaceTB/SmolLM2-135M: one configuration mistake at a time (perplexity on the same 512 tokens; KL from the correct model)
+                               variant | perplexity | KL nats/token | same top-1 | greedy continuation
+                          correct port |     35.436 |        0.0000 |     100.0% | ' the following conditions:\n\n(1) The installation shall be located'
+   rope base 10,000 instead of 100,000 |     37.742 |        0.1053 |      79.5% | ' the following conditions:\n\n(1) The installation shall be fixed'
+     norm epsilon 1e-6 instead of 1e-5 |     35.436 |        0.0000 |     100.0% | ' the following conditions:\n\n(1) The installation shall be located'
+       KV heads tiled, not interleaved | 322248.968 |        9.1098 |       1.6% | '\n. noqa. noqa antibBonucleiciansc. noqaaghettiNAME'
+       gate and up projections swapped |   8.74e+06 |       12.4661 |       4.3% | ',, The hasattr\xa0,,, the necessit the necessit-ics'
+                    final norm skipped |  8.45e+222 |      506.5036 |       1.8% | 'firehosefirehosefirehosefirehosefirehosefirehosefirehosefirehosefirehosefirehosefirehosefirehosefirehosefirehose'

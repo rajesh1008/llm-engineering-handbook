@@ -1,0 +1,13 @@
+test_accounting (test_vision_lab.TestVision.test_accounting) ... ok
+test_aggregation (test_vision_lab.TestVision.test_aggregation) ... ok
+test_empty_mask (test_vision_lab.TestVision.test_empty_mask) ... ok
+test_invalid_patch (test_vision_lab.TestVision.test_invalid_patch) ... ok
+test_permutation (test_vision_lab.TestVision.test_permutation) ... ok
+test_position (test_vision_lab.TestVision.test_position) ... ok
+test_roundtrip (test_vision_lab.TestVision.test_roundtrip) ... ok
+test_torch_parity (test_vision_lab.TestVision.test_torch_parity) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.246s
+
+OK

@@ -1,0 +1,17 @@
+Observed archived prompting results; 100 synthetic notes per split
+split  baseline   95% Wilson     candidate  95% Wilson    exact paired p
+in      0/100  [ 0.00%, 3.70%]    7/100  [ 3.43%,13.75%]  0.015625
+shift   0/100  [ 0.00%, 3.70%]    5/100  [ 2.15%,11.18%]  0.062500
+Illustrative prefill weight-token proxy ratio: 29.82x (0.5B x 435 vs 135M x 54 tokens; not measured cost)
+Inference assumes independent/exchangeable notes within each split; template clusters may violate this.
+
+All completed runs: exact match with 95% Wilson interval (marginal, not paired)
+run        in: k/n   95% Wilson          shift: k/n  95% Wilson
+prompt0      0/100 [ 0.00%, 3.70%]     0/100 [ 0.00%, 3.70%]
+prompt3      7/100 [ 3.43%,13.75%]     5/100 [ 2.15%,11.18%]
+qwen3shot   12/100 [ 7.00%,19.81%]     4/100 [ 1.57%, 9.84%]
+full        49/100 [39.42%,58.65%]    24/100 [16.69%,33.23%]
+lora_qv     18/100 [11.70%,26.67%]     6/100 [ 2.78%,12.48%]
+lora_all    32/100 [23.67%,41.66%]    19/100 [12.51%,27.78%]
+dora_all    35/100 [26.36%,44.75%]    18/100 [11.70%,26.67%]
+qlora_all   39/100 [30.02%,48.80%]     8/100 [ 4.11%,15.00%]

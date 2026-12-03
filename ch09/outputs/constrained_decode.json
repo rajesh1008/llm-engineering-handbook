@@ -1,0 +1,156 @@
+{
+ "zero-shot|constrained greedy|in": {
+  "exact": 0.04,
+  "valid": 1.0,
+  "line": 0.33,
+  "urgency": 0.31,
+  "refer": 0.3,
+  "schema_valid": 1.0,
+  "secs_per_note": 5.022632958889008
+ },
+ "zero-shot|exact search (18)|in": {
+  "exact": 0.04,
+  "valid": 1.0,
+  "line": 0.37,
+  "urgency": 0.31,
+  "refer": 0.26,
+  "schema_valid": 1.0,
+  "secs_per_note": 3.0863134837150574
+ },
+ "zero-shot|in|mask_ms_per_step": 0.2667311314320095,
+ "zero-shot|in|steps": 22.83,
+ "zero-shot|XGrammar (library)|in": {
+  "exact": 0.04,
+  "valid": 1.0,
+  "line": 0.33,
+  "urgency": 0.31,
+  "refer": 0.3,
+  "schema_valid": 1.0,
+  "secs_per_note": 3.3049741840362548
+ },
+ "zero-shot|in|samples": {
+  "greedy": [
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}"
+  ],
+  "exact": [
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}"
+  ]
+ },
+ "zero-shot|constrained greedy|shift": {
+  "exact": 0.05,
+  "valid": 1.0,
+  "line": 0.38,
+  "urgency": 0.24,
+  "refer": 0.36,
+  "schema_valid": 1.0,
+  "secs_per_note": 1.884266722202301
+ },
+ "zero-shot|exact search (18)|shift": {
+  "exact": 0.02,
+  "valid": 1.0,
+  "line": 0.36,
+  "urgency": 0.24,
+  "refer": 0.35,
+  "schema_valid": 1.0,
+  "secs_per_note": 1.284396345615387
+ },
+ "zero-shot|shift|mask_ms_per_step": 0.2350740926291401,
+ "zero-shot|shift|steps": 23.1,
+ "zero-shot|XGrammar (library)|shift": {
+  "exact": 0.05,
+  "valid": 1.0,
+  "line": 0.38,
+  "urgency": 0.24,
+  "refer": 0.36,
+  "schema_valid": 1.0,
+  "secs_per_note": 1.5333049201965332
+ },
+ "zero-shot|shift|samples": {
+  "greedy": [
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}"
+  ],
+  "exact": [
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": false}",
+   "{\"line\": \"motor\", \"urgency\": \"urgent\", \"refer\": true}"
+  ]
+ },
+ "3-shot|constrained greedy|in": {
+  "exact": 0.08,
+  "valid": 1.0,
+  "line": 0.32,
+  "urgency": 0.22,
+  "refer": 0.72,
+  "schema_valid": 1.0,
+  "secs_per_note": 1.9613883447647096
+ },
+ "3-shot|exact search (18)|in": {
+  "exact": 0.08,
+  "valid": 1.0,
+  "line": 0.32,
+  "urgency": 0.22,
+  "refer": 0.72,
+  "schema_valid": 1.0,
+  "secs_per_note": 2.208405017852783
+ },
+ "3-shot|in|mask_ms_per_step": 0.17417264909123664,
+ "3-shot|in|steps": 22,
+ "3-shot|in|samples": {
+  "greedy": [
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}"
+  ],
+  "exact": [
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}"
+  ]
+ },
+ "3-shot|constrained greedy|shift": {
+  "exact": 0.06,
+  "valid": 1.0,
+  "line": 0.32,
+  "urgency": 0.2,
+  "refer": 0.66,
+  "schema_valid": 1.0,
+  "secs_per_note": 1.8173891115188598
+ },
+ "3-shot|exact search (18)|shift": {
+  "exact": 0.08,
+  "valid": 1.0,
+  "line": 0.34,
+  "urgency": 0.2,
+  "refer": 0.66,
+  "schema_valid": 1.0,
+  "secs_per_note": 1.905084056854248
+ },
+ "3-shot|shift|mask_ms_per_step": 0.15833321999294145,
+ "3-shot|shift|steps": 22,
+ "3-shot|shift|samples": {
+  "greedy": [
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}"
+  ],
+  "exact": [
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+   "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}"
+  ]
+ },
+ "agree": {
+  "zero-shot|in|greedy_vs_exact": 0.84,
+  "zero-shot|in|greedy_vs_xgrammar": 1.0,
+  "zero-shot|shift|greedy_vs_exact": 0.48,
+  "zero-shot|shift|greedy_vs_xgrammar": 1.0,
+  "3-shot|in|greedy_vs_exact": 1.0,
+  "3-shot|shift|greedy_vs_exact": 0.98
+ }
+}

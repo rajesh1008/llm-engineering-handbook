@@ -1,0 +1,78 @@
+{
+ "run": "lora_all",
+ "trainable": 2442240,
+ "total": 136957248,
+ "prompt_tokens_in": 53.87,
+ "loss_log": [
+  [
+   0,
+   3.5203
+  ],
+  [
+   10,
+   1.6358
+  ],
+  [
+   20,
+   0.2672
+  ],
+  [
+   30,
+   0.0947
+  ],
+  [
+   40,
+   0.0795
+  ],
+  [
+   50,
+   0.1216
+  ],
+  [
+   60,
+   0.1103
+  ],
+  [
+   70,
+   0.0647
+  ],
+  [
+   79,
+   0.0708
+  ]
+ ],
+ "train_seconds": 2730.243530035019,
+ "lr": 0.0005,
+ "steps": 80,
+ "batch": 8,
+ "in": {
+  "exact": 0.32,
+  "valid": 1.0,
+  "line": 0.99,
+  "urgency": 0.53,
+  "refer": 0.7
+ },
+ "sample_in": [
+  "{\"line\": \"home\", \"urgency\": \"urgent\", \"refer\": false}",
+  "{\"line\": \"motor\", \"urgency\": \"standard\", \"refer\": false}",
+  "{\"line\": \"travel\", \"urgency\": \"standard\", \"refer\": false}"
+ ],
+ "shift": {
+  "exact": 0.19,
+  "valid": 1.0,
+  "line": 0.84,
+  "urgency": 0.33,
+  "refer": 0.64
+ },
+ "sample_shift": [
+  "{\"line\": \"travel\", \"urgency\": \"standard\", \"refer\": false}",
+  "{\"line\": \"travel\", \"urgency\": \"urgent\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"urgent\", \"refer\": false}"
+ ],
+ "retention": {
+  "wiki_ppl": 26.700537715913953,
+  "kl": 0.07677321508526802,
+  "top1": 0.82861328125
+ },
+ "seconds_total": 2938.4182183742523
+}

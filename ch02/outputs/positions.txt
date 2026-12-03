@@ -1,0 +1,17 @@
+# ch02 positions.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+sinusoidal encodings (d=8), first 4 dims:
+  pos  0: [0.0, 1.0, 0.0, 1.0]
+  pos  1: [0.841, 0.54, 0.1, 0.995]
+  pos  2: [0.909, -0.416, 0.199, 0.98]
+  pos 50: [-0.262, 0.965, -0.959, 0.284]
+
+RoPE: the q.k score depends only on the distance between positions
+  q at    5, k at    3 (distance 2): score = +0.03367
+  q at  105, k at  103 (distance 2): score = +0.03367
+  q at 1005, k at 1003 (distance 2): score = +0.03367
+  q at    5, k at    1 (distance 4): score = +1.51667
+  q at  105, k at  101 (distance 4): score = +1.51667
+
+norm preserved: |q|=3.39533, |rope(q, 777)|=3.39533

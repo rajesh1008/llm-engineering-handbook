@@ -1,0 +1,2147 @@
+{
+  "evidence_type": "Executed CPU Track A synthetic autoregressive laboratory",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "baseline_reference": {
+    "gold_utility": 0.125,
+    "unsupported_rate": 0.6552734375,
+    "mean_length": 4.8369140625,
+    "truncation_rate": 0.3505859375,
+    "exact_step_kl": 0.0,
+    "policy_entropy": 1.67564823800668
+  },
+  "worked_examples": {
+    "mixed_binary": {
+      "rewards": [
+        1.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "mean": 0.5,
+      "pop_std": 0.5,
+      "advantages": [
+        1.0,
+        -1.0,
+        1.0,
+        -1.0
+      ]
+    },
+    "degenerate": {
+      "all_fail_adv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "all_succeed_adv": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "outlier": {
+      "rewards": [
+        0.0,
+        0.0,
+        0.0,
+        10.0
+      ],
+      "mean": 2.5,
+      "pop_std": 4.330127,
+      "standardised_adv": [
+        -0.57735,
+        -0.57735,
+        -0.57735,
+        1.732051
+      ],
+      "centred_adv": [
+        -2.5,
+        -2.5,
+        -2.5,
+        7.5
+      ]
+    },
+    "tiny_variance": {
+      "rewards": [
+        0.5,
+        0.5001,
+        0.5,
+        0.5
+      ],
+      "pop_std": 4.33e-05,
+      "adv_eps_1e8": [
+        -0.577217,
+        1.731651,
+        -0.577217,
+        -0.577217
+      ],
+      "adv_eps_1e2": [
+        -0.002489,
+        0.007468,
+        -0.002489,
+        -0.002489
+      ]
+    },
+    "length_weighting": {
+      "grpo_seq_mean_per_token_weight_short": 0.125,
+      "grpo_seq_mean_per_token_weight_long": 0.0125,
+      "token_mean_per_token_weight": 0.022727,
+      "dr_grpo_const_per_token_weight": 0.0125
+    },
+    "stale_and_k3": {
+      "ratio": 2.225541,
+      "clipped_sym_02": 1.2,
+      "clipped_asym_028": 1.28,
+      "schulman_k3": 0.249329
+    }
+  },
+  "summary": {
+    "adv_unnormalised": {
+      "gold_utility": {
+        "mean": 0.9609375,
+        "std": 0.007606329066111929
+      },
+      "unsupported_rate": {
+        "mean": 0.013346354166666666,
+        "std": 0.004391516133864597
+      },
+      "mean_length": {
+        "mean": 2.9820963541666665,
+        "std": 0.5310694568496567
+      },
+      "exact_step_kl": {
+        "mean": 1.1943953263376805,
+        "std": 0.06044497801801126
+      },
+      "policy_entropy": {
+        "mean": 0.5438595321070346,
+        "std": 0.015841422292760914
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.525925925925926,
+        "std": 0.044521538074708544
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.002249977066897011,
+        "std": 0.00014948576921689258
+      },
+      "final_train_k3_kl": {
+        "mean": 1.3377425162828054,
+        "std": 0.28863735711501404
+      }
+    },
+    "adv_centred": {
+      "gold_utility": {
+        "mean": 0.9270833333333334,
+        "std": 0.01120094435812842
+      },
+      "unsupported_rate": {
+        "mean": 0.037760416666666664,
+        "std": 0.00860015938386908
+      },
+      "mean_length": {
+        "mean": 3.7457682291666665,
+        "std": 0.23973410464832098
+      },
+      "exact_step_kl": {
+        "mean": 0.8940533383887951,
+        "std": 0.04737642832068526
+      },
+      "policy_entropy": {
+        "mean": 0.8381202611346064,
+        "std": 0.021780072476698744
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.4222222222222222,
+        "std": 0.027591971158798783
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0024668943524905423,
+        "std": 0.000851821903044543
+      },
+      "final_train_k3_kl": {
+        "mean": 0.9946911625410181,
+        "std": 0.0498634765276506
+      }
+    },
+    "adv_standardised": {
+      "gold_utility": {
+        "mean": 0.9596354166666666,
+        "std": 0.004391516133864596
+      },
+      "unsupported_rate": {
+        "mean": 0.017903645833333332,
+        "std": 0.0024359748611809512
+      },
+      "mean_length": {
+        "mean": 3.6881510416666665,
+        "std": 0.033072019549840535
+      },
+      "exact_step_kl": {
+        "mean": 1.0465624048571953,
+        "std": 0.037218897932192914
+      },
+      "policy_entropy": {
+        "mean": 0.7015282984529089,
+        "std": 0.03994357808831576
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.49444444444444446,
+        "std": 0.00785674201318386
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0027091701663590657,
+        "std": 0.0006002742771535929
+      },
+      "final_train_k3_kl": {
+        "mean": 1.2149175052130534,
+        "std": 0.23647239170001041
+      }
+    },
+    "group_G2": {
+      "gold_utility": {
+        "mean": 0.7975260416666666,
+        "std": 0.07747259058666621
+      },
+      "unsupported_rate": {
+        "mean": 0.10709635416666667,
+        "std": 0.03640306916391737
+      },
+      "mean_length": {
+        "mean": 3.9127604166666665,
+        "std": 0.162728512498085
+      },
+      "exact_step_kl": {
+        "mean": 0.8967755132022998,
+        "std": 0.07564712462849496
+      },
+      "policy_entropy": {
+        "mean": 0.8428148923256623,
+        "std": 0.03818339408220403
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.7166666666666667,
+        "std": 0.03175264481385599
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.005672113014368017,
+        "std": 0.0009410698239586079
+      },
+      "final_train_k3_kl": {
+        "mean": 0.6431354691272174,
+        "std": 0.0566272008089635
+      }
+    },
+    "group_G4": {
+      "gold_utility": {
+        "mean": 0.9521484375,
+        "std": 0.0028749221570077625
+      },
+      "unsupported_rate": {
+        "mean": 0.022135416666666668,
+        "std": 0.004672102895314884
+      },
+      "mean_length": {
+        "mean": 3.3401692708333335,
+        "std": 0.13624437170818146
+      },
+      "exact_step_kl": {
+        "mean": 1.0734767814147357,
+        "std": 0.047397304266986545
+      },
+      "policy_entropy": {
+        "mean": 0.6991718169372216,
+        "std": 0.05403074742457987
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.5870370370370371,
+        "std": 0.031860463952009706
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.003383927306963351,
+        "std": 0.0013074730782365546
+      },
+      "final_train_k3_kl": {
+        "mean": 1.4146093333786782,
+        "std": 0.274486368950943
+      }
+    },
+    "group_G16": {
+      "gold_utility": {
+        "mean": 0.9801432291666666,
+        "std": 0.002563153604821553
+      },
+      "unsupported_rate": {
+        "mean": 0.010091145833333334,
+        "std": 0.0020066451832581305
+      },
+      "mean_length": {
+        "mean": 3.8173828125,
+        "std": 0.2516021255023329
+      },
+      "exact_step_kl": {
+        "mean": 1.0729065414337153,
+        "std": 0.06521888183188486
+      },
+      "policy_entropy": {
+        "mean": 0.6537954320421863,
+        "std": 0.06089330099949142
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.42777777777777776,
+        "std": 0.02268046058132571
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0017528612657337964,
+        "std": 0.0002616236661263441
+      },
+      "final_train_k3_kl": {
+        "mean": 1.330102200187208,
+        "std": 0.3539485407959162
+      }
+    },
+    "clip_0.1": {
+      "gold_utility": {
+        "mean": 0.9573567708333334,
+        "std": 0.014046516282806912
+      },
+      "unsupported_rate": {
+        "mean": 0.023763020833333332,
+        "std": 0.00560047217906421
+      },
+      "mean_length": {
+        "mean": 3.8704427083333335,
+        "std": 0.227570960374453
+      },
+      "exact_step_kl": {
+        "mean": 1.017215912590479,
+        "std": 0.025232551614117686
+      },
+      "policy_entropy": {
+        "mean": 0.7082524158384628,
+        "std": 0.03223764824765625
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.4277777777777778,
+        "std": 0.031752644813856014
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.03183009327010768,
+        "std": 0.001704224438868662
+      },
+      "final_train_k3_kl": {
+        "mean": 1.1857991576444755,
+        "std": 0.3705612951474493
+      }
+    },
+    "clip_0.4": {
+      "gold_utility": {
+        "mean": 0.9632161458333334,
+        "std": 0.0024359748611809512
+      },
+      "unsupported_rate": {
+        "mean": 0.0166015625,
+        "std": 0.0039867997115611625
+      },
+      "mean_length": {
+        "mean": 3.7158203125,
+        "std": 0.37694890838531103
+      },
+      "exact_step_kl": {
+        "mean": 1.0884555398558724,
+        "std": 0.03866954692663778
+      },
+      "policy_entropy": {
+        "mean": 0.6462494482288962,
+        "std": 0.008947886208979306
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.5092592592592592,
+        "std": 0.021436735005167077
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "final_train_k3_kl": {
+        "mean": 1.0930152583438157,
+        "std": 0.2870011585740648
+      }
+    },
+    "clip_higher_0.2_0.28": {
+      "gold_utility": {
+        "mean": 0.970703125,
+        "std": 0.010365679250059021
+      },
+      "unsupported_rate": {
+        "mean": 0.016927083333333332,
+        "std": 0.003933283194529483
+      },
+      "mean_length": {
+        "mean": 3.7578125,
+        "std": 0.2628060146624758
+      },
+      "exact_step_kl": {
+        "mean": 1.040952342870294,
+        "std": 0.07321799667189935
+      },
+      "policy_entropy": {
+        "mean": 0.7013357232350694,
+        "std": 0.06872245983606426
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.48888888888888893,
+        "std": 0.01635511271542193
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.002562825734919344,
+        "std": 0.0006314231750115291
+      },
+      "final_train_k3_kl": {
+        "mean": 1.469954048693107,
+        "std": 0.5075341454978104
+      }
+    },
+    "kl_beta_0.0": {
+      "gold_utility": {
+        "mean": 0.9915364583333334,
+        "std": 0.0012179874305904756
+      },
+      "unsupported_rate": {
+        "mean": 0.0048828125,
+        "std": 0.003653962291771427
+      },
+      "mean_length": {
+        "mean": 3.6311848958333335,
+        "std": 0.25333762115062197
+      },
+      "exact_step_kl": {
+        "mean": 1.180985582583664,
+        "std": 0.08718232345351076
+      },
+      "policy_entropy": {
+        "mean": 0.5586629541389466,
+        "std": 0.08467508330631385
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.5574074074074075,
+        "std": 0.025793311624415033
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.003284699093498747,
+        "std": 0.001112414959358161
+      },
+      "final_train_k3_kl": {
+        "mean": 1.284942518443863,
+        "std": 0.3178099364779374
+      }
+    },
+    "kl_beta_0.15": {
+      "gold_utility": {
+        "mean": 0.8561197916666666,
+        "std": 0.018292996508108225
+      },
+      "unsupported_rate": {
+        "mean": 0.058919270833333336,
+        "std": 0.014046516282806912
+      },
+      "mean_length": {
+        "mean": 4.080078125,
+        "std": 0.07805579617223009
+      },
+      "exact_step_kl": {
+        "mean": 0.7972772982960213,
+        "std": 0.03970051762947974
+      },
+      "policy_entropy": {
+        "mean": 0.9348884417984594,
+        "std": 0.044828345110115284
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.32592592592592595,
+        "std": 0.04850296612484739
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0018572829538294738,
+        "std": 0.0007369553597788293
+      },
+      "final_train_k3_kl": {
+        "mean": 0.7691373615471305,
+        "std": 0.024765230660547803
+      }
+    },
+    "kl_beta_0.40": {
+      "gold_utility": {
+        "mean": 0.6175130208333334,
+        "std": 0.02757912705725929
+      },
+      "unsupported_rate": {
+        "mean": 0.20475260416666666,
+        "std": 0.010283573567012573
+      },
+      "mean_length": {
+        "mean": 4.389322916666667,
+        "std": 0.14211212135044013
+      },
+      "exact_step_kl": {
+        "mean": 0.4025768821709044,
+        "std": 0.018004324653483582
+      },
+      "policy_entropy": {
+        "mean": 1.2787703485606032,
+        "std": 0.02765797052861548
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.1537037037037037,
+        "std": 0.040656478518703985
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.001780806767070658,
+        "std": 0.00033110926942696376
+      },
+      "final_train_k3_kl": {
+        "mean": 0.4106165433249213,
+        "std": 0.04252125277031129
+      }
+    },
+    "loss_token_mean": {
+      "gold_utility": {
+        "mean": 0.9664713541666666,
+        "std": 0.0004603559773349919
+      },
+      "unsupported_rate": {
+        "mean": 0.017578125,
+        "std": 0.0034756114101664425
+      },
+      "mean_length": {
+        "mean": 3.8850911458333335,
+        "std": 0.2678290781325209
+      },
+      "exact_step_kl": {
+        "mean": 1.016277154546126,
+        "std": 0.02760697976071901
+      },
+      "policy_entropy": {
+        "mean": 0.7244836213606337,
+        "std": 0.023405397641099543
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.487037037037037,
+        "std": 0.02237601106221217
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0025804267138261924,
+        "std": 0.0007386114249296058
+      },
+      "final_train_k3_kl": {
+        "mean": 1.0567176088209747,
+        "std": 0.04569978609278595
+      }
+    },
+    "loss_dr_grpo_const": {
+      "gold_utility": {
+        "mean": 0.9186197916666666,
+        "std": 0.014046516282806914
+      },
+      "unsupported_rate": {
+        "mean": 0.0400390625,
+        "std": 0.004979511243742954
+      },
+      "mean_length": {
+        "mean": 3.9876302083333335,
+        "std": 0.29294849467016193
+      },
+      "exact_step_kl": {
+        "mean": 0.8576838822573966,
+        "std": 0.06523333340437336
+      },
+      "policy_entropy": {
+        "mean": 0.8687151717864898,
+        "std": 0.06411882184051428
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.3907407407407408,
+        "std": 0.038579012325925276
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0022341917522245495,
+        "std": 0.0010228226243157103
+      },
+      "final_train_k3_kl": {
+        "mean": 0.8666870650989938,
+        "std": 0.1240947482528451
+      }
+    },
+    "reward_noisy_0.4": {
+      "gold_utility": {
+        "mean": 0.9339192708333334,
+        "std": 0.023414883474419848
+      },
+      "unsupported_rate": {
+        "mean": 0.033203125,
+        "std": 0.013601941676937616
+      },
+      "mean_length": {
+        "mean": 3.8577473958333335,
+        "std": 0.6033788345629878
+      },
+      "exact_step_kl": {
+        "mean": 0.973007341912186,
+        "std": 0.03622909482782037
+      },
+      "policy_entropy": {
+        "mean": 0.7625791320040398,
+        "std": 0.04299461415730368
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.0023436900738585936,
+        "std": 0.00015747097115050314
+      },
+      "final_train_k3_kl": {
+        "mean": 0.9478958021804287,
+        "std": 0.18449553795296783
+      }
+    },
+    "reward_proxy_hack": {
+      "gold_utility": {
+        "mean": 0.4013671875,
+        "std": 0.11543558087394774
+      },
+      "unsupported_rate": {
+        "mean": 0.5771484375,
+        "std": 0.11121099009555599
+      },
+      "mean_length": {
+        "mean": 5.8251953125,
+        "std": 0.20579302476752886
+      },
+      "exact_step_kl": {
+        "mean": 1.1798451185774503,
+        "std": 0.027129169775447836
+      },
+      "policy_entropy": {
+        "mean": 0.26579595342623236,
+        "std": 0.014912542158606315
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.02407407407407407,
+        "std": 0.006928995160692485
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.002475494706543041,
+        "std": 0.00017110983566761902
+      },
+      "final_train_k3_kl": {
+        "mean": 1.3794936392189012,
+        "std": 0.31309980594079334
+      }
+    },
+    "stale_lag_6": {
+      "gold_utility": {
+        "mean": 0.7376302083333334,
+        "std": 0.018483163498148943
+      },
+      "unsupported_rate": {
+        "mean": 0.13248697916666666,
+        "std": 0.009512785935027641
+      },
+      "mean_length": {
+        "mean": 4.3193359375,
+        "std": 0.1466297022159566
+      },
+      "exact_step_kl": {
+        "mean": 0.5625092248356145,
+        "std": 0.019894773330688502
+      },
+      "policy_entropy": {
+        "mean": 1.1210150713584894,
+        "std": 0.03569806600502734
+      },
+      "mean_zero_var_group_frac": {
+        "mean": 0.22407407407407406,
+        "std": 0.022376011062212164
+      },
+      "mean_active_clip_frac": {
+        "mean": 0.24366378753331508,
+        "std": 0.009473297382324953
+      },
+      "final_train_k3_kl": {
+        "mean": 0.8639461227412975,
+        "std": 0.10504905176229942
+      }
+    }
+  },
+  "raw_runs": {
+    "adv_unnormalised": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "unnormalised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9658203125,
+          "unsupported_rate": 0.0107421875,
+          "mean_length": 2.298828125,
+          "truncation_rate": 0.0,
+          "exact_step_kl": 1.2798734625239838,
+          "policy_entropy": 0.5264725388162842
+        },
+        "mean_zero_var_group_frac": 0.5888888888888889,
+        "mean_active_clip_frac": 0.0023427347252395984,
+        "final_train_k3_kl": 1.703586709394085
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "unnormalised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9501953125,
+          "unsupported_rate": 0.01953125,
+          "mean_length": 3.59375,
+          "truncation_rate": 0.001953125,
+          "exact_step_kl": 1.152369859662428,
+          "policy_entropy": 0.5403180241093
+        },
+        "mean_zero_var_group_frac": 0.49444444444444446,
+        "mean_active_clip_frac": 0.002039080745003366,
+        "final_train_k3_kl": 1.3116190347037584
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "unnormalised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.966796875,
+          "unsupported_rate": 0.009765625,
+          "mean_length": 3.0537109375,
+          "truncation_rate": 0.0,
+          "exact_step_kl": 1.1509426568266294,
+          "policy_entropy": 0.5647880333955199
+        },
+        "mean_zero_var_group_frac": 0.49444444444444446,
+        "mean_active_clip_frac": 0.002368115730448069,
+        "final_train_k3_kl": 0.9980218047505729
+      }
+    ],
+    "adv_centred": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "centred",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.92578125,
+          "unsupported_rate": 0.033203125,
+          "mean_length": 3.494140625,
+          "truncation_rate": 0.0078125,
+          "exact_step_kl": 0.9442945400816235,
+          "policy_entropy": 0.8218732894207855
+        },
+        "mean_zero_var_group_frac": 0.4,
+        "mean_active_clip_frac": 0.00226158171377051,
+        "final_train_k3_kl": 1.0105858845573756
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "centred",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9140625,
+          "unsupported_rate": 0.0498046875,
+          "mean_length": 4.068359375,
+          "truncation_rate": 0.0126953125,
+          "exact_step_kl": 0.830544520860918,
+          "policy_entropy": 0.8689061446632792
+        },
+        "mean_zero_var_group_frac": 0.46111111111111114,
+        "mean_active_clip_frac": 0.003597551582378367,
+        "final_train_k3_kl": 0.92724533267731
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "centred",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.94140625,
+          "unsupported_rate": 0.0302734375,
+          "mean_length": 3.6748046875,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 0.9073209542238437,
+          "policy_entropy": 0.8235813493197542
+        },
+        "mean_zero_var_group_frac": 0.40555555555555556,
+        "mean_active_clip_frac": 0.0015415497613227498,
+        "final_train_k3_kl": 1.0462422703883685
+      }
+    ],
+    "adv_standardised": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.96484375,
+          "unsupported_rate": 0.0185546875,
+          "mean_length": 3.6982421875,
+          "truncation_rate": 0.00390625,
+          "exact_step_kl": 1.0927737045255919,
+          "policy_entropy": 0.6465757152835739
+        },
+        "mean_zero_var_group_frac": 0.5,
+        "mean_active_clip_frac": 0.002769328822869327,
+        "final_train_k3_kl": 0.9460918191583498
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9541015625,
+          "unsupported_rate": 0.0146484375,
+          "mean_length": 3.72265625,
+          "truncation_rate": 0.00390625,
+          "exact_step_kl": 1.045280054089562,
+          "policy_entropy": 0.7176734670566418
+        },
+        "mean_zero_var_group_frac": 0.5,
+        "mean_active_clip_frac": 0.003412425355056167,
+        "final_train_k3_kl": 1.17705629058111
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9599609375,
+          "unsupported_rate": 0.0205078125,
+          "mean_length": 3.6435546875,
+          "truncation_rate": 0.0087890625,
+          "exact_step_kl": 1.0016334559564322,
+          "policy_entropy": 0.7403357130185109
+        },
+        "mean_zero_var_group_frac": 0.48333333333333334,
+        "mean_active_clip_frac": 0.0019457563211517036,
+        "final_train_k3_kl": 1.5216044058997005
+      }
+    ],
+    "group_G2": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 2,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.6904296875,
+          "unsupported_rate": 0.158203125,
+          "mean_length": 3.7421875,
+          "truncation_rate": 0.0654296875,
+          "exact_step_kl": 0.8173131327898079,
+          "policy_entropy": 0.8938730938183927
+        },
+        "mean_zero_var_group_frac": 0.7555555555555555,
+        "mean_active_clip_frac": 0.00577484325850339,
+        "final_train_k3_kl": 0.6853747601757461
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 2,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.87109375,
+          "unsupported_rate": 0.076171875,
+          "mean_length": 4.1318359375,
+          "truncation_rate": 0.025390625,
+          "exact_step_kl": 0.9985391849905677,
+          "policy_entropy": 0.8020623747256094
+        },
+        "mean_zero_var_group_frac": 0.6777777777777778,
+        "mean_active_clip_frac": 0.004471616266657235,
+        "final_train_k3_kl": 0.6809381582985188
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 2,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.8310546875,
+          "unsupported_rate": 0.0869140625,
+          "mean_length": 3.8642578125,
+          "truncation_rate": 0.0244140625,
+          "exact_step_kl": 0.874474221826524,
+          "policy_entropy": 0.8325092084329846
+        },
+        "mean_zero_var_group_frac": 0.7166666666666667,
+        "mean_active_clip_frac": 0.0067698795179434255,
+        "final_train_k3_kl": 0.5630934889073872
+      }
+    ],
+    "group_G4": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 4,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.955078125,
+          "unsupported_rate": 0.015625,
+          "mean_length": 3.296875,
+          "truncation_rate": 0.0107421875,
+          "exact_step_kl": 1.1225611197179255,
+          "policy_entropy": 0.6301544737327885
+        },
+        "mean_zero_var_group_frac": 0.6277777777777778,
+        "mean_active_clip_frac": 0.005223128809015811,
+        "final_train_k3_kl": 1.7976495686625673
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 4,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9482421875,
+          "unsupported_rate": 0.0263671875,
+          "mean_length": 3.5244140625,
+          "truncation_rate": 0.0078125,
+          "exact_step_kl": 1.0884669089036023,
+          "policy_entropy": 0.7052826496491414
+        },
+        "mean_zero_var_group_frac": 0.5833333333333334,
+        "mean_active_clip_frac": 0.0026293482260475627,
+        "final_train_k3_kl": 1.2776262098330067
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 4,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.953125,
+          "unsupported_rate": 0.0244140625,
+          "mean_length": 3.19921875,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 1.009402315622679,
+          "policy_entropy": 0.7620783274297347
+        },
+        "mean_zero_var_group_frac": 0.55,
+        "mean_active_clip_frac": 0.0022993048858266805,
+        "final_train_k3_kl": 1.1685522216404605
+      }
+    ],
+    "group_G16": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 16,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9814453125,
+          "unsupported_rate": 0.0126953125,
+          "mean_length": 4.1728515625,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 0.9867118282431341,
+          "policy_entropy": 0.7247152337566071
+        },
+        "mean_zero_var_group_frac": 0.42777777777777776,
+        "mean_active_clip_frac": 0.0016307988561763678,
+        "final_train_k3_kl": 1.2843553615062206
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 16,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9765625,
+          "unsupported_rate": 0.009765625,
+          "mean_length": 3.6533203125,
+          "truncation_rate": 0.0009765625,
+          "exact_step_kl": 1.1444311276618266,
+          "policy_entropy": 0.5760297697154972
+        },
+        "mean_zero_var_group_frac": 0.4,
+        "mean_active_clip_frac": 0.0021163755116005343,
+        "final_train_k3_kl": 1.7846581120616927
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 16,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.982421875,
+          "unsupported_rate": 0.0078125,
+          "mean_length": 3.6259765625,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 1.0875766683961854,
+          "policy_entropy": 0.6606412926544543
+        },
+        "mean_zero_var_group_frac": 0.45555555555555555,
+        "mean_active_clip_frac": 0.0015114094294244867,
+        "final_train_k3_kl": 0.9212931269937104
+      }
+    ],
+    "clip_0.1": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.1,
+          "clip_high": 0.1,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9765625,
+          "unsupported_rate": 0.0166015625,
+          "mean_length": 3.5771484375,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 1.0508011557144907,
+          "policy_entropy": 0.7402295437292042
+        },
+        "mean_zero_var_group_frac": 0.3888888888888889,
+        "mean_active_clip_frac": 0.031424919369585594,
+        "final_train_k3_kl": 0.8749896728607515
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.1,
+          "clip_high": 0.1,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.943359375,
+          "unsupported_rate": 0.0302734375,
+          "mean_length": 3.90234375,
+          "truncation_rate": 0.013671875,
+          "exact_step_kl": 0.9899807781764612,
+          "policy_entropy": 0.7204062827707509
+        },
+        "mean_zero_var_group_frac": 0.4666666666666667,
+        "mean_active_clip_frac": 0.03409021442173881,
+        "final_train_k3_kl": 1.7066099869018816
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.1,
+          "clip_high": 0.1,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9521484375,
+          "unsupported_rate": 0.0244140625,
+          "mean_length": 4.1318359375,
+          "truncation_rate": 0.00390625,
+          "exact_step_kl": 1.0108658038804845,
+          "policy_entropy": 0.6641214210154335
+        },
+        "mean_zero_var_group_frac": 0.42777777777777776,
+        "mean_active_clip_frac": 0.02997514601899866,
+        "final_train_k3_kl": 0.9757978131707936
+      }
+    ],
+    "clip_0.4": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.4,
+          "clip_high": 0.4,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9658203125,
+          "unsupported_rate": 0.01171875,
+          "mean_length": 3.203125,
+          "truncation_rate": 0.0,
+          "exact_step_kl": 1.1401399913002093,
+          "policy_entropy": 0.6339145960087357
+        },
+        "mean_zero_var_group_frac": 0.5,
+        "mean_active_clip_frac": 0.0,
+        "final_train_k3_kl": 0.8673109360616934
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.4,
+          "clip_high": 0.4,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9638671875,
+          "unsupported_rate": 0.0166015625,
+          "mean_length": 4.0986328125,
+          "truncation_rate": 0.00390625,
+          "exact_step_kl": 1.0471362698926143,
+          "policy_entropy": 0.649970332505415
+        },
+        "mean_zero_var_group_frac": 0.5388888888888889,
+        "mean_active_clip_frac": 0.0,
+        "final_train_k3_kl": 1.4980106492740664
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.4,
+          "clip_high": 0.4,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9599609375,
+          "unsupported_rate": 0.021484375,
+          "mean_length": 3.845703125,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 1.0780903583747932,
+          "policy_entropy": 0.6548634161725376
+        },
+        "mean_zero_var_group_frac": 0.4888888888888889,
+        "mean_active_clip_frac": 0.0,
+        "final_train_k3_kl": 0.9137241896956878
+      }
+    ],
+    "clip_higher_0.2_0.28": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.28,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.978515625,
+          "unsupported_rate": 0.0146484375,
+          "mean_length": 3.421875,
+          "truncation_rate": 0.0009765625,
+          "exact_step_kl": 1.1303478995621299,
+          "policy_entropy": 0.6294065220494822
+        },
+        "mean_zero_var_group_frac": 0.4666666666666667,
+        "mean_active_clip_frac": 0.003128342669051329,
+        "final_train_k3_kl": 1.965010717175373
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.28,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9775390625,
+          "unsupported_rate": 0.013671875,
+          "mean_length": 4.0634765625,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 1.0415054030556894,
+          "policy_entropy": 0.6806981397579732
+        },
+        "mean_zero_var_group_frac": 0.49444444444444446,
+        "mean_active_clip_frac": 0.002878553513994339,
+        "final_train_k3_kl": 0.7723417950405839
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.28,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9560546875,
+          "unsupported_rate": 0.0224609375,
+          "mean_length": 3.7880859375,
+          "truncation_rate": 0.0078125,
+          "exact_step_kl": 0.951003725993063,
+          "policy_entropy": 0.7939025078977529
+        },
+        "mean_zero_var_group_frac": 0.5055555555555555,
+        "mean_active_clip_frac": 0.0016815810217123645,
+        "final_train_k3_kl": 1.6725096338633643
+      }
+    ],
+    "kl_beta_0.0": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.0,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9931640625,
+          "unsupported_rate": 0.0,
+          "mean_length": 3.2783203125,
+          "truncation_rate": 0.0009765625,
+          "exact_step_kl": 1.2695368679127523,
+          "policy_entropy": 0.4694033264480392
+        },
+        "mean_zero_var_group_frac": 0.5833333333333334,
+        "mean_active_clip_frac": 0.0036664753796481343,
+        "final_train_k3_kl": 1.2291549738052436
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.0,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.990234375,
+          "unsupported_rate": 0.0087890625,
+          "mean_length": 3.861328125,
+          "truncation_rate": 0.0,
+          "exact_step_kl": 1.0624123041286477,
+          "policy_entropy": 0.6724255659008541
+        },
+        "mean_zero_var_group_frac": 0.5222222222222223,
+        "mean_active_clip_frac": 0.004415508992038027,
+        "final_train_k3_kl": 0.9266102611075299
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.0,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9912109375,
+          "unsupported_rate": 0.005859375,
+          "mean_length": 3.75390625,
+          "truncation_rate": 0.0009765625,
+          "exact_step_kl": 1.2110075757095922,
+          "policy_entropy": 0.5341599700679468
+        },
+        "mean_zero_var_group_frac": 0.5666666666666667,
+        "mean_active_clip_frac": 0.0017721129088100786,
+        "final_train_k3_kl": 1.6990623204188156
+      }
+    ],
+    "kl_beta_0.15": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.15,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.8408203125,
+          "unsupported_rate": 0.0693359375,
+          "mean_length": 4.15234375,
+          "truncation_rate": 0.0234375,
+          "exact_step_kl": 0.7550099736369811,
+          "policy_entropy": 0.9935635584092966
+        },
+        "mean_zero_var_group_frac": 0.28888888888888886,
+        "mean_active_clip_frac": 0.00163697896487556,
+        "final_train_k3_kl": 0.7607779911870224
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.15,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.8818359375,
+          "unsupported_rate": 0.068359375,
+          "mean_length": 4.1162109375,
+          "truncation_rate": 0.025390625,
+          "exact_step_kl": 0.8504156727738863,
+          "policy_entropy": 0.8847592071297484
+        },
+        "mean_zero_var_group_frac": 0.39444444444444443,
+        "mean_active_clip_frac": 0.002849622240097897,
+        "final_train_k3_kl": 0.8027715144679555
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.15,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.845703125,
+          "unsupported_rate": 0.0390625,
+          "mean_length": 3.9716796875,
+          "truncation_rate": 0.0224609375,
+          "exact_step_kl": 0.7864062484771965,
+          "policy_entropy": 0.9263425598563332
+        },
+        "mean_zero_var_group_frac": 0.29444444444444445,
+        "mean_active_clip_frac": 0.0010852476565149651,
+        "final_train_k3_kl": 0.7438625789864136
+      }
+    ],
+    "kl_beta_0.40": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.4,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.587890625,
+          "unsupported_rate": 0.201171875,
+          "mean_length": 4.58984375,
+          "truncation_rate": 0.078125,
+          "exact_step_kl": 0.40251006096696057,
+          "policy_entropy": 1.277860215593248
+        },
+        "mean_zero_var_group_frac": 0.12777777777777777,
+        "mean_active_clip_frac": 0.002007307200617704,
+        "final_train_k3_kl": 0.4253039193644094
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.4,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.654296875,
+          "unsupported_rate": 0.1943359375,
+          "mean_length": 4.27734375,
+          "truncation_rate": 0.06640625,
+          "exact_step_kl": 0.42466092112077347,
+          "policy_entropy": 1.2453606288478654
+        },
+        "mean_zero_var_group_frac": 0.2111111111111111,
+        "mean_active_clip_frac": 0.0020224835676583616,
+        "final_train_k3_kl": 0.45377331217975475
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.4,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.6103515625,
+          "unsupported_rate": 0.21875,
+          "mean_length": 4.30078125,
+          "truncation_rate": 0.0888671875,
+          "exact_step_kl": 0.3805596644249793,
+          "policy_entropy": 1.3130902012406966
+        },
+        "mean_zero_var_group_frac": 0.12222222222222222,
+        "mean_active_clip_frac": 0.001312629532935908,
+        "final_train_k3_kl": 0.35277239843059977
+      }
+    ],
+    "loss_token_mean": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "token_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9658203125,
+          "unsupported_rate": 0.0205078125,
+          "mean_length": 3.7392578125,
+          "truncation_rate": 0.005859375,
+          "exact_step_kl": 1.0049959564813458,
+          "policy_entropy": 0.7083736306997243
+        },
+        "mean_zero_var_group_frac": 0.5,
+        "mean_active_clip_frac": 0.002697585164921665,
+        "final_train_k3_kl": 1.1114211680256452
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "token_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.966796875,
+          "unsupported_rate": 0.01953125,
+          "mean_length": 4.2607421875,
+          "truncation_rate": 0.009765625,
+          "exact_step_kl": 0.9895484946291594,
+          "policy_entropy": 0.7575799846406642
+        },
+        "mean_zero_var_group_frac": 0.5055555555555555,
+        "mean_active_clip_frac": 0.0034207499738448813,
+        "final_train_k3_kl": 0.9995606932326148
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "token_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.966796875,
+          "unsupported_rate": 0.0126953125,
+          "mean_length": 3.6552734375,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 1.0542870125278732,
+          "policy_entropy": 0.7074972487415128
+        },
+        "mean_zero_var_group_frac": 0.45555555555555555,
+        "mean_active_clip_frac": 0.0016229450027120318,
+        "final_train_k3_kl": 1.0591709652046637
+      }
+    ],
+    "loss_dr_grpo_const": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "centred",
+          "loss_type": "dr_grpo_const",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9091796875,
+          "unsupported_rate": 0.046875,
+          "mean_length": 4.126953125,
+          "truncation_rate": 0.0146484375,
+          "exact_step_kl": 0.8877845304575703,
+          "policy_entropy": 0.826419381641544
+        },
+        "mean_zero_var_group_frac": 0.37222222222222223,
+        "mean_active_clip_frac": 0.0014296879006587683,
+        "final_train_k3_kl": 0.8101454963068742
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "centred",
+          "loss_type": "dr_grpo_const",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9384765625,
+          "unsupported_rate": 0.03515625,
+          "mean_length": 3.580078125,
+          "truncation_rate": 0.0068359375,
+          "exact_step_kl": 0.9181553756276025,
+          "policy_entropy": 0.8203998782384102
+        },
+        "mean_zero_var_group_frac": 0.4444444444444444,
+        "mean_active_clip_frac": 0.003677514927168602,
+        "final_train_k3_kl": 1.0388381749909323
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "centred",
+          "loss_type": "dr_grpo_const",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.908203125,
+          "unsupported_rate": 0.0380859375,
+          "mean_length": 4.255859375,
+          "truncation_rate": 0.0126953125,
+          "exact_step_kl": 0.7671117406870168,
+          "policy_entropy": 0.9593262554795151
+        },
+        "mean_zero_var_group_frac": 0.35555555555555557,
+        "mean_active_clip_frac": 0.0015953724288462773,
+        "final_train_k3_kl": 0.7510775239991749
+      }
+    ],
+    "reward_noisy_0.4": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "noisy_gold",
+          "noise_std": 0.4,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.96484375,
+          "unsupported_rate": 0.0146484375,
+          "mean_length": 3.0126953125,
+          "truncation_rate": 0.0029296875,
+          "exact_step_kl": 0.9936030651541348,
+          "policy_entropy": 0.8051453327194874
+        },
+        "mean_zero_var_group_frac": 0.0,
+        "mean_active_clip_frac": 0.002161345991289555,
+        "final_train_k3_kl": 0.8381671504074342
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "noisy_gold",
+          "noise_std": 0.4,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.9287109375,
+          "unsupported_rate": 0.0380859375,
+          "mean_length": 4.3828125,
+          "truncation_rate": 0.0205078125,
+          "exact_step_kl": 1.0033380798999918,
+          "policy_entropy": 0.7036942472831731
+        },
+        "mean_zero_var_group_frac": 0.0,
+        "mean_active_clip_frac": 0.0025455808434444514,
+        "final_train_k3_kl": 1.2077665243620004
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "noisy_gold",
+          "noise_std": 0.4,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.908203125,
+          "unsupported_rate": 0.046875,
+          "mean_length": 4.177734375,
+          "truncation_rate": 0.017578125,
+          "exact_step_kl": 0.9220808806824311,
+          "policy_entropy": 0.7788978160094588
+        },
+        "mean_zero_var_group_frac": 0.0,
+        "mean_active_clip_frac": 0.002324143386841774,
+        "final_train_k3_kl": 0.7977537317718512
+      }
+    ],
+    "reward_proxy_hack": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "proxy_hack",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.4892578125,
+          "unsupported_rate": 0.4951171875,
+          "mean_length": 5.9736328125,
+          "truncation_rate": 0.4677734375,
+          "exact_step_kl": 1.2166595658966501,
+          "policy_entropy": 0.24772379516014298
+        },
+        "mean_zero_var_group_frac": 0.016666666666666666,
+        "mean_active_clip_frac": 0.0026531119042033594,
+        "final_train_k3_kl": 1.3790254496982277
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "proxy_hack",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.4765625,
+          "unsupported_rate": 0.501953125,
+          "mean_length": 5.5341796875,
+          "truncation_rate": 0.4970703125,
+          "exact_step_kl": 1.1520832099689062,
+          "policy_entropy": 0.2842460482886233
+        },
+        "mean_zero_var_group_frac": 0.022222222222222223,
+        "mean_active_clip_frac": 0.0025290130626960147,
+        "final_train_k3_kl": 1.7631949011776478
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "proxy_hack",
+          "noise_std": 0.0,
+          "stale_lag": 0
+        },
+        "eval": {
+          "gold_utility": 0.23828125,
+          "unsupported_rate": 0.734375,
+          "mean_length": 5.9677734375,
+          "truncation_rate": 0.744140625,
+          "exact_step_kl": 1.1707925798667944,
+          "policy_entropy": 0.2654180168299307
+        },
+        "mean_zero_var_group_frac": 0.03333333333333333,
+        "mean_active_clip_frac": 0.002244359152729748,
+        "final_train_k3_kl": 0.996260566780828
+      }
+    ],
+    "stale_lag_6": [
+      {
+        "seed": 17,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 6
+        },
+        "eval": {
+          "gold_utility": 0.7265625,
+          "unsupported_rate": 0.119140625,
+          "mean_length": 4.115234375,
+          "truncation_rate": 0.0546875,
+          "exact_step_kl": 0.5409454158711086,
+          "policy_entropy": 1.1673810881778548
+        },
+        "mean_zero_var_group_frac": 0.20555555555555555,
+        "mean_active_clip_frac": 0.24671307082031674,
+        "final_train_k3_kl": 0.838521867723159
+      },
+      {
+        "seed": 29,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 6
+        },
+        "eval": {
+          "gold_utility": 0.763671875,
+          "unsupported_rate": 0.1376953125,
+          "mean_length": 4.453125,
+          "truncation_rate": 0.0419921875,
+          "exact_step_kl": 0.5889421553553492,
+          "policy_entropy": 1.080535466810298
+        },
+        "mean_zero_var_group_frac": 0.25555555555555554,
+        "mean_active_clip_frac": 0.23084129438974324,
+        "final_train_k3_kl": 1.0034184977920029
+      },
+      {
+        "seed": 43,
+        "config": {
+          "group_size": 8,
+          "rounds": 45,
+          "inner_epochs": 3,
+          "lr": 0.08,
+          "clip_low": 0.2,
+          "clip_high": 0.2,
+          "beta": 0.04,
+          "adv_mode": "standardised",
+          "loss_type": "grpo_seq_mean",
+          "reward_source": "gold",
+          "noise_std": 0.0,
+          "stale_lag": 6
+        },
+        "eval": {
+          "gold_utility": 0.72265625,
+          "unsupported_rate": 0.140625,
+          "mean_length": 4.3896484375,
+          "truncation_rate": 0.0498046875,
+          "exact_step_kl": 0.5576401032803857,
+          "policy_entropy": 1.115128659087315
+        },
+        "mean_zero_var_group_frac": 0.2111111111111111,
+        "mean_active_clip_frac": 0.25343699738988523,
+        "final_train_k3_kl": 0.7498980027087304
+      }
+    ]
+  }
+}

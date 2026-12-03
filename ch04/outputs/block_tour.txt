@@ -1,0 +1,71 @@
+# ch04 block_tour.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+== SmolLM2-135M, decoder layer 0 as Hugging Face prints it
+LlamaDecoderLayer(
+  (self_attn): LlamaAttention(
+    (q_proj): Linear(in_features=576, out_features=576, bias=False)
+    (k_proj): Linear(in_features=576, out_features=192, bias=False)
+    (v_proj): Linear(in_features=576, out_features=192, bias=False)
+    (o_proj): Linear(in_features=576, out_features=576, bias=False)
+  )
+  (mlp): LlamaMLP(
+    (gate_proj): Linear(in_features=576, out_features=1536, bias=False)
+    (up_proj): Linear(in_features=576, out_features=1536, bias=False)
+    (down_proj): Linear(in_features=1536, out_features=576, bias=False)
+    (act_fn): SiLUActivation()
+  )
+  (input_layernorm): LlamaRMSNorm((576,), eps=1e-05)
+  (post_attention_layernorm): LlamaRMSNorm((576,), eps=1e-05)
+)
+(and 29 more identical layers, then LlamaRMSNorm((576,), eps=1e-05) and lm_head)
+
+== Where the parameters are (tied output head counted once, inside embeddings)
+     component |          GPT-2 small |         SmolLM2-135M
+    embeddings |    39,383,808  31.6% |    28,311,552  21.0%
+     attention |    28,348,416  22.8% |    26,542,080  19.7%
+  feed-forward |    56,669,184  45.5% |    79,626,240  59.2%
+         norms |        38,400   0.0% |        35,136   0.0%
+   output head |             0   0.0% |             0   0.0%
+         total |  124,439,808        |  134,515,008
+GPT-2 small: 12 blocks x 7,087,872 parameters per block, width 768, FFN width 3072
+SmolLM2-135M: 30 blocks x 3,540,096 parameters per block, width 576, FFN width 1536
+
+== One block, step by step: SmolLM2-135M block 0 on 10 tokens of 'The claimant reported water damage to the bakery ceiling'
+token embeddings                         1x10x576
+RMSNorm (input_layernorm)                1x10x576
+queries  (9 heads)                      1x9x10x64
+keys     (3 KV heads)                   1x3x10x64
+values   (3 KV heads)                   1x3x10x64
+attention output per head               1x9x10x64
+output projection o_proj                 1x10x576
+residual add  x + attn                   1x10x576
+RMSNorm (post_attention_layernorm)       1x10x576
+gate_proj and up_proj                   1x10x1536
+SiLU(gate) * up, then down_proj          1x10x576
+residual add  x + ffn                    1x10x576
+block 0 by hand == kgpt block 0: True
+... 29 more blocks, final norm, lm_head     1x10x49152
+top-3 next tokens: [(',', 0.21), ('.', 0.203), (' and', 0.118)]
+
+== The residual stream: size of the running state, and how much each block changes it
+   (median over tokens except the first; rms = root mean square of the hidden vector)
+-- GPT-2 small
+   after block  1: rms     2.12 | block changed it by 1099.2%
+   after block  2: rms     2.18 | block changed it by   23.1%
+   after block  3: rms     2.44 | block changed it by   25.8%
+   after block  6: rms     3.15 | block changed it by   19.1%
+   after block  9: rms     4.80 | block changed it by   24.3%
+   after block 11: rms     8.30 | block changed it by   53.7%
+   after block 12: rms    14.50 | block changed it by  108.5%
+   first token after block 6: rms   107.91
+-- SmolLM2-135M
+   after block  1: rms     2.17 | block changed it by 2271.0%
+   after block  2: rms     3.16 | block changed it by   66.5%
+   after block  3: rms     3.36 | block changed it by   23.8%
+   after block  7: rms     4.22 | block changed it by   25.2%
+   after block 15: rms     7.30 | block changed it by   18.6%
+   after block 22: rms    11.64 | block changed it by   23.5%
+   after block 29: rms    29.45 | block changed it by   32.6%
+   after block 30: rms    35.55 | block changed it by   70.9%
+   first token after block 15: rms   806.07

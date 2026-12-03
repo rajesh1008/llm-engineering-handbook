@@ -1,0 +1,14 @@
+test_allowed (__main__.GateTests.test_allowed) ... ok
+test_expiry (__main__.GateTests.test_expiry) ... ok
+test_matrix (__main__.GateTests.test_matrix) ... ok
+test_mutation (__main__.GateTests.test_mutation) ... ok
+test_replay (__main__.GateTests.test_replay) ... ok
+test_revision (__main__.GateTests.test_revision) ... ok
+test_scope (__main__.GateTests.test_scope) ... ok
+test_scope_revoked (__main__.GateTests.test_scope_revoked) ... ok
+test_self_approval (__main__.GateTests.test_self_approval) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK

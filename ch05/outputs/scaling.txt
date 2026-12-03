@@ -1,0 +1,33 @@
+# ch05 scaling.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Compute-optimal allocation from the fitted law (C = 6ND)
+   compute C (FLOPs) |  params N |  tokens D |   D/N | predicted loss
+             1.0e+18 |     0.08B |        2B |  25.7 |          3.535
+             1.0e+20 |     0.64B |       26B |  40.1 |          2.600
+             1.0e+22 |     5.16B |      323B |  62.6 |          2.139
+             1.0e+24 |    41.29B |     4037B |  97.8 |          1.911
+             3.8e+25 |   213.53B |    29661B | 138.9 |          1.817
+
+2. Published runs against the same law (tokens per parameter, and the law's view of each)
+   run                    |      N |       D |    D/N |    C=6ND | loss at (N,D) | optimum at that C
+   Chinchilla (2022)      |  70.0B |   1.4T |     20 |  5.9e+23 |         1.937 |     1.930 (N 32B)
+   Llama 3 405B (2024)    | 405.0B |  15.6T |     39 |  3.8e+25 |         1.819 |     1.817 (N 213B)
+   SmolLM2 1.7B (2025)    |   1.7B |  11.0T |   6471 |  1.1e+23 |         2.077 |     1.999 (N 15B)
+
+3. Overtraining: reach the loss of the compute-optimal model at C = 1e22 with a smaller model
+   size vs optimal |      N | tokens needed | train FLOPs | extra train | serve FLOPs/token | break-even tokens served
+              100% |  5.16B |          323B |    1.00e+22 |        -0% |          1.03e+10 |                        -
+               75% |  3.87B |          443B |    1.03e+22 |         3% |          7.74e+09 |                 1.10e+11
+               50% |  2.58B |          780B |    1.21e+22 |        21% |          5.16e+09 |                 4.03e+11
+               35% |  1.81B |         1531B |    1.66e+22 |        66% |          3.61e+09 |                 9.82e+11
+               25% |  1.29B |         3726B |    2.88e+22 |       188% |          2.58e+09 |                 2.43e+12
+
+4. Fixed-compute sweep on this CPU: validation loss after spending the same FLOPs (6ND) on each size
+   model    |    params |   non-emb |    C=5e+12: steps, tokens/param, val |    C=2e+13: steps, tokens/param, val
+   d96 L2   | 1,008,096 |   221,664 |    403 steps,   0.8 tok/param,  5.984 |   1614 steps,   3.3 tok/param,  5.130
+   d128 L4  | 1,840,256 |   791,680 |    221 steps,   0.2 tok/param,  6.303 |    884 steps,   1.0 tok/param,  5.353
+   d192 L4  | 3,344,064 | 1,771,200 |    121 steps,   0.1 tok/param,  6.938 |    486 steps,   0.3 tok/param,  5.659
+   d256 L6  | 6,843,648 | 4,746,496 |     59 steps,   0.0 tok/param,  7.059 |    237 steps,   0.1 tok/param,  6.192
+   best at C=5e+12: d96 L2
+   best at C=2e+13: d96 L2

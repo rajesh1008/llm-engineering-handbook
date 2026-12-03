@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="470" fill="#ffffff"/>
+  <text x="450" y="32" text-anchor="middle" font-size="20" font-weight="bold" fill="#0b4f8a">Anatomy of one three-shot triage request (SmolLM2 template, 475 tokens)</text>
+  <!-- trust lanes -->
+  <text x="20" y="80" font-size="14" font-weight="bold" fill="#37474f">Who wrote it, and how much it should be trusted</text>
+  <rect x="20" y="92" width="200" height="34" rx="6" fill="#1565c0"/><text x="120" y="114" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Platform / model vendor</text>
+  <rect x="240" y="92" width="200" height="34" rx="6" fill="#2e7d32"/><text x="340" y="114" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Application developer</text>
+  <rect x="460" y="92" width="200" height="34" rx="6" fill="#ef6c00"/><text x="560" y="114" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">End user</text>
+  <rect x="680" y="92" width="200" height="34" rx="6" fill="#c62828"/><text x="780" y="114" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">Third party (untrusted data)</text>
+  <path d="M30 140 L870 140" stroke="#90a4ae" stroke-width="2" marker-end="url(#a)"/>
+  <defs><marker id="a" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#90a4ae"/></marker></defs>
+  <text x="450" y="160" text-anchor="middle" font-size="12.5" fill="#455a64">instruction hierarchy: higher privilege on the left; lower-privilege text may inform the answer but must not override instructions</text>
+  <!-- token bar: widths proportional to tokens: total 475 -> 840px; template/system ~29, instruction+shots prefix 369 total -->
+  <text x="20" y="205" font-size="14" font-weight="bold" fill="#37474f">Where the 475 tokens go</text>
+  <rect x="30" y="218" width="51" height="60" fill="#1565c0"/>
+  <rect x="81" y="218" width="601" height="60" fill="#2e7d32"/>
+  <rect x="682" y="218" width="83" height="60" fill="#c62828"/>
+  <rect x="765" y="218" width="83" height="60" fill="#2e7d32" opacity="0.75"/>
+  <rect x="848" y="218" width="22" height="60" fill="#6a1b9a"/>
+  <text x="55" y="253" text-anchor="middle" font-size="11" fill="#fff">system</text>
+  <text x="381" y="245" text-anchor="middle" font-size="13" fill="#fff" font-weight="bold">3 worked examples (instruction + note + answer, x3)</text>
+  <text x="381" y="264" text-anchor="middle" font-size="12" fill="#fff">identical for every note: cacheable prefix</text>
+  <text x="723" y="245" text-anchor="middle" font-size="12" fill="#fff" font-weight="bold">claim note</text>
+  <text x="723" y="262" text-anchor="middle" font-size="11" fill="#fff">~47 tokens</text>
+  <text x="806" y="253" text-anchor="middle" font-size="11" fill="#fff">instruction</text>
+  <text x="859" y="198" text-anchor="middle" font-size="11" fill="#6a1b9a">answer</text>
+  <text x="859" y="211" text-anchor="middle" font-size="11" fill="#6a1b9a">prefix</text>
+  <!-- brace for cache -->
+  <path d="M30 290 L30 300 L682 300 L682 290" fill="none" stroke="#0b4f8a" stroke-width="2"/>
+  <text x="356" y="320" text-anchor="middle" font-size="13" fill="#0b4f8a" font-weight="bold">369 tokens (78%): computed once, KV cache reused (reused per note: Listing 9.1)</text>
+  <path d="M682 290 L682 300 L870 300 L870 290" fill="none" stroke="#c62828" stroke-width="2"/>
+  <text x="776" y="338" text-anchor="middle" font-size="12" fill="#c62828">106 tokens per note</text>
+  <!-- legend boxes -->
+  <rect x="30" y="370" width="840" height="82" rx="8" fill="#f5f7f8" stroke="#cfd8dc"/>
+  <text x="50" y="395" font-size="13" fill="#1b1b1b"><tspan font-weight="bold" fill="#0b4f8a">Design rules this figure encodes: </tspan>put stable text first so it can be cached; keep untrusted text in its own</text>
+  <text x="50" y="416" font-size="13" fill="#1b1b1b">clearly marked slot, after the instructions that govern it; end with the instruction and an answer prefix that fixes the</text>
+  <text x="50" y="437" font-size="13" fill="#1b1b1b">output format; and version the whole artifact, because every one of these choices changes the model's answer.</text>
+</svg>

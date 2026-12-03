@@ -1,0 +1,23 @@
+# ch09 memory_lab.py all
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+32-turn conversation: mean 38.2 tokens per turn, system 19, rendered state 43 tokens
+  full history            20,672 prompt tokens over 32 turns
+  window (last 6 turns)    7,334 prompt tokens over 32 turns
+  state only               1,984 prompt tokens over 32 turns
+  state + window           8,710 prompt tokens over 32 turns
+Recall of the customer's handler at the last turn (N=40 conversations per cell, half with a correction; chance 8%)
+turns  strategy               accuracy corrected mean tokens
+    8  full history                75%       70%         305
+    8  window (last 6 turns)       62%       95%         272
+    8  state only                 100%      100%          94
+    8  state + window              95%       90%         320
+   16  full history                65%       55%         636
+   16  window (last 6 turns)        0%        0%         300
+   16  state only                 100%      100%          94
+   16  state + window              80%       80%         348
+   32  full history                48%       35%        1291
+   32  window (last 6 turns)        0%        0%         295
+   32  state only                 100%      100%          94
+   32  state + window              75%       70%         343
+done

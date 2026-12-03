@@ -1,0 +1,29 @@
+# ch03 kv_cache.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+tiny decoder, use_cache=False:   100.5 ms, rows through W_qkv per layer = 23,900
+tiny decoder, use_cache=True :    50.8 ms, rows through W_qkv per layer = 220
+identical generated tokens with and without cache: True
+
+GPT-2 small, 300 new tokens, use_cache=False:  16.32 s
+GPT-2 small, 300 new tokens, use_cache=True :   2.90 s
+same text: True
+
+KV cache size, 16-bit, one sequence:
+model                                       1,024      8,192     32,768    131,072
+GPT-2 small (12 L, 12 KV heads x 64)       0.04Gi     0.28Gi     1.12Gi     4.50Gi
+Llama-3.2-1B (16 L, 8 KV heads x 64)       0.03Gi     0.25Gi     1.00Gi     4.00Gi
+Qwen3-0.6B (28 L, 8 KV heads x 128)        0.11Gi     0.88Gi     3.50Gi    14.00Gi
+
+one decode step, batch 1, 16-bit (Llama-3.2-1B shapes):
+ context | weights read | cache read |     FLOPs | FLOPs per byte
+   1,000 |      2.48 GB |    0.03 GB |    2.6 G |   1.04
+   8,000 |      2.48 GB |    0.26 GB |    3.5 G |   1.29
+  32,000 |      2.48 GB |    1.05 GB |    6.7 G |   1.89
+ 128,000 |      2.48 GB |    4.19 GB |   19.3 G |   2.89
+
+one attention layer (d=1024, 16 heads), time per decode step vs cache length on this CPU:
+  cache    512 tokens:   0.20 ms
+  cache  2,048 tokens:   2.41 ms
+  cache  8,192 tokens:   8.56 ms
+  cache 32,768 tokens:  30.06 ms

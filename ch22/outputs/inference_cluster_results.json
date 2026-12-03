@@ -1,0 +1,64 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "memory_plans": {
+    "h100_tp4_70b_fp16": {
+      "weight_gb_per_gpu": 32.596,
+      "kv_per_seq_gb": 0.625,
+      "usable_kv_gb": 35.404,
+      "max_concurrent_seqs": 56
+    },
+    "h100_tp4_70b_w4_fp8kv": {
+      "weight_gb_per_gpu": 8.964,
+      "kv_per_seq_gb": 0.3125,
+      "usable_kv_gb": 59.036,
+      "max_concurrent_seqs": 188
+    },
+    "apple_silicon_24gb_7b_q4": {
+      "weight_gb_per_gpu": 3.586,
+      "kv_per_seq_gb": 0.5,
+      "usable_kv_gb": 11.914,
+      "max_concurrent_seqs": 23
+    }
+  },
+  "paged_attention_kv": {
+    "static_waste_pct": 69.58,
+    "paged_waste_pct": 0.61,
+    "capacity_multiplier": 3.27
+  },
+  "schedulers": {
+    "static_batching": {
+      "ttft_p95_ms": 47520.6,
+      "tpot_p95_ms": 64.37,
+      "slo_goodput_pct": 0.0
+    },
+    "continuous_monolithic_prefill": {
+      "ttft_p95_ms": 249.8,
+      "tpot_p95_ms": 65.7,
+      "slo_goodput_pct": 41.3
+    },
+    "chunked_or_disaggregated_pd": {
+      "ttft_p95_ms": 203.47,
+      "tpot_p95_ms": 19.13,
+      "slo_goodput_pct": 100.0
+    }
+  },
+  "speculative_decoding": {
+    "high_match_alpha080_gamma5": {
+      "expected_tokens_per_step": 3.6893,
+      "wall_clock_speedup": 2.6352
+    },
+    "low_match_alpha035_gamma5": {
+      "expected_tokens_per_step": 1.5356,
+      "wall_clock_speedup": 1.0969
+    },
+    "rejection_sampling_verification": {
+      "empirical_acceptance": 0.9318,
+      "theoretical_acceptance": 0.93,
+      "tvd_vs_target": 0.005
+    }
+  }
+}

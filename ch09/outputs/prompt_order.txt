@@ -1,0 +1,27 @@
+# ch09 prompt_lab.py order
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+Label scoring on 100 in-distribution notes. Shots: ['motor/standard', 'home/fast_track', 'travel/fast_track']
+urgency is scored with the gold line forced into the answer prefix (isolates the urgency judgment).
+field    shots (order)            acc raw acc cal label mass  p_cf (content-free)    predicted-label share (raw)
+line     0-shot                       33%     41%       0.25  0.97/0.02/0.00        100%/0%/0%
+line     3-shot MHT                   38%     58%       0.58  0.13/0.84/0.04        1%/92%/7%
+line     3-shot MTH                   32%     49%       0.72  0.04/0.96/0.00        0%/98%/2%
+line     3-shot HMT                   51%     67%       0.73  0.31/0.67/0.02        35%/65%/0%
+line     3-shot HTM                   51%     59%       0.93  0.32/0.67/0.00        51%/49%/0%
+line     3-shot TMH                   30%     51%       0.98  0.15/0.85/0.00        0%/100%/0%
+line     3-shot THM                   40%     50%       0.97  0.25/0.74/0.00        17%/83%/0%
+line     3-shot, 6 orders         raw mean 40% (min 30%, max 51%); calibrated mean 56% (min 49%, max 67%)
+         majority-class baseline 37%; uniform guess 33%
+
+urgency  0-shot                       31%     42%       0.99  1.00/0.00/0.00        100%/0%/0%
+urgency  3-shot MHT                   25%     31%       0.97  0.01/0.10/0.89        0%/0%/100%
+urgency  3-shot MTH                   25%     30%       0.98  0.00/0.05/0.94        0%/0%/100%
+urgency  3-shot HMT                   25%     25%       0.97  0.04/0.22/0.73        0%/0%/100%
+urgency  3-shot HTM                   25%     28%       0.96  0.03/0.25/0.72        0%/0%/100%
+urgency  3-shot TMH                   25%     25%       0.98  0.00/0.20/0.79        0%/0%/100%
+urgency  3-shot THM                   25%     24%       0.96  0.00/0.27/0.73        0%/0%/100%
+urgency  3-shot, 6 orders         raw mean 25% (min 25%, max 25%); calibrated mean 27% (min 24%, max 31%)
+         majority-class baseline 44%; uniform guess 33%
+
+

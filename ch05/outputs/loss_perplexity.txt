@@ -1,0 +1,27 @@
+# ch05 loss_perplexity.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Per token versus per byte (non-overlapping 512-token windows)
+model        | text              |  bytes | tokens | bytes/tok | loss/tok | ppl/tok | bits/byte
+gpt2         | Kestrel claims    |   2673 |    536 |      4.99 |    3.954 |   52.15 |     1.142
+gpt2         | WikiText-103 val  |  12044 |   2793 |      4.31 |    3.436 |   31.06 |     1.149
+SmolLM2-135M | Kestrel claims    |   2673 |    538 |      4.97 |    3.603 |   36.71 |     1.044
+SmolLM2-135M | WikiText-103 val  |  12044 |   2985 |      4.03 |    2.597 |   13.43 |     0.928
+
+2. SmolLM2-135M on 4096 WikiText tokens: context length and stride
+protocol                           |    ppl
+windows of 32 (no overlap)         |  63.91
+windows of 128 (no overlap)        |  25.42
+windows of 512 (no overlap)        |  14.51
+windows of 2048 (no overlap)       |  10.85
+windows of 2048, stride 512        |  10.40
+windows of 2048, stride 128        |  10.40
+
+3. Perplexity of variations on one Kestrel paragraph
+text                                                 | tokens |      ppl
+the paragraph as written                             |     94 |    68.47
+two facts changed (excess and exclusion reversed)    |     94 |    72.71
+its words shuffled                                   |     95 |  1985.89
+first 120 chars + 120 greedy tokens from the model   |    141 |     4.64
+the paragraph, then the paragraph again              |    191 |     8.83
+   first copy ppl 66.52 | second copy ppl 1.20

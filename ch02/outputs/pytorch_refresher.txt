@@ -1,0 +1,16 @@
+# ch02 pytorch_refresher.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+tensor shape (2, 2), dtype torch.float32, x @ x.T =
+tensor([[ 5., 11.],
+        [11., 25.]])
+
+autograd: y=15.0, dy/dw=8.0 (expected 8.0)
+
+parameters: 82, positive rate: 0.141
+epoch  1: last-batch loss 0.1642, train accuracy 0.939
+epoch  5: last-batch loss 0.0421, train accuracy 0.979
+epoch 20: last-batch loss 0.0029, train accuracy 0.990
+epoch 60: last-batch loss 0.0155, train accuracy 0.998
+
+saved and reloaded state_dict (2623 bytes); identical weights: True

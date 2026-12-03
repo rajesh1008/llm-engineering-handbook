@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "irt_compression": {
+    "n_items": 400,
+    "k_anchor": 40,
+    "random_mae_mean": 0.05345833333333333,
+    "random_mae_std": 0.004436277218068723,
+    "irt_mae_mean": 0.04092005019560157,
+    "irt_mae_std": 0.007861610412258883,
+    "random_spearman_mean": 0.9213449419316619,
+    "irt_spearman_mean": 0.9489764403085331,
+    "saturated_to_frontier_info_ratio": 0.014242870712099625
+  },
+  "contamination_and_perturbation": {
+    "n_shards": 24,
+    "alpha": 0.01,
+    "clean_false_positive_rate": 0.01,
+    "mild_contamination_detection_power": 0.6483333333333333,
+    "heavy_contamination_detection_power": 1.0,
+    "perturbation_audit": {
+      "clean_model": {
+        "static_acc": 0.7916666666666666,
+        "perturbed_acc": 0.7566666666666667,
+        "drop_pp": 3.500000000000003
+      },
+      "memorised_model": {
+        "static_acc": 0.9083333333333333,
+        "perturbed_acc": 0.58,
+        "drop_pp": 32.833333333333336
+      }
+    }
+  }
+}

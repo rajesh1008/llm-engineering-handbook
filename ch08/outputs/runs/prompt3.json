@@ -1,0 +1,32 @@
+{
+ "run": "prompt3",
+ "prompt_tokens_in": 467.87,
+ "in": {
+  "exact": 0.07,
+  "valid": 1.0,
+  "line": 0.3,
+  "urgency": 0.25,
+  "refer": 0.7
+ },
+ "sample_in": [
+  "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}"
+ ],
+ "prompt_tokens_shift": 472.62,
+ "shift": {
+  "exact": 0.05,
+  "valid": 1.0,
+  "line": 0.28,
+  "urgency": 0.22,
+  "refer": 0.64
+ },
+ "sample_shift": [
+  "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}",
+  "{\"line\": \"home\", \"urgency\": \"fast_track\", \"refer\": false}"
+ ],
+ "trainable": 0,
+ "model": "HuggingFaceTB/SmolLM2-135M-Instruct",
+ "seconds_total": 393.1473617553711
+}

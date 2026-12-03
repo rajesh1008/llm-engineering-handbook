@@ -1,0 +1,26 @@
+# ch08 masking.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+1. The rendered conversation (SmolLM2-135M-Instruct template)
+   | <|im_start|>system
+   | You are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>
+   | <|im_start|>user
+   | Triage this claim note. Reply with JSON only, with keys line (motor, home or travel), urgency (urgent, standar
+   | 
+   | Claim note: Claim reported by phone. The policy has been in force for 3 years. The estimated cost is 5,139 pou
+   | <|im_start|>assistant
+   | {"line": "motor", "urgency": "standard", "refer": false}<|im_end|>
+
+2. Supervised tokens with and without masking (first 200 training notes)
+   instruction prompt + chat template  : prompt 120.0 tokens, answer 21.9 tokens; unmasked loss spends 85% of its terms on the prompt
+   short prompt, no template           : prompt  54.0 tokens, answer 20.9 tokens; unmasked loss spends 72% of its terms on the prompt
+
+3. Masking a multi-turn conversation by assistant spans
+   116 tokens, 33 supervised. Supervised text, joined: '{"line": "home", "urgency": "fast_track", "refer": false}<|im_end|>\nThe account of events changed between calls.<|im_end|>\n'
+
+4. Three formatting bugs
+   a. Inference prompt without the generation header ends with 'ile reversing.<|im_end|>\n'; with it: '|>\n<|im_start|>assistant\n'
+      a model trained on the second sees the first only at inference time and often continues the user turn.
+   b. BOS handling: template already starts with '<|im_start|>s'; prepending BOS again changes the length 137 -> 138 tokens.
+   c. Leading space: the answer tokenizes to 19 tokens, ' '+answer to 19; first tokens ['{"', 'line'] vs ['Ġ{"', 'line']
+      train and serve must split prompt and answer at the same character, or the first answer token differs.

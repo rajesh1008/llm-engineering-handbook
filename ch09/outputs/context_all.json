@@ -1,0 +1,137 @@
+{
+ "bm25": {
+  "max_abs_diff": 8.881784197001252e-16,
+  "same_rank": 15,
+  "n": 15,
+  "mean_gold_rank": 4.0
+ },
+ "position|k=1|pos=0.0": {
+  "acc": 1.0,
+  "tokens": 66.0
+ },
+ "position|k=8|pos=0.0": {
+  "acc": 0.55,
+  "tokens": 178.0
+ },
+ "position|k=8|pos=0.25": {
+  "acc": 0.225,
+  "tokens": 178.0
+ },
+ "position|k=8|pos=0.5": {
+  "acc": 0.275,
+  "tokens": 178.0
+ },
+ "position|k=8|pos=0.75": {
+  "acc": 0.05,
+  "tokens": 178.0
+ },
+ "position|k=8|pos=1.0": {
+  "acc": 0.175,
+  "tokens": 178.0
+ },
+ "position|k=32|pos=0.0": {
+  "acc": 0.75,
+  "tokens": 562.0
+ },
+ "position|k=32|pos=0.25": {
+  "acc": 0.2,
+  "tokens": 562.0
+ },
+ "position|k=32|pos=0.5": {
+  "acc": 0.225,
+  "tokens": 562.0
+ },
+ "position|k=32|pos=0.75": {
+  "acc": 0.075,
+  "tokens": 562.0
+ },
+ "position|k=32|pos=1.0": {
+  "acc": 0.075,
+  "tokens": 562.0
+ },
+ "distract|random": {
+  "acc": 0.225,
+  "wrong_record": 0.775,
+  "tokens": 178.0
+ },
+ "distract|near-duplicate": {
+  "acc": 0.175,
+  "wrong_record": 0.825,
+  "tokens": 178.0
+ },
+ "pack|48|score|asc": {
+  "included": 0.0,
+  "acc": 0.075,
+  "ctx_tokens": 47.0
+ },
+ "pack|48|density|asc": {
+  "included": 0.0,
+  "acc": 0.075,
+  "ctx_tokens": 47.0
+ },
+ "pack|48|mmr|asc": {
+  "included": 0.0,
+  "acc": 0.075,
+  "ctx_tokens": 47.0
+ },
+ "pack|96|score|asc": {
+  "included": 0.0,
+  "acc": 0.1,
+  "ctx_tokens": 92.0
+ },
+ "pack|96|density|asc": {
+  "included": 1.0,
+  "acc": 0.575,
+  "ctx_tokens": 95.0
+ },
+ "pack|96|mmr|asc": {
+  "included": 1.0,
+  "acc": 0.55,
+  "ctx_tokens": 95.0
+ },
+ "pack|192|score|asc": {
+  "included": 1.0,
+  "acc": 0.6,
+  "ctx_tokens": 190.0
+ },
+ "pack|192|score|desc": {
+  "included": 1.0,
+  "acc": 0.95,
+  "ctx_tokens": 190.0
+ },
+ "pack|192|density|asc": {
+  "included": 1.0,
+  "acc": 0.6,
+  "ctx_tokens": 190.0
+ },
+ "pack|192|density|desc": {
+  "included": 1.0,
+  "acc": 0.95,
+  "ctx_tokens": 190.0
+ },
+ "pack|192|mmr|asc": {
+  "included": 1.0,
+  "acc": 0.6,
+  "ctx_tokens": 190.0
+ },
+ "pack|192|mmr|desc": {
+  "included": 1.0,
+  "acc": 0.95,
+  "ctx_tokens": 190.0
+ },
+ "pack|384|score|asc": {
+  "included": 1.0,
+  "acc": 1.0,
+  "ctx_tokens": 378.0
+ },
+ "pack|384|density|asc": {
+  "included": 1.0,
+  "acc": 1.0,
+  "ctx_tokens": 378.0
+ },
+ "pack|384|mmr|asc": {
+  "included": 1.0,
+  "acc": 0.65,
+  "ctx_tokens": 380.35
+ }
+}

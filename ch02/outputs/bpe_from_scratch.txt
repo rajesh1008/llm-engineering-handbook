@@ -1,0 +1,22 @@
+# ch02 bpe_from_scratch.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+trained 120 merges on 11020 bytes in 0.12s
+first 12 merges: ['e ', 'r ', 'er ', 'y ', 'in', ' w', 'at', 'da', '.\n', 'or ', 'th', 'st']
+last 8 merges  : ['Kestrel Insurance policy wording, secti', 'Kestrel Insurance policy wording, section', 'Kestrel Insurance policy wording, section ', 'Kestrel Insurance policy wording, section 4', 'Kestrel Insurance policy wording, section 4:', 'Kestrel Insurance policy wording, section 4: water ', 'Kestrel Insurance policy wording, section 4: water damag', 'Kestrel Insurance policy wording, section 4: water damage']
+
+'The insurer will pay for water damage.'
+  38 bytes -> 15 tokens (2.53 bytes/token)
+  ['T', 'h', 'e ', 'in', 'sur', 'er ', 'w', 'il', 'l ', 'pay for ', 'w', 'ater ', 'damag', 'e', '.']
+
+'Escape of water while unoccupied is suspended.'
+  46 bytes -> 26 tokens (1.77 bytes/token)
+  ['E', 'sc', 'a', 'p', 'e ', 'of', ' water ', 'w', 'h', 'il', 'e ', 'u', 'no', 'cc', 'u', 'p', 'i', 'ed ', 'is ', 'su', 's', 'p', 'en', 'd', 'ed', '.']
+
+'Hailstorm damage to a greenhouse roof.'
+  38 bytes -> 22 tokens (1.73 bytes/token)
+  ['H', 'a', 'il', 'st', 'or', 'm', ' ', 'damage ', 'to ', 'a', ' ', 'g', 're', 'en', 'h', 'o', 'u', 's', 'e ', 'ro', 'of', '.']
+
+'Dégât des eaux: déclaration sous 30 jours.'
+  45 bytes -> 38 tokens (1.18 bytes/token)
+  ['D', '�', '�', 'g', '�', '�', 't ', 'd', 'e', 's ', 'ea', 'u', 'x', ':', ' ', 'd', '�', '�', 'c', 'l', 'a', 'r', 'at', 'i', 'on', ' ', 's', 'o', 'u', 's ', '3', '0', ' ', 'j', 'o', 'ur', 's', '.']

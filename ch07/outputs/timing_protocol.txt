@@ -1,0 +1,10 @@
+# ch07 timing_protocol.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+load average (1 min) before 3.03, after 6.18; 9 interleaved rounds, decode at batch 16, 8 threads
+                        variant | median ms |        range ms | paired ratio: median [min, max] | CPU-s per 1k tok
+               float32 baseline |     34.71 |  25.90 -  43.88 |        1.00 [ 1.00,  1.00]          |            22.88
+                       bfloat16 |     25.89 |  20.26 -  28.06 |        0.76 [ 0.53,  0.88]          |            13.00
+               6 blocks removed |     25.56 |  17.69 -  34.37 |        0.71 [ 0.44,  0.99]          |            14.75
+    half of FFN neurons removed |     26.08 |  18.89 -  41.45 |        0.73 [ 0.55,  1.22]          |            15.42
+   INT8 dynamic (per-channel W) |     29.04 |  21.86 -  34.95 |        0.89 [ 0.56,  1.08]          |            15.32

@@ -1,0 +1,26 @@
+# ch04 residuals.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+untrained models, width 128, one batch of 16 x 128 bytes
+                    design | layers | grad norm, block 0 | grad norm, last block | output spread
+     no residual (f(n(x))) |      6 |           1.11e+01 |              2.05e+00 |         0.622
+    residual (x + f(n(x))) |      6 |           3.20e+00 |              3.04e+00 |         0.768
+     no residual (f(n(x))) |     24 |           6.00e+03 |              2.37e+00 |         0.008
+    residual (x + f(n(x))) |     24 |           3.99e+00 |              2.65e+00 |         0.765
+
+400 steps, 12 layers, d=128, pre-norm RMSNorm, SwiGLU, lr 1e-3
+  residual=True : val loss 1.8301 (2.640 bits/byte), train loss at steps 0/100/200/300/399: 5.59 2.26 2.01 1.81 1.74
+  residual=False: val loss 3.1736 (4.579 bits/byte), train loss at steps 0/100/200/300/399: 5.54 3.12 3.18 3.21 3.15
+
+RMS of the residual stream at the last block, untrained pre-norm models, width 256
+layers | std 0.02 everywhere | GPT-2 scaled init 0.02/sqrt(2L)
+     4 |            8.41 x emb |                        2.64 x emb
+    16 |           19.36 x emb |                        3.02 x emb
+    64 |           39.96 x emb |                        3.21 x emb
+
+lr 1e-2 (ten times our default), 400 steps, 6 layers, d=192, RMSNorm, SwiGLU, 50-step warm-up
+                       variant | val loss | max attn logit | largest grad norm | loss every 50 steps
+         baseline, no clipping |   2.1981 |          368.6 |             12.71 | 5.58 2.99 2.75 2.58 2.48 2.33 2.29 2.30 2.20
+      gradient clipping at 1.0 |   1.9065 |          325.2 |             12.71 | 5.58 2.50 2.27 2.22 2.14 2.00 1.92 1.96 1.86
+          QK-norm, no clipping |   1.9344 |           12.7 |             11.76 | 5.59 2.81 2.54 2.40 2.23 2.06 1.99 2.04 1.89
+            QK-norm + clipping |   1.7789 |           11.0 |             11.76 | 5.59 2.48 2.22 2.12 2.00 1.86 1.77 1.79 1.68

@@ -1,0 +1,39 @@
+# ch05 sampling.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. kept token sets identical to transformers' warpers on 501 positions: top-k 50 100.0%, top-p 0.9 98.0%, min-p 0.1 100.0%
+   top-p 0.9: 10 positions differ; kept counts differ by at most 1 token; mass of the smaller set 0.900000-0.900007; disputed token's probability at most 0.0012
+
+2. How many tokens each rule keeps (vocabulary 49,152)
+   position   |   T | top token      | p(top) | entropy | top-k 50 | top-p 0.9 | min-p 0.1 | p-mass top-k keeps
+   peaked     | 0.7 | ' of'          |  0.968 |    0.25 |       50 |         1 |         1 |              0.997
+   peaked     | 1.0 | ' of'          |  0.749 |    1.89 |       50 |        34 |         1 |              0.915
+   peaked     | 1.5 | ' of'          |  0.180 |    6.97 |       50 |      5373 |         2 |              0.395
+   flat       | 0.7 | ' point'       |  0.195 |    3.73 |       50 |        51 |        13 |              0.900
+   flat       | 1.0 | ' point'       |  0.081 |    5.46 |       50 |       545 |        25 |              0.641
+   flat       | 1.5 | ' point'       |  0.020 |    7.82 |       50 |      5615 |        56 |              0.267
+
+3. 20 samples x 48 tokens per setting. Diversity across samples, repetition within, and how often a
+   sampled token had under 1% probability in the model's own (T=1, unfiltered) distribution
+   setting                          | distinct-2 | repeat 4-grams | tail tokens | mean logp
+   greedy                           |       0.49 |          48.9% |        0.0% |     -1.17
+   greedy, repetition penalty 1.3   |       1.00 |           0.0% |        2.1% |     -2.36
+   T 0.7                            |       0.71 |           1.8% |       11.6% |     -2.18
+   T 1.0 (pure sampling)            |       0.89 |           0.1% |       32.5% |     -3.64
+   T 1.0, top-k 50                  |       0.79 |           1.2% |       17.5% |     -2.60
+   T 1.0, top-p 0.9                 |       0.86 |           0.4% |       27.8% |     -3.05
+   T 1.0, min-p 0.1                 |       0.64 |           2.1% |        2.8% |     -1.92
+   T 1.5, top-p 0.9                 |       1.00 |           0.0% |       80.7% |     -7.97
+   T 1.5, min-p 0.1                 |       0.81 |           0.7% |       14.1% |     -2.57
+
+   first sample of each, up to the first full stop:
+   greedy, repetition penalty 1.3  : ' was able to get out of it and return with his equipment, but he did not have time for any repairs on the floor below (which is where they were).'
+   T 1.0 (pure sampling)           : ' was evacuated from the shop, suffering from massive headache and difficulty in moving.'
+   T 1.0, min-p 0.1                : ' was unable to take over the operation and had to sell it.'
+   T 1.5, top-p 0.9                : ' was flight chaotic but local iconiv went massive vital announcement and the helicopter swoop freed before arriving micro beneath McLintock occupied breaking until discovered subsidiary widget plenty dash consists presateurs mixing ockfully fated sweep to mistgrief indrish'
+   T 1.5, min-p 0.1                : ' was evacuated from the shop, but had been returned by a line ambulance, which did not carry enough pressure to take the operator into hospital.'
+
+4. Order matters (flat position, T 1.5, top-p 0.9)
+   temperature first, then top-p :  5615 tokens kept
+   top-p first, then temperature :   545 tokens kept
+   temperature first, then min-p 0.1:    56 | min-p first:    25

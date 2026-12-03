@@ -1,0 +1,102 @@
+{
+  "1": {
+    "text": {
+      "target_hits": 2,
+      "joint_hits": 0,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "visual": {
+      "target_hits": 2,
+      "joint_hits": 0,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "hybrid": {
+      "target_hits": 1,
+      "joint_hits": 0,
+      "scope_violations": 0,
+      "n": 3
+    }
+  },
+  "2": {
+    "text": {
+      "target_hits": 2,
+      "joint_hits": 0,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "visual": {
+      "target_hits": 2,
+      "joint_hits": 2,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "hybrid": {
+      "target_hits": 2,
+      "joint_hits": 0,
+      "scope_violations": 0,
+      "n": 3
+    }
+  },
+  "3": {
+    "text": {
+      "target_hits": 2,
+      "joint_hits": 2,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "visual": {
+      "target_hits": 2,
+      "joint_hits": 2,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "hybrid": {
+      "target_hits": 3,
+      "joint_hits": 2,
+      "scope_violations": 0,
+      "n": 3
+    }
+  },
+  "4": {
+    "text": {
+      "target_hits": 2,
+      "joint_hits": 2,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "visual": {
+      "target_hits": 3,
+      "joint_hits": 3,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "hybrid": {
+      "target_hits": 3,
+      "joint_hits": 3,
+      "scope_violations": 0,
+      "n": 3
+    }
+  },
+  "5": {
+    "text": {
+      "target_hits": 3,
+      "joint_hits": 3,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "visual": {
+      "target_hits": 3,
+      "joint_hits": 3,
+      "scope_violations": 0,
+      "n": 3
+    },
+    "hybrid": {
+      "target_hits": 3,
+      "joint_hits": 3,
+      "scope_violations": 0,
+      "n": 3
+    }
+  }
+}

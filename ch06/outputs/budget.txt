@@ -1,0 +1,28 @@
+Kestrel 8B continued pretraining: budget arithmetic (all inputs at the top of code/ch06/budget.py)
+
+1. Compute: 6 x 8.03B x 400M tokens = 1.93e+19 FLOPs; steps of 8.4M tokens: 48
+    sustained TFLOP/s/device | hours, 1 device | hours, 8 devices | device-hours |  dollars
+                         200 |            26.8 |              3.3 |         26.8 |       67
+                         300 |            17.8 |              2.2 |         17.8 |       45
+                         400 |            13.4 |              1.7 |         13.4 |       33
+
+2. Budget at the 300 TFLOP/s planning figure (device-hours)
+                                         main run:   17.8
+                 4 pilots at 1.24B on 400M tokens:   11.0
+       10 evaluations of 2M tokens (forward only):    0.3
+    30% contingency (restarts, reruns, debugging):    8.7
+                                            total:   37.9 device-hours = 4.7 hours on 8 devices = $95 at $2.5/device-hour
+
+3. Checkpoints (bf16 weights 2 B + fp32 master 4 B + Adam moments 8 B = 14 B per parameter; gradients are not saved)
+   full training checkpoint: 112 GB (14.1 GB per device when sharded over 8); weights-only export: 16 GB
+   write time at 2.0 GB/s: 56 s per checkpoint (1.8% of the time if taken every 5% of the run)
+   keeping the last 3 full checkpoints plus one weights export per 25% of the run: 402 GB
+
+4. Failures: rate per device-day from the Llama 3 snapshot, scaled to other sizes
+   419 unexpected interruptions / (54 days x 16,384 GPUs) = 4.74e-04 per device-day
+    devices | run length | expected interruptions |  mean time between | checkpoint every (sqrt(2 C MTBF), C = write time)
+          8 |      2.2 h |                   0.00 |           264 days |  843.9 min
+        128 |     24.0 h |                   0.06 |            16 days |  218.0 min
+       1024 |    168.0 h |                   3.39 |             49.5 h |   77.1 min
+      16384 |   1296.0 h |                 419.00 |              3.1 h |   19.3 min
+   (C = 60 s assumed for the sharded writes of the larger jobs; for 8 devices C is the write time above)

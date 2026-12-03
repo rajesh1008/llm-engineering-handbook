@@ -1,0 +1,44 @@
+# ch09 context_lab.py all
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+BM25 from scratch (ATIRE idf with epsilon floor) vs rank_bm25 0.2.2 BM25Okapi on 60 records, 15 queries:
+   max |score difference| 8.88e-16; identical rankings 15/15
+   Lucene-idf BM25: mean rank of the one useful record among 60: 4.0
+Lookup accuracy by number of records k and relative position of the answer record (N=40 per cell; chance 8%)
+  k  position  accuracy  mean tokens
+  1      0.00      100%           66
+  8      0.00       55%          178
+  8      0.25       22%          178
+  8      0.50       28%          178
+  8      0.75        5%          178
+  8      1.00       18%          178
+ 32      0.00       75%          562
+ 32      0.25       20%          562
+ 32      0.50       22%          562
+ 32      0.75        8%          562
+ 32      1.00        8%          562
+
+Lookup with 7 distractor records, answer record 4th of 8 (N=40 per row)
+    distractors  accuracy  named a distractor's handler  mean tokens
+         random       22%                           78%          178
+ near-duplicate       18%                           82%          178
+
+Retrieval under a token budget: 60 records (15 claims x 1 assignment + 3 chatter), N=40 questions per row
+budget   policy  order  answer record kept  accuracy  context tokens
+    48    score    asc                  0%        8%              47
+    48  density    asc                  0%        8%              47
+    48      mmr    asc                  0%        8%              47
+    96    score    asc                  0%       10%              92
+    96  density    asc                100%       57%              95
+    96      mmr    asc                100%       55%              95
+   192    score    asc                100%       60%             190
+   192    score   desc                100%       95%             190
+   192  density    asc                100%       60%             190
+   192  density   desc                100%       95%             190
+   192      mmr    asc                100%       60%             190
+   192      mmr   desc                100%       95%             190
+   384    score    asc                100%      100%             378
+   384  density    asc                100%      100%             378
+   384      mmr    asc                100%       65%             380
+
+1120 scored prompts, 2002 ms per forward pass on average (shared CPU, wall-clock)

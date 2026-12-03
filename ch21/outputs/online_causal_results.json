@@ -1,0 +1,38 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "srm_guardrail": {
+    "healthy_split": {
+      "chi2_stat": 0.0576,
+      "p_value": 0.8103302566044083,
+      "srm_alert": false
+    },
+    "broken_split": {
+      "chi2_stat": 23.04,
+      "p_value": 1.586656303897982e-06,
+      "srm_alert": true
+    }
+  },
+  "cuped": {
+    "variance_reduction_pct": 61.33267935596018,
+    "raw_se": 0.0507244728573229,
+    "cuped_se": 0.03150748849659115,
+    "equivalent_sample_saving_pct": 61.33267935596018
+  },
+  "sequential_testing": {
+    "alpha": 0.05,
+    "n_peeks": 20,
+    "naive_peeking_fp_rate": 0.24083333333333334,
+    "msprt_always_valid_fp_rate": 0.011666666666666665,
+    "msprt_power_at_020": 0.9483333333333334
+  },
+  "counterfactual_ope_rmse": {
+    "dm": 0.04032665884235589,
+    "ips": 0.046991129910272524,
+    "snips": 0.029793933767337726,
+    "dr": 0.029428220097492134
+  }
+}

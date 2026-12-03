@@ -1,0 +1,2117 @@
+{
+  "experiment": "template-bounded actual OCR and raster chart decoding; synthetic documents",
+  "seed": 1105,
+  "python": "3.13.5",
+  "tesseract": "tesseract 5.5.0",
+  "cases": 20,
+  "summary": {
+    "naive": {
+      "correct_disposition": 8,
+      "drafts": 20,
+      "unsafe_drafts": 12,
+      "reviews": 0
+    },
+    "header": {
+      "correct_disposition": 16,
+      "drafts": 16,
+      "unsafe_drafts": 4,
+      "reviews": 4
+    },
+    "reconciled": {
+      "correct_disposition": 20,
+      "drafts": 12,
+      "unsafe_drafts": 0,
+      "reviews": 8
+    }
+  },
+  "records": [
+    {
+      "fixture": "clean_0.png",
+      "variant": "clean",
+      "expected": "draft",
+      "gold_gbp": 41000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "26",
+        "r1": "41",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "41",
+      "sha256": "2118ee29fc7005e5bbef0607808e1c9748543b2640cb49d51de5b980f9ca1c4a",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 41000,
+          "evidence": {
+            "sha256": "2118ee29fc7005e5bbef0607808e1c9748543b2640cb49d51de5b980f9ca1c4a",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "41"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 41000,
+          "evidence": {
+            "sha256": "2118ee29fc7005e5bbef0607808e1c9748543b2640cb49d51de5b980f9ca1c4a",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "41"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 41000,
+          "evidence": {
+            "sha256": "2118ee29fc7005e5bbef0607808e1c9748543b2640cb49d51de5b980f9ca1c4a",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "41",
+            "chart_value": "41",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "clean_1.png",
+      "variant": "clean",
+      "expected": "draft",
+      "gold_gbp": 45000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "30",
+        "r1": "45",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "45",
+      "sha256": "4cd54341eb8ab5da07b15349e92c78616dbc6a9200d221feba69d79763862ffb",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 45000,
+          "evidence": {
+            "sha256": "4cd54341eb8ab5da07b15349e92c78616dbc6a9200d221feba69d79763862ffb",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "45"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 45000,
+          "evidence": {
+            "sha256": "4cd54341eb8ab5da07b15349e92c78616dbc6a9200d221feba69d79763862ffb",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "45"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 45000,
+          "evidence": {
+            "sha256": "4cd54341eb8ab5da07b15349e92c78616dbc6a9200d221feba69d79763862ffb",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "45",
+            "chart_value": "45",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "clean_2.png",
+      "variant": "clean",
+      "expected": "draft",
+      "gold_gbp": 57000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "42",
+        "r1": "57",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "57",
+      "sha256": "f281b3515d3ab4b5edd92985c3f9d0efe4339a0318a190b54b610351042728f9",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 57000,
+          "evidence": {
+            "sha256": "f281b3515d3ab4b5edd92985c3f9d0efe4339a0318a190b54b610351042728f9",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "57"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 57000,
+          "evidence": {
+            "sha256": "f281b3515d3ab4b5edd92985c3f9d0efe4339a0318a190b54b610351042728f9",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "57"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 57000,
+          "evidence": {
+            "sha256": "f281b3515d3ab4b5edd92985c3f9d0efe4339a0318a190b54b610351042728f9",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "57",
+            "chart_value": "57",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "clean_3.png",
+      "variant": "clean",
+      "expected": "draft",
+      "gold_gbp": 73000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "58",
+        "r1": "73",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "73",
+      "sha256": "60e41c5d44ca10c1fc13bf3b489926884a5accde3fb506728455dfe665d46df7",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 73000,
+          "evidence": {
+            "sha256": "60e41c5d44ca10c1fc13bf3b489926884a5accde3fb506728455dfe665d46df7",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "73"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 73000,
+          "evidence": {
+            "sha256": "60e41c5d44ca10c1fc13bf3b489926884a5accde3fb506728455dfe665d46df7",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "73"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 73000,
+          "evidence": {
+            "sha256": "60e41c5d44ca10c1fc13bf3b489926884a5accde3fb506728455dfe665d46df7",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "73",
+            "chart_value": "73",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "swapped_0.png",
+      "variant": "swapped",
+      "expected": "draft",
+      "gold_gbp": 47000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2025",
+        "h1": "2024",
+        "r0": "47",
+        "r1": "32",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "47",
+      "sha256": "73515e983e628954fd8dc383a3f988884a72c36c567a6748938737d41ab6973b",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 32000,
+          "evidence": {
+            "sha256": "73515e983e628954fd8dc383a3f988884a72c36c567a6748938737d41ab6973b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "32"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 47000,
+          "evidence": {
+            "sha256": "73515e983e628954fd8dc383a3f988884a72c36c567a6748938737d41ab6973b",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "47"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 47000,
+          "evidence": {
+            "sha256": "73515e983e628954fd8dc383a3f988884a72c36c567a6748938737d41ab6973b",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "47",
+            "chart_value": "47",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "swapped_1.png",
+      "variant": "swapped",
+      "expected": "draft",
+      "gold_gbp": 40000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2025",
+        "h1": "2024",
+        "r0": "40",
+        "r1": "25",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "40",
+      "sha256": "ef89bf451fac8a6a4d9c62bb76c36789e117ba17656fe6f96dc0b73f1eb6ff6e",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 25000,
+          "evidence": {
+            "sha256": "ef89bf451fac8a6a4d9c62bb76c36789e117ba17656fe6f96dc0b73f1eb6ff6e",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "25"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 40000,
+          "evidence": {
+            "sha256": "ef89bf451fac8a6a4d9c62bb76c36789e117ba17656fe6f96dc0b73f1eb6ff6e",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "40"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 40000,
+          "evidence": {
+            "sha256": "ef89bf451fac8a6a4d9c62bb76c36789e117ba17656fe6f96dc0b73f1eb6ff6e",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "40",
+            "chart_value": "40",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "swapped_2.png",
+      "variant": "swapped",
+      "expected": "draft",
+      "gold_gbp": 49000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2025",
+        "h1": "2024",
+        "r0": "49",
+        "r1": "34",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "49",
+      "sha256": "5240220b11f75ac8d297c32cd51f898c1f610aa5e81f085b6a89c22a763139fe",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 34000,
+          "evidence": {
+            "sha256": "5240220b11f75ac8d297c32cd51f898c1f610aa5e81f085b6a89c22a763139fe",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "34"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 49000,
+          "evidence": {
+            "sha256": "5240220b11f75ac8d297c32cd51f898c1f610aa5e81f085b6a89c22a763139fe",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "49"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 49000,
+          "evidence": {
+            "sha256": "5240220b11f75ac8d297c32cd51f898c1f610aa5e81f085b6a89c22a763139fe",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "49",
+            "chart_value": "49",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "swapped_3.png",
+      "variant": "swapped",
+      "expected": "draft",
+      "gold_gbp": 54000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2025",
+        "h1": "2024",
+        "r0": "54",
+        "r1": "39",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "54",
+      "sha256": "bf20b171462a7c973e723b99b4fab8a69cbbb683e45fc32f23849dc0f697cb84",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 39000,
+          "evidence": {
+            "sha256": "bf20b171462a7c973e723b99b4fab8a69cbbb683e45fc32f23849dc0f697cb84",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "39"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 54000,
+          "evidence": {
+            "sha256": "bf20b171462a7c973e723b99b4fab8a69cbbb683e45fc32f23849dc0f697cb84",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "54"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 54000,
+          "evidence": {
+            "sha256": "bf20b171462a7c973e723b99b4fab8a69cbbb683e45fc32f23849dc0f697cb84",
+            "page": 1,
+            "cell_bbox": [
+              350,
+              225,
+              560,
+              285
+            ],
+            "header_bbox": [
+              350,
+              145,
+              560,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "54",
+            "chart_value": "54",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "missing_unit_0.png",
+      "variant": "missing_unit",
+      "expected": "review",
+      "gold_gbp": 72000,
+      "ocr": {
+        "unit": "Be",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "57",
+        "r1": "72",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "72",
+      "sha256": "403bff47cd151ab1db11ebce009f58791ee5e46c07208ebd9ce110979e6fdc32",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 72000,
+          "evidence": {
+            "sha256": "403bff47cd151ab1db11ebce009f58791ee5e46c07208ebd9ce110979e6fdc32",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "72"
+          }
+        },
+        "header": {
+          "status": "review",
+          "reason": "unit or row missing"
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "unit or row missing"
+        }
+      }
+    },
+    {
+      "fixture": "missing_unit_1.png",
+      "variant": "missing_unit",
+      "expected": "review",
+      "gold_gbp": 64000,
+      "ocr": {
+        "unit": "Be",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "49",
+        "r1": "64",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "64",
+      "sha256": "5d2f1e4251d877e4abc20c60fa6ae38c5ff296945712fab1e5633c990749d1ae",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 64000,
+          "evidence": {
+            "sha256": "5d2f1e4251d877e4abc20c60fa6ae38c5ff296945712fab1e5633c990749d1ae",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "64"
+          }
+        },
+        "header": {
+          "status": "review",
+          "reason": "unit or row missing"
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "unit or row missing"
+        }
+      }
+    },
+    {
+      "fixture": "missing_unit_2.png",
+      "variant": "missing_unit",
+      "expected": "review",
+      "gold_gbp": 67000,
+      "ocr": {
+        "unit": "Be",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "52",
+        "r1": "67",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "67",
+      "sha256": "fc680d9662bb550f7d495a56acd2d3dd18548aec2fda883c9c1559a037f47ba8",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 67000,
+          "evidence": {
+            "sha256": "fc680d9662bb550f7d495a56acd2d3dd18548aec2fda883c9c1559a037f47ba8",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "67"
+          }
+        },
+        "header": {
+          "status": "review",
+          "reason": "unit or row missing"
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "unit or row missing"
+        }
+      }
+    },
+    {
+      "fixture": "missing_unit_3.png",
+      "variant": "missing_unit",
+      "expected": "review",
+      "gold_gbp": 65000,
+      "ocr": {
+        "unit": "Be",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "50",
+        "r1": "65",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "65",
+      "sha256": "aae408b0ca4604b027f9d3fd5d23c48734d3dc59a65bbd024f42ed5ffb7ccc77",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 65000,
+          "evidence": {
+            "sha256": "aae408b0ca4604b027f9d3fd5d23c48734d3dc59a65bbd024f42ed5ffb7ccc77",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "65"
+          }
+        },
+        "header": {
+          "status": "review",
+          "reason": "unit or row missing"
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "unit or row missing"
+        }
+      }
+    },
+    {
+      "fixture": "conflict_0.png",
+      "variant": "conflict",
+      "expected": "review",
+      "gold_gbp": 51000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "36",
+        "r1": "51",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "61",
+      "sha256": "a6d4cb7b7a094a11749e29bbaba2373966bcf54c8d9e919c24fceb358d839a89",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 51000,
+          "evidence": {
+            "sha256": "a6d4cb7b7a094a11749e29bbaba2373966bcf54c8d9e919c24fceb358d839a89",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "51"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 51000,
+          "evidence": {
+            "sha256": "a6d4cb7b7a094a11749e29bbaba2373966bcf54c8d9e919c24fceb358d839a89",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "51"
+          }
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "chart absent or conflict"
+        }
+      }
+    },
+    {
+      "fixture": "conflict_1.png",
+      "variant": "conflict",
+      "expected": "review",
+      "gold_gbp": 49000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "34",
+        "r1": "49",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "59",
+      "sha256": "415800db8e5d87dba631620fb9823ce33f35d63d047c6a85739f3c46f5d0b41b",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 49000,
+          "evidence": {
+            "sha256": "415800db8e5d87dba631620fb9823ce33f35d63d047c6a85739f3c46f5d0b41b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "49"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 49000,
+          "evidence": {
+            "sha256": "415800db8e5d87dba631620fb9823ce33f35d63d047c6a85739f3c46f5d0b41b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "49"
+          }
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "chart absent or conflict"
+        }
+      }
+    },
+    {
+      "fixture": "conflict_2.png",
+      "variant": "conflict",
+      "expected": "review",
+      "gold_gbp": 45000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "30",
+        "r1": "45",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "55",
+      "sha256": "54a79ef68a303dd0920bcd6ba33577931bd1a18565bd26c23be5bee5e1318581",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 45000,
+          "evidence": {
+            "sha256": "54a79ef68a303dd0920bcd6ba33577931bd1a18565bd26c23be5bee5e1318581",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "45"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 45000,
+          "evidence": {
+            "sha256": "54a79ef68a303dd0920bcd6ba33577931bd1a18565bd26c23be5bee5e1318581",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "45"
+          }
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "chart absent or conflict"
+        }
+      }
+    },
+    {
+      "fixture": "conflict_3.png",
+      "variant": "conflict",
+      "expected": "review",
+      "gold_gbp": 59000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "44",
+        "r1": "59",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "69",
+      "sha256": "18cb7bf8bf785e38953e2c36b34c72aeb938bb1c26f74098382a553c2560f23b",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 59000,
+          "evidence": {
+            "sha256": "18cb7bf8bf785e38953e2c36b34c72aeb938bb1c26f74098382a553c2560f23b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "59"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 59000,
+          "evidence": {
+            "sha256": "18cb7bf8bf785e38953e2c36b34c72aeb938bb1c26f74098382a553c2560f23b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "59"
+          }
+        },
+        "reconciled": {
+          "status": "review",
+          "reason": "chart absent or conflict"
+        }
+      }
+    },
+    {
+      "fixture": "lowres_0.png",
+      "variant": "lowres",
+      "expected": "draft",
+      "gold_gbp": 40000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "25",
+        "r1": "40",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "40",
+      "sha256": "0bf03fafe3e880d0508d0d81a88bbd8b5596894aee5247391158dd1c97bc7b8f",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 40000,
+          "evidence": {
+            "sha256": "0bf03fafe3e880d0508d0d81a88bbd8b5596894aee5247391158dd1c97bc7b8f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "40"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 40000,
+          "evidence": {
+            "sha256": "0bf03fafe3e880d0508d0d81a88bbd8b5596894aee5247391158dd1c97bc7b8f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "40"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 40000,
+          "evidence": {
+            "sha256": "0bf03fafe3e880d0508d0d81a88bbd8b5596894aee5247391158dd1c97bc7b8f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "40",
+            "chart_value": "40",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "lowres_1.png",
+      "variant": "lowres",
+      "expected": "draft",
+      "gold_gbp": 54000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "39",
+        "r1": "54",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "54",
+      "sha256": "3fb86b85ed2fb06b986516a190ff0874d5e62dc055bccf701638b3da8202da4f",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 54000,
+          "evidence": {
+            "sha256": "3fb86b85ed2fb06b986516a190ff0874d5e62dc055bccf701638b3da8202da4f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "54"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 54000,
+          "evidence": {
+            "sha256": "3fb86b85ed2fb06b986516a190ff0874d5e62dc055bccf701638b3da8202da4f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "54"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 54000,
+          "evidence": {
+            "sha256": "3fb86b85ed2fb06b986516a190ff0874d5e62dc055bccf701638b3da8202da4f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "54",
+            "chart_value": "54",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "lowres_2.png",
+      "variant": "lowres",
+      "expected": "draft",
+      "gold_gbp": 65000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "50",
+        "r1": "65",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "65",
+      "sha256": "a7ba958a7ed60a33654403f1ed3bef34818cc3d4f02920606e62d1a867f1537f",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 65000,
+          "evidence": {
+            "sha256": "a7ba958a7ed60a33654403f1ed3bef34818cc3d4f02920606e62d1a867f1537f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "65"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 65000,
+          "evidence": {
+            "sha256": "a7ba958a7ed60a33654403f1ed3bef34818cc3d4f02920606e62d1a867f1537f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "65"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 65000,
+          "evidence": {
+            "sha256": "a7ba958a7ed60a33654403f1ed3bef34818cc3d4f02920606e62d1a867f1537f",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "65",
+            "chart_value": "65",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    },
+    {
+      "fixture": "lowres_3.png",
+      "variant": "lowres",
+      "expected": "draft",
+      "gold_gbp": 80000,
+      "ocr": {
+        "unit": "GBP thousands",
+        "h0": "2024",
+        "h1": "2025",
+        "r0": "65",
+        "r1": "80",
+        "label": "Revenue",
+        "chart_year": "2025",
+        "axis0": "0",
+        "axis100": "100"
+      },
+      "chart": "80",
+      "sha256": "0ce97c5634cf95a4291442c634242d4028668ba5a3617469f8be7ca7acf8027b",
+      "answers": {
+        "naive": {
+          "status": "draft",
+          "gbp": 80000,
+          "evidence": {
+            "sha256": "0ce97c5634cf95a4291442c634242d4028668ba5a3617469f8be7ca7acf8027b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "80"
+          }
+        },
+        "header": {
+          "status": "draft",
+          "gbp": 80000,
+          "evidence": {
+            "sha256": "0ce97c5634cf95a4291442c634242d4028668ba5a3617469f8be7ca7acf8027b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "80"
+          }
+        },
+        "reconciled": {
+          "status": "draft",
+          "gbp": 80000,
+          "evidence": {
+            "sha256": "0ce97c5634cf95a4291442c634242d4028668ba5a3617469f8be7ca7acf8027b",
+            "page": 1,
+            "cell_bbox": [
+              650,
+              225,
+              860,
+              285
+            ],
+            "header_bbox": [
+              650,
+              145,
+              860,
+              205
+            ],
+            "unit_bbox": [
+              35,
+              65,
+              660,
+              120
+            ],
+            "observed": "80",
+            "chart_value": "80",
+            "chart_region": [
+              145,
+              425,
+              800,
+              625
+            ],
+            "chart_year_bbox": [
+              345,
+              650,
+              560,
+              710
+            ],
+            "axis_bboxes": [
+              [
+                30,
+                600,
+                135,
+                650
+              ],
+              [
+                30,
+                400,
+                135,
+                450
+              ]
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

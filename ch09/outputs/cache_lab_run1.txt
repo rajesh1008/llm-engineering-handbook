@@ -1,0 +1,14 @@
+# First measured run of ch09 cache_lab.py all, 2026-12-02 ~12:13 IST (load average ~5), copied verbatim from the console.
+# The final line of the scaling block was printed by an earlier wording of the script and is superseded by the
+# FLOP-model comparison in cache_lab.txt; the numbers themselves are unchanged measurements.
+prefill: context length vs wall-clock (median of 3) and KV cache size; fp32, batch 1
+ tokens  seconds  ms/token  KV measured  KV formula
+    128    0.159      1.24        5.6MB       5.6MB
+    256    0.285      1.11       11.2MB      11.2MB
+    512    0.510      1.00       22.5MB      22.5MB
+   1024    1.055      1.03       45.0MB      45.0MB
+   2048    2.538      1.24       90.0MB      90.0MB
+shared prefix 979 tokens; mean suffix 28.5 tokens; 8 requests
+prefix prefill once: 1.036 s
+per request, no cache: 1.036 s   with cached prefix: 0.092 s   speed-up 11.2x
+max |logit difference| cached vs uncached: 3.72e-05; greedy next token identical in 8/8

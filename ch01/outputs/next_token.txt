@@ -1,0 +1,27 @@
+# ch01 next_token.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+model: HuggingFaceTB/SmolLM2-135M, parameters: 134.5M
+
+prompt: 'The claim was rejected because the policy had'
+prompt tokens: ['The', ' claim', ' was', ' rejected', ' because', ' the', ' policy', ' had']
+top next tokens:
+         ' been'  p=0.3726
+          ' not'  p=0.1199
+           ' to'  p=0.0391
+      ' already'  p=0.0346
+       ' failed'  p=0.0298
+            ' a'  p=0.0269
+           ' no'  p=0.0217
+        ' never'  p=0.0152
+probability mass in top 8: 0.660
+entropy of the distribution: 3.71 nats
+
+log p =   -42.97 over 10 tokens (per-token  -4.30, perplexity     73.5) :: The claim was rejected because the policy had lapsed.
+log p =   -54.69 over  9 tokens (per-token  -6.08, perplexity    435.6) :: The claim was rejected because the policy had giraffes.
+log p =   -86.98 over 10 tokens (per-token  -8.70, perplexity   5990.7) :: Lapsed had policy the because rejected was claim the.
+
+sampling the same prompt at different temperatures:
+  T=0.2: ' been in place for 20 years.\n\nThe'
+  T=0.8: ' been derailed because the board wanted to test the dynamic limit'
+  T=1.5: ' been derated), including Harrsplitglöm actress Donée'

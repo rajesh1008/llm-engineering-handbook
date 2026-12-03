@@ -1,0 +1,28 @@
+# ch05 schedules.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. One AdamW step at lr 3e-3 from initialisation: update size relative to the weights
+   tensor                     |  grad rms | weight rms | update rms | update/weight
+   tok.weight                 |  6.13e-04 |     0.0200 |     0.0030 |         15.0%
+   blocks.0.attn.q.weight     |  4.84e-05 |     0.0200 |     0.0030 |         15.0%
+   blocks.0.ffn.down.weight   |  1.18e-03 |     0.0071 |     0.0030 |         42.3%
+   blocks.3.attn.o.weight     |  4.12e-03 |     0.0071 |     0.0030 |         42.4%
+
+2. Learning rate at selected steps (peak 3e-3, 300 steps)
+   schedule                         |      0 |     10 |     29 |     60 |    150 |    239 |    270 |    299
+   cosine, warm-up 30               |  0.100 |  1.100 |  3.000 |  2.919 |  1.884 |  0.626 |  0.381 |  0.300
+   constant, warm-up 30             |  0.100 |  1.100 |  3.000 |  3.000 |  3.000 |  3.000 |  3.000 |  3.000
+   WSD, warm-up 30, decay last 20%  |  0.100 |  1.100 |  3.000 |  3.000 |  3.000 |  3.000 |  1.650 |  0.345
+   cosine, no warm-up               |  3.000 |  2.994 |  2.942 |  2.749 |  1.657 |  0.568 |  0.367 |  0.300
+   (values in units of 1e-3)
+
+3. 300 steps each, batch 16 x 128 tokens, 5,261,568 parameters, val loss on fixed windows
+   recipe                         | val@100 | val@200 | val@240 |  final | max gnorm | clipped | spikes |    s
+   cosine, warm-up 30             |   6.602 |   6.175 |   6.077 |  5.985 |      3.23 |      23 |      0 |   66
+   cosine, no warm-up             |   6.860 |   6.546 |   6.477 |  6.406 |      3.10 |       6 |      0 |   51
+   constant, warm-up 30           |   6.606 |   6.207 |   6.116 |  5.982 |      3.23 |      24 |      0 |   78
+   WSD, warm-up 30                |   6.606 |   6.207 |   6.116 |  5.930 |      3.23 |      24 |      0 |   93
+   lr 1e-2, warm-up 30, clip 1    |   7.129 |   6.960 |   6.900 |  6.836 |     11.46 |      29 |      1 |  115
+   lr 1e-2, no warm-up, no clip   |   7.016 |   6.813 |   6.751 |  6.684 |      5.91 |      19 |      0 |  176
+
+figure written: figures/ch05/schedules.png

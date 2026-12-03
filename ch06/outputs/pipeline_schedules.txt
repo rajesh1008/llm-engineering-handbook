@@ -1,0 +1,36 @@
+# ch06 pipeline_schedules.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Unit-time simulation, 4 stages, 8 micro-batches, forward = 1 unit, backward = 2 units
+   digits = forward of micro-batch 0-7, letters a-h = its backward, '.' = idle
+   gpipe: 33 units, idle 27% (formula (p-1)/(m+p-1) = 27%)
+     stage 0 |01234567.........aabbccddeeffgghh|
+     stage 1 |.01234567......aabbccddeeffgghh..|
+     stage 2 |..01234567...aabbccddeeffgghh....|
+     stage 3 |...01234567aabbccddeeffgghh......|
+    1f1b: 33 units, idle 27% (formula (p-1)/(m+p-1) = 27%)
+     stage 0 |0123......aa4bb5cc6dd7ee.ff.gg.hh|
+     stage 1 |.012....aa3bb4cc5dd6ee7ff.gg.hh..|
+     stage 2 |..01..aa2bb3cc4dd5ee6ff7gg.hh....|
+     stage 3 |...0aa1bb2cc3dd4ee5ff6gg7hh......|
+
+2. Real pipeline on 4 gloo processes: kgpt d=256, one block per stage, global batch 16 x 128 tokens
+   schedule |  M | step ms | compute ms |  idle | (p-1)/(m+p-1) | peak stash per stage | max |grad - ref|
+      gpipe |  1 |   203.2 |      197.7 |   76% |           75% |         [1, 1, 1, 1] | 0.00e+00
+      gpipe |  2 |   131.4 |      197.0 |   63% |           60% |         [2, 2, 2, 2] | 1.16e-10
+      gpipe |  4 |    97.9 |      200.0 |   49% |           43% |         [4, 4, 4, 4] | 8.85e-09
+      gpipe |  8 |    95.4 |      227.6 |   40% |           27% |         [8, 8, 8, 8] | 8.85e-09
+      gpipe | 16 |   107.8 |      294.8 |   32% |           16% |     [16, 16, 16, 16] | 1.21e-08
+       1f1b |  1 |   192.0 |      187.6 |   76% |           75% |         [1, 1, 1, 1] | 0.00e+00
+       1f1b |  2 |   124.8 |      189.8 |   62% |           60% |         [2, 2, 2, 1] | 1.16e-10
+       1f1b |  4 |    94.0 |      197.2 |   48% |           43% |         [4, 3, 2, 1] | 8.85e-09
+       1f1b |  8 |    82.1 |      203.6 |   38% |           27% |         [4, 3, 2, 1] | 8.85e-09
+       1f1b | 16 |   105.0 |      262.8 |   37% |           16% |         [4, 3, 2, 1] | 1.21e-08
+   activations kept per stage per sequence: 6.02 MB; at M=16 (1 sequence each), GPipe stage 0 holds 96.3 MB, 1F1B 24.1 MB
+
+3. Overlapping a 16 MB all-reduce with 8 matmuls (1024x1024), best of 15, rank 0
+      compute only:   38.6 ms
+   all-reduce only:    9.5 ms
+        sequential:   46.3 ms
+        overlapped:   38.8 ms
+   overlapped saves 7.5 ms against sequential; (compute + all-reduce - overlapped) / all-reduce = 98% of the all-reduce hidden

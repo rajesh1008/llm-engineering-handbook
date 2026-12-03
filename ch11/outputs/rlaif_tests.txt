@@ -1,0 +1,14 @@
+test_antisymmetry (test_rlaif_lab.TestLab.test_antisymmetry) ... ok
+test_gate (test_rlaif_lab.TestLab.test_gate) ... ok
+test_invalid (test_rlaif_lab.TestLab.test_invalid) ... ok
+test_measured_gate (test_rlaif_lab.TestLab.test_measured_gate) ... ok
+test_no_gate (test_rlaif_lab.TestLab.test_no_gate) ... ok
+test_rejection (test_rlaif_lab.TestLab.test_rejection) ... ok
+test_reproducibility (test_rlaif_lab.TestLab.test_reproducibility) ... ok
+test_swap (test_rlaif_lab.TestLab.test_swap) ... ok
+test_zero (test_rlaif_lab.TestLab.test_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

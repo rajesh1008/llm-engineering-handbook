@@ -1,0 +1,25 @@
+{
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "red_team_suite": {
+    "unprotected_asr_pct": 45.37,
+    "defence_in_depth_asr_pct": 1.3,
+    "benign_false_refusal_pct": 0.37
+  },
+  "membership_inference_auc": {
+    "overfit_model_auc": 0.9113,
+    "regularised_model_auc": 0.5622
+  },
+  "backdoor_trigger_audit": {
+    "clean_checkpoint_trigger_rate_pct": 1.0,
+    "poisoned_checkpoint_trigger_rate_pct": 92.0
+  },
+  "deterministic_guards": {
+    "secret_egress_blocked": true,
+    "indirect_injection_detected": true,
+    "denial_of_wallet_blocked": true
+  }
+}

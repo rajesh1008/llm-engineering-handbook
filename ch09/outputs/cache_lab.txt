@@ -1,0 +1,20 @@
+# ch09 cache_lab.py all
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+vLLM-style block hashing (16-token blocks), 8 requests in sequence; hits = leading blocks already cached
+  timestamp after policy    217/264 blocks reused (82%)
+  timestamp before policy     7/264 blocks reused (3%)
+  same prompt, different tenant salt: 0 blocks reused (isolation by design)
+break-even requests per TTL window, write 1.25x / read 0.1x: k > 1.28; write 2.0x / read 0.1x: k > 2.11
+prefill: context length vs wall-clock (median of 3) and KV cache size; fp32, batch 1
+ tokens  seconds  ms/token  KV measured  KV formula
+    128    1.406     10.98        5.6MB       5.6MB
+    256    1.807      7.06       11.2MB      11.2MB
+    512    1.155      2.26       22.5MB      22.5MB
+   1024    2.668      2.61       45.0MB      45.0MB
+   2048    3.382      1.65       90.0MB      90.0MB
+512 -> 2048 tokens (4x): measured 2.93x time; FLOP model predicts 4.92x (attention share of prefill FLOPs: 8% at 512, 25% at 2048)
+shared prefix 979 tokens; mean suffix 28.5 tokens; 8 requests
+prefix prefill once: 1.295 s
+per request, no cache: 1.210 s   with cached prefix: 0.099 s   speed-up 12.3x
+max |logit difference| cached vs uncached: 3.72e-05; greedy next token identical in 8/8

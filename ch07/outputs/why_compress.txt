@@ -1,0 +1,35 @@
+# ch07 why_compress.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+1. Llama-3.1-8B-shaped model: bytes read per decoding step and the memory-bandwidth floor on time per token
+   (assumed memory bandwidth 3 TB/s; one step reads every weight once plus the whole KV cache of every sequence in the batch)
+   KV cache per token in bf16: 2 x 32 layers x 8 heads x 128 x 2 bytes = 128 KiB
+    weights | weight GB | batch | context |  KV GB | bytes/step GB | floor ms/token | floor tokens/s/seq | floor tokens/s total
+       bf16 |      16.1 |     1 |    2048 |    0.3 |          16.3 |           5.44 |                184 |                  184
+       bf16 |      16.1 |    32 |    2048 |    8.6 |          24.6 |           8.22 |                122 |                 3895
+       bf16 |      16.1 |    32 |   16384 |   68.7 |          84.8 |          28.26 |                 35 |                 1132
+       int8 |       8.0 |     1 |    2048 |    0.3 |           8.3 |           2.77 |                362 |                  362
+       int8 |       8.0 |    32 |    2048 |    8.6 |          16.6 |           5.54 |                181 |                 5776
+       int8 |       8.0 |    32 |   16384 |   68.7 |          76.7 |          25.58 |                 39 |                 1251
+       int4 |       4.0 |     1 |    2048 |    0.3 |           4.3 |           1.43 |                700 |                  700
+       int4 |       4.0 |    32 |    2048 |    8.6 |          12.6 |           4.20 |                238 |                 7616
+       int4 |       4.0 |    32 |   16384 |   68.7 |          72.7 |          24.24 |                 41 |                 1320
+
+2. Measured on the box CPU (8 threads): greedy decoding steps with a KV cache, prompt 64 tokens, best of 3
+            model |    dtype | weights MB | batch |  ms/step | tokens/s total | implied GB/s (weights / step time)
+     SmolLM2-135M |  float32 |        538 |     1 |     13.4 |           74.4 |                               40.0
+     SmolLM2-135M |  float32 |        538 |     4 |     18.6 |          215.1 |                               28.9
+     SmolLM2-135M |  float32 |        538 |    16 |     63.6 |          251.4 |                                8.5
+     SmolLM2-135M |  float32 |        538 |    64 |     47.1 |         1358.5 |                               11.4
+     SmolLM2-135M | bfloat16 |        269 |     1 |     13.4 |           74.5 |                               20.0
+     SmolLM2-135M | bfloat16 |        269 |     4 |     17.4 |          230.3 |                               15.5
+     SmolLM2-135M | bfloat16 |        269 |    16 |     19.8 |          806.5 |                               13.6
+     SmolLM2-135M | bfloat16 |        269 |    64 |     81.9 |          781.8 |                                3.3
+     Qwen2.5-0.5B |  float32 |       1976 |     1 |     29.2 |           34.3 |                               67.7
+     Qwen2.5-0.5B |  float32 |       1976 |     4 |     64.3 |           62.2 |                               30.7
+     Qwen2.5-0.5B |  float32 |       1976 |    16 |     60.3 |          265.5 |                               32.8
+     Qwen2.5-0.5B |  float32 |       1976 |    64 |    102.0 |          627.6 |                               19.4
+     Qwen2.5-0.5B | bfloat16 |        988 |     1 |     22.0 |           45.4 |                               44.8
+     Qwen2.5-0.5B | bfloat16 |        988 |     4 |     48.0 |           83.3 |                               20.6
+     Qwen2.5-0.5B | bfloat16 |        988 |    16 |     51.1 |          313.1 |                               19.3
+     Qwen2.5-0.5B | bfloat16 |        988 |    64 |     77.0 |          831.6 |                               12.8

@@ -1,0 +1,17 @@
+NumPy 2.3.5 PyTorch 2.10.0+cpu
+eager 61 200 0.0
+stable 31 200 230.0
+final 0 200 400.0
+test_collapse (__main__.Tests.test_collapse) ... ok
+test_edit (__main__.Tests.test_edit) ... ok
+test_empty (__main__.Tests.test_empty) ... ok
+test_enumeration_and_torch (__main__.Tests.test_enumeration_and_torch) ... ok
+test_gate (__main__.Tests.test_gate) ... ok
+test_invalid (__main__.Tests.test_invalid) ... ok
+test_prefix (__main__.Tests.test_prefix) ... ok
+test_repeated (__main__.Tests.test_repeated) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.058s
+
+OK

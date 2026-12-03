@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="420" viewBox="0 0 900 420" font-family="Helvetica, Arial, sans-serif">
+  <rect width="900" height="420" fill="#ffffff"/>
+  <text x="450" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#0b4f8a">One base model, many adapters, one batch</text>
+  <defs><marker id="ar" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#37474f"/></marker></defs>
+  <g font-size="16">
+    <rect x="30" y="70" width="170" height="44" rx="8" fill="#fce4ec" stroke="#ad1457" stroke-width="2"/><text x="115" y="98" text-anchor="middle" fill="#880e4f">claims · adapter 3</text>
+    <rect x="30" y="130" width="170" height="44" rx="8" fill="#ede7f6" stroke="#5e35b1" stroke-width="2"/><text x="115" y="158" text-anchor="middle" fill="#4527a0">underwriting · 7</text>
+    <rect x="30" y="190" width="170" height="44" rx="8" fill="#e0f7fa" stroke="#00838f" stroke-width="2"/><text x="115" y="218" text-anchor="middle" fill="#006064">broker A · 12</text>
+    <rect x="30" y="250" width="170" height="44" rx="8" fill="#fce4ec" stroke="#ad1457" stroke-width="2"/><text x="115" y="278" text-anchor="middle" fill="#880e4f">claims · adapter 3</text>
+    <rect x="30" y="310" width="170" height="44" rx="8" fill="#fff8e1" stroke="#f9a825" stroke-width="2"/><text x="115" y="338" text-anchor="middle" fill="#f57f17">policy search · 1</text>
+  </g>
+  <text x="115" y="385" text-anchor="middle" font-size="15" fill="#546e7a">requests with adapter IDs</text>
+  <rect x="270" y="70" width="80" height="284" rx="10" fill="#eceff1" stroke="#455a64" stroke-width="2"/>
+  <text x="310" y="200" text-anchor="middle" font-size="16" fill="#263238">batch</text><text x="310" y="222" text-anchor="middle" font-size="16" fill="#263238">X</text>
+  <path d="M200,212 L266,212" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="420" y="70" width="230" height="110" rx="12" fill="#e3f2fd" stroke="#1565c0" stroke-width="3"/>
+  <text x="535" y="115" text-anchor="middle" font-size="20" font-weight="bold" fill="#0d47a1">shared base W</text>
+  <text x="535" y="145" text-anchor="middle" font-size="15" fill="#1565c0">one matmul for every row</text>
+  <rect x="420" y="230" width="230" height="124" rx="12" fill="#fff3e0" stroke="#ef6c00" stroke-width="3"/>
+  <text x="535" y="265" text-anchor="middle" font-size="18" font-weight="bold" fill="#e65100">gathered low-rank term</text>
+  <text x="535" y="293" text-anchor="middle" font-size="15" fill="#e65100">A[ids], B[ids] from adapter pool</text>
+  <text x="535" y="318" text-anchor="middle" font-size="15" fill="#e65100">shrink to r, expand to d_out</text>
+  <text x="535" y="340" text-anchor="middle" font-size="13" fill="#bf360c">(Punica BGMV / S-LoRA kernels)</text>
+  <path d="M350,160 L416,130" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M350,260 L416,290" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <circle cx="720" cy="212" r="26" fill="#e8f5e9" stroke="#2e7d32" stroke-width="3"/><text x="720" y="222" text-anchor="middle" font-size="28" font-weight="bold" fill="#2e7d32">+</text>
+  <path d="M650,125 L702,195" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <path d="M650,292 L702,230" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="775" y="182" width="100" height="60" rx="10" fill="#e8f5e9" stroke="#2e7d32" stroke-width="2"/><text x="825" y="218" text-anchor="middle" font-size="18" fill="#1b5e20">outputs</text>
+  <path d="M746,212 L771,212" stroke="#37474f" stroke-width="2.5" marker-end="url(#ar)"/>
+  <rect x="420" y="372" width="230" height="36" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="2"/>
+  <text x="535" y="396" text-anchor="middle" font-size="14" fill="#4a148c">adapter pool: host RAM ⇄ GPU, rank-capped</text>
+</svg>

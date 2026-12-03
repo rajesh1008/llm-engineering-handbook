@@ -1,0 +1,13 @@
+test_duplicate (test_multimodal_retrieval.TestRetrieval.test_duplicate) ... ok
+test_empty_scope (test_multimodal_retrieval.TestRetrieval.test_empty_scope) ... ok
+test_exact (test_multimodal_retrieval.TestRetrieval.test_exact) ... ok
+test_fixed_fixture (test_multimodal_retrieval.TestRetrieval.test_fixed_fixture) ... ok
+test_invalid (test_multimodal_retrieval.TestRetrieval.test_invalid) ... ok
+test_negative (test_multimodal_retrieval.TestRetrieval.test_negative) ... ok
+test_permutation (test_multimodal_retrieval.TestRetrieval.test_permutation) ... ok
+test_scope (test_multimodal_retrieval.TestRetrieval.test_scope) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.011s
+
+OK

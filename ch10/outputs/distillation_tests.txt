@@ -1,0 +1,13 @@
+test_fit_decreases_loss (__main__.TestDistillation.test_fit_decreases_loss) ... ok
+test_gradient (__main__.TestDistillation.test_gradient) ... ok
+test_identical_teacher (__main__.TestDistillation.test_identical_teacher) ... ok
+test_invalid (__main__.TestDistillation.test_invalid) ... ok
+test_reproducible_data (__main__.TestDistillation.test_reproducible_data) ... ok
+test_shift_invariance (__main__.TestDistillation.test_shift_invariance) ... ok
+test_stability (__main__.TestDistillation.test_stability) ... ok
+test_uniform_metrics (__main__.TestDistillation.test_uniform_metrics) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.012s
+
+OK

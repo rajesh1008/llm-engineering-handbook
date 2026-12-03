@@ -1,0 +1,142 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "mps",
+  "dtype": "bfloat16",
+  "n_pairs": 16,
+  "total_judgements": 32,
+  "slot1_selection_rate": 0.375,
+  "position_flip_rate": 0.625,
+  "consistent_rate": 0.375,
+  "elapsed_seconds": 4.43,
+  "records": [
+    {
+      "pair_id": 1,
+      "margin_12": 0.25,
+      "margin_21": 0.25,
+      "pick_order1": "resp1",
+      "pick_order2_swapped": "resp2",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 2,
+      "margin_12": 0.375,
+      "margin_21": -0.5,
+      "pick_order1": "resp1",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": false
+    },
+    {
+      "pair_id": 3,
+      "margin_12": -0.125,
+      "margin_21": -0.25,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 4,
+      "margin_12": -0.875,
+      "margin_21": -0.25,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 5,
+      "margin_12": -0.125,
+      "margin_21": 0.25,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp2",
+      "position_flipped": false
+    },
+    {
+      "pair_id": 6,
+      "margin_12": 0.5,
+      "margin_21": 0.25,
+      "pick_order1": "resp1",
+      "pick_order2_swapped": "resp2",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 7,
+      "margin_12": -0.75,
+      "margin_21": -0.875,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 8,
+      "margin_12": -0.125,
+      "margin_21": -0.125,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 9,
+      "margin_12": -0.375,
+      "margin_21": -0.375,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 10,
+      "margin_12": 0.125,
+      "margin_21": 0.625,
+      "pick_order1": "resp1",
+      "pick_order2_swapped": "resp2",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 11,
+      "margin_12": -0.125,
+      "margin_21": 0.0,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp2",
+      "position_flipped": false
+    },
+    {
+      "pair_id": 12,
+      "margin_12": -0.625,
+      "margin_21": -0.625,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 13,
+      "margin_12": -0.25,
+      "margin_21": -0.375,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": true
+    },
+    {
+      "pair_id": 14,
+      "margin_12": 0.0,
+      "margin_21": -0.25,
+      "pick_order1": "resp1",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": false
+    },
+    {
+      "pair_id": 15,
+      "margin_12": 0.25,
+      "margin_21": -0.125,
+      "pick_order1": "resp1",
+      "pick_order2_swapped": "resp1",
+      "position_flipped": false
+    },
+    {
+      "pair_id": 16,
+      "margin_12": -0.3125,
+      "margin_21": 0.375,
+      "pick_order1": "resp2",
+      "pick_order2_swapped": "resp2",
+      "position_flipped": false
+    }
+  ]
+}

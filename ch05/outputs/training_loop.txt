@@ -1,0 +1,22 @@
+# ch05 training_loop.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+data: 27,256,825 training tokens, 281,257 validation tokens (WikiText-103 validation split)
+model: 5,261,568 parameters (2,097,152 in the tied embedding, 3,164,416 in the blocks)
+AdamW groups: 3,162,112 parameters decayed, 2,099,456 not (norms, embedding)
+
+test 1, gradient accumulation (batch 32 as 4 x 8):
+   max |accumulated - full batch| = 2.24e-08, relative 2.30e-07
+   forgot to divide by 4: gradient norm 10.521 against 2.630 (ratio 4.00)
+
+test 2, resume (60 steps straight versus 30 + save + 30): 17 s for 60 steps
+   checkpoint 63.2 MB (weights alone 21.1 MB; the rest is AdamW's two moments)
+   steps 30-59: max |loss straight - loss resumed| = 0.00e+00
+   forgotten on resume | loss at 30 |     31 |     32 | mean 30-59 | mean straight
+   nothing            |     7.1753 |  7.079 |  7.155 |     7.0027 |        7.0027
+   optimizer state    |     7.1753 |  7.484 |  7.421 |     7.1386 |        7.0027
+   data position      |     7.1123 |  7.163 |  7.056 |     6.9694 |        7.0027
+   step count         |     7.1753 |  7.099 |  7.152 |     7.0026 |        7.0027
+
+test 3, batch 16 (1 micro-batch): 16,297 tokens/s, about 566 GFLOP/s achieved on this CPU
+test 3, batch 32 (2 micro-batches): 12,252 tokens/s, about 425 GFLOP/s achieved on this CPU

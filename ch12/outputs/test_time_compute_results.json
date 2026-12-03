@@ -1,0 +1,66 @@
+{
+  "evidence_type": "Executed Track A CPU test-time compute & budget-forcing simulation",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "matched_budget_comparison": {
+    "greedy_N1": {
+      "acc_mean": 0.2861,
+      "acc_std": 0.0113,
+      "mean_step_evals": 4.0,
+      "cost_per_success_steps": 13.98
+    },
+    "uniform_BoN_N8": {
+      "acc_mean": 0.6783,
+      "acc_std": 0.0157,
+      "mean_step_evals": 32.0,
+      "cost_per_success_steps": 47.17
+    },
+    "uniform_Beam_B2_M4": {
+      "acc_mean": 0.9733,
+      "acc_std": 0.0036,
+      "mean_step_evals": 32.0,
+      "cost_per_success_steps": 32.88
+    },
+    "compute_optimal_adaptive": {
+      "acc_mean": 0.9622,
+      "acc_std": 0.0063,
+      "mean_step_evals": 32.0,
+      "cost_per_success_steps": 33.26
+    }
+  },
+  "budget_forcing_curve": [
+    {
+      "wait_extensions": 0,
+      "thinking_tokens": 256,
+      "accuracy": 0.42,
+      "tokens_per_success": 609.5
+    },
+    {
+      "wait_extensions": 1,
+      "thinking_tokens": 512,
+      "accuracy": 0.5814,
+      "tokens_per_success": 880.6
+    },
+    {
+      "wait_extensions": 2,
+      "thinking_tokens": 768,
+      "accuracy": 0.6456,
+      "tokens_per_success": 1189.6
+    },
+    {
+      "wait_extensions": 3,
+      "thinking_tokens": 1024,
+      "accuracy": 0.6711,
+      "tokens_per_success": 1525.8
+    },
+    {
+      "wait_extensions": 4,
+      "thinking_tokens": 1280,
+      "accuracy": 0.6781,
+      "tokens_per_success": 1887.6
+    }
+  ]
+}

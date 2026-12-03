@@ -1,0 +1,5 @@
+CPU surrogate: lexical nearest-demonstration line classifier; NOT LLM results
+pool=900 dev=300 test=150 shift=150 candidates=64
+baseline=(0, 1, 2) dev=0.4967; winner=(459, 378, 236) dev=0.5200
+test: 72/150 -> 69/150, winner Wilson [0.382,0.540], discordant 39/42, paired p=0.824313
+shift: 59/150 -> 94/150, winner Wilson [0.547,0.700], discordant 56/21, paired p=0.000082

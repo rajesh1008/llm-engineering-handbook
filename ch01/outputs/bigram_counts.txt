@@ -1,0 +1,18 @@
+# ch01 bigram_counts.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+tokens: 63, vocabulary: 25, distinct bigrams: 44
+possible bigrams: 625, observed share: 7.0%
+
+P(next | 'claim') = was:0.75, because:0.25
+P(next | 'policy') = had:0.50, after:0.25, was:0.25
+P(next | 'was') = approved:0.17, rejected:0.17, escalated:0.17, missing:0.17, renewed:0.17, paid:0.17
+
+unsmoothed    -6.52 | add-one   -20.65 :: the claim was rejected because the policy had lapsed .
+unsmoothed     -inf | add-one   -22.44 :: the policy was rejected because the claim had lapsed .
+unsmoothed     -inf | add-one   -23.06 :: the claim was approved because the premium was paid .
+
+samples from the bigram model:
+  the claim was escalated to a senior handler rejected because the premium was paid .
+  the incident .
+  the incident .

@@ -1,0 +1,114 @@
+{
+  "evidence_type": "Executed Track A CPU mechanistic interpretability & activation steering lab",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "sae_superposition": {
+    "n_true_features": 8,
+    "d_hidden": 4,
+    "n_sae_latents": 16,
+    "l1_coeff": 0.14,
+    "mean_explained_variance_r2": 0.9986,
+    "mean_l0_active_latents": 3.037,
+    "mean_max_cosine_recovery": 0.9348,
+    "mean_frac_recovered_gt_090": 0.7083,
+    "mean_dead_feature_frac": 0.1875,
+    "mean_raw_poly_per_neuron": 5.0,
+    "runs": [
+      {
+        "seed": 17,
+        "raw_poly_features_per_neuron": 5.0,
+        "test_mse": 0.0008,
+        "explained_variance_r2": 0.9978,
+        "mean_l0_active_latents": 2.925,
+        "dead_feature_frac": 0.1875,
+        "mean_max_cosine_recovery": 0.911,
+        "frac_true_features_gt_090": 0.5
+      },
+      {
+        "seed": 29,
+        "raw_poly_features_per_neuron": 5.25,
+        "test_mse": 0.00042,
+        "explained_variance_r2": 0.9989,
+        "mean_l0_active_latents": 3.469,
+        "dead_feature_frac": 0.125,
+        "mean_max_cosine_recovery": 0.9573,
+        "frac_true_features_gt_090": 0.875
+      },
+      {
+        "seed": 43,
+        "raw_poly_features_per_neuron": 4.75,
+        "test_mse": 0.00031,
+        "explained_variance_r2": 0.9992,
+        "mean_l0_active_latents": 2.718,
+        "dead_feature_frac": 0.25,
+        "mean_max_cosine_recovery": 0.9361,
+        "frac_true_features_gt_090": 0.75
+      }
+    ]
+  },
+  "activation_steering": {
+    "probe_accuracy_mean": 0.9817,
+    "probe_accuracy_std": 0.0155,
+    "steering_sweep": [
+      {
+        "alpha": 0.0,
+        "compliant_pct": 21.55,
+        "unsupported_pct": 76.75,
+        "incoherent_pct": 1.69,
+        "mean_norm": 2.845
+      },
+      {
+        "alpha": 0.5,
+        "compliant_pct": 42.41,
+        "unsupported_pct": 55.62,
+        "incoherent_pct": 1.96,
+        "mean_norm": 2.78
+      },
+      {
+        "alpha": 1.0,
+        "compliant_pct": 65.65,
+        "unsupported_pct": 32.55,
+        "incoherent_pct": 1.8,
+        "mean_norm": 2.801
+      },
+      {
+        "alpha": 1.5,
+        "compliant_pct": 83.89,
+        "unsupported_pct": 14.81,
+        "incoherent_pct": 1.3,
+        "mean_norm": 2.908
+      },
+      {
+        "alpha": 2.0,
+        "compliant_pct": 93.98,
+        "unsupported_pct": 5.21,
+        "incoherent_pct": 0.81,
+        "mean_norm": 3.092
+      },
+      {
+        "alpha": 3.0,
+        "compliant_pct": 98.85,
+        "unsupported_pct": 0.33,
+        "incoherent_pct": 0.82,
+        "mean_norm": 3.641
+      },
+      {
+        "alpha": 4.5,
+        "compliant_pct": 79.28,
+        "unsupported_pct": 0.0,
+        "incoherent_pct": 20.72,
+        "mean_norm": 4.75
+      },
+      {
+        "alpha": 6.0,
+        "compliant_pct": 11.65,
+        "unsupported_pct": 0.0,
+        "incoherent_pct": 88.35,
+        "mean_norm": 6.033
+      }
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+test_beta (test_preference_lab.Tests.test_beta) ... ok
+test_experiment (test_preference_lab.Tests.test_experiment) ... ok
+test_gradient (test_preference_lab.Tests.test_gradient) ... ok
+test_optimum (test_preference_lab.Tests.test_optimum) ... ok
+test_pair_fit (test_preference_lab.Tests.test_pair_fit) ... ok
+test_shift (test_preference_lab.Tests.test_shift) ... ok
+test_softmax (test_preference_lab.Tests.test_softmax) ... ok
+test_support (test_preference_lab.Tests.test_support) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.056s
+
+OK

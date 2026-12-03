@@ -1,0 +1,2 @@
+# Modern preference optimisation
+CPU PyTorch experiment. Python 3 with torch installed; run `python modern_po.py` and `python -m unittest -v test_modern_po.py` from ch11. Three fixed seeds, 350 Adam updates per method. No external datasets or GPU. KTO uses exact detached categorical KL and paired-derived binary labels, not a production estimator. All methods use a four-action proxy. Hyperparameters not tuned; no general model ranking.

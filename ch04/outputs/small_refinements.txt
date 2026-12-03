@@ -1,0 +1,30 @@
+# ch04 small_refinements.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+== 1. The embedding table in published checkpoints (unique parameters, from the safetensors header)
+           model |   vocab | width |  tied |   one table | unique params | table share | table = blocks
+    SmolLM2-135M |  49,152 |   576 |  True |  28,311,552 |   134,515,008 |       21.0% |            8.0
+    Qwen2.5-0.5B | 151,936 |   896 |  True | 136,134,656 |   494,032,768 |       27.6% |            9.1
+      Qwen3-0.6B | 151,936 | 1,024 |  True | 155,582,464 |   596,049,920 |       26.1% |            9.9
+   gemma-3-1b-pt | 262,144 | 1,152 |  True | 301,989,888 |   999,885,952 |       30.2% |           11.3
+    Llama-3.2-1B | 128,256 | 2,048 |  True | 262,668,288 | 1,235,814,400 |       21.3% |            4.3
+      SmolLM3-3B | 128,256 | 2,048 |  True | 262,668,288 | 3,075,098,624 |        8.5% |            3.4
+ Mistral-7B-v0.1 |  32,000 | 4,096 | False | 131,072,000 | 7,241,732,096 |        1.8% |            0.6
+
+== 2. Block sharing: each block applied twice in a row (400 steps, d=192, lr 1e-3)
+                            design |    params | block applications | val loss |  secs
+                   3 unique blocks | 1,377,600 |                  3 |   1.7264 |    26
+      3 blocks, each applied twice | 1,377,600 |                  6 |   1.7297 |    46
+                   6 unique blocks | 2,705,856 |                  6 |   1.7019 |    48
+
+== 3. Sliding-window attention, 6 layers, trained on 256-byte windows (400 steps x 16 sequences)
+                   attention pattern | pos 0-31 | pos 32-127 | pos 128-255 |    all | cache at 256 | cache at 32k
+            full causal, every layer |   1.8065 |     1.7083 |      1.7295 | 1.7312 |         100% |         100%
+              window 32, every layer |   1.7610 |     1.6639 |      1.6870 | 1.6876 |          12% |           0%
+     window 32, layer 6 global (5:1) |   1.7557 |     1.6647 |      1.6854 | 1.6865 |          27% |          17%
+ window 32, layers 3, 6 global (2:1) |   1.7684 |     1.6806 |      1.6966 | 1.6996 |          42% |          33%
+
+Gemma 3 1B config: 26 layers, layer_types 22 sliding + 4 full, sliding_window 512, 1 KV head(s) of width 256
+  KV cache for one   4,096-token sequence: all layers global    104.0 MiB | as configured    27.0 MiB (26%)
+  KV cache for one  32,768-token sequence: all layers global    832.0 MiB | as configured   139.0 MiB (17%)
+  KV cache for one 131,072-token sequence: all layers global   3328.0 MiB | as configured   523.0 MiB (16%)

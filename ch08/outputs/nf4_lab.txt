@@ -1,0 +1,29 @@
+# ch08 nf4_lab.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+1. NF4 levels from normal quantiles
+   -1.0000 -0.6962 -0.5251 -0.3949 -0.2844 -0.1848 -0.0910 +0.0000 +0.0796 +0.1609 +0.2461 +0.3379 +0.4407 +0.5626 +0.7230 +1.0000
+   max |ours - bitsandbytes table| = 1.2e-07; exact zero present: True; levels below 0: 7, above 0: 8
+
+2. Reconstruction error, absmax blocks of 64 (relative Frobenius error, lower is better)
+   tensor                    NF4     INT4  NF4 +DQ    level use, NF4 (min..max share)
+   layer 0 q_proj         0.1004   0.1296   0.1010            0.015 .. 0.181
+   layer 15 down_proj     0.0951   0.1188   0.0952            0.015 .. 0.107
+   layer 29 v_proj        0.0941   0.1153   0.0941            0.016 .. 0.103
+   gaussian 576x576       0.0920   0.1077   0.0921            0.017 .. 0.093
+
+3. Storage per parameter
+   block  64: plain 4.500 bits, with double quantisation 4.127 bits
+   block 128: plain 4.250 bits, with double quantisation 4.063 bits
+
+4. Memory ledger for fine-tuning (weights + gradients + Adam state; activations excluded), GB
+   8B model (8.03 B parameters; LoRA r=16 on all projections = 42 M trainable)
+      full (fp32 everything)                        128.5
+      full (bf16 weights, fp32 master + Adam)       128.5
+      LoRA on bf16 base                              16.7
+      QLoRA on NF4 base                               4.8
+   70B model (70.60 B parameters; LoRA r=16 on all projections = 207 M trainable)
+      full (fp32 everything)                       1129.6
+      full (bf16 weights, fp32 master + Adam)      1129.6
+      LoRA on bf16 base                             144.5
+      QLoRA on NF4 base                              39.7

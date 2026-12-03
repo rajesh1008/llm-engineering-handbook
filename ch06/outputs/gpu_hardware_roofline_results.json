@@ -1,0 +1,30 @@
+{
+  "decode_gemv": {
+    "arithmetic_intensity": 1.0,
+    "ridge_point": 295.22,
+    "regime": "memory_bandwidth_bound",
+    "bound_time_us": 10.021,
+    "achieved_tflops": 3.35,
+    "mfu_upper_bound_pct": 0.34
+  },
+  "prefill_gemm": {
+    "arithmetic_intensity": 1024.0,
+    "ridge_point": 295.22,
+    "regime": "compute_bound",
+    "bound_time_us": 69.484,
+    "achieved_tflops": 989.0,
+    "mfu_upper_bound_pct": 100.0
+  },
+  "triton_fusion": {
+    "unfused_hbm_mb": 224.0,
+    "fused_hbm_mb": 96.0,
+    "memory_traffic_reduction_pct": 57.14,
+    "ideal_bandwidth_speedup": 2.33
+  },
+  "h100_sm_occupancy": {
+    "active_blocks_per_sm": 4,
+    "active_warps_per_sm": 32,
+    "occupancy_pct": 50.0,
+    "limiting_resource": "registers"
+  }
+}

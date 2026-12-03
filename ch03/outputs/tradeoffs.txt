@@ -1,0 +1,29 @@
+# ch03 tradeoffs.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+byte-level LM, 4 layers, d=256, 8 heads x 32, context 128; 800 steps x 32 sequences; 1,158,890 train / 128,766 val bytes of WikiText-103 test
+           variant |    params | cache/token/layer | val loss | bits/byte | train time
+  MHA (8 KV heads) | 3,319,296 |               512 |   1.7378 |     2.507 |   148 s
+  GQA (2 KV heads) | 2,926,080 |               128 |   1.7289 |     2.494 |   114 s
+   MQA (1 KV head) | 2,860,544 |                64 |   1.7208 |     2.483 |    74 s
+ MLA (latent r=64) | 2,991,616 |                64 |   1.7590 |     2.538 |    93 s
+ MLA (latent r=32) | 2,893,312 |                32 |   1.8133 |     2.616 |    79 s
+
+decode attention for one layer, d=2048, 32 query heads x 64, batch 1 (ms per step on this CPU)
+    design | numbers cached/token |    4,096 |   16,384 |   65,536
+       MHA |                4,096 |     0.35 |     1.77 |    16.49
+     GQA-8 |                1,024 |     0.15 |     0.53 |     2.81
+     GQA-4 |                  512 |     0.17 |     0.70 |     2.39
+       MQA |                  128 |     0.28 |     1.06 |     4.23
+ MLA r=512 |                  512 |     2.39 |     9.01 |    36.87
+ MLA r=256 |                  256 |     1.13 |     4.76 |    18.06
+
+concurrent 32,768-token conversations that fit in 80 GB minus 2.5 GB weights, 16 layers, 16-bit cache:
+      MHA 32x64:   4.00 GiB per conversation ->   18 conversations
+          GQA-8:   1.00 GiB per conversation ->   72 conversations
+          GQA-4:   0.50 GiB per conversation ->  144 conversations
+            MQA:   0.12 GiB per conversation ->  577 conversations
+   MLA r=512+64:   0.56 GiB per conversation ->  128 conversations
+   MLA r=256+32:   0.28 GiB per conversation ->  256 conversations
+
+saved figures/ch03/cache_by_design.png

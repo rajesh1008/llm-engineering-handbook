@@ -1,0 +1,13 @@
+{
+ "cost": {
+  "u": 38.225806451612904,
+  "s": 19,
+  "state_tokens": 43,
+  "totals": {
+   "full history": 20672,
+   "window (last 6 turns)": 7334,
+   "state only": 1984,
+   "state + window": 8710
+  }
+ }
+}

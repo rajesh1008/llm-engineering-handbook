@@ -1,0 +1,14 @@
+test_ambiguous (test_financial_document_lab.TestFinancial.test_ambiguous) ... ok
+test_axis (test_financial_document_lab.TestFinancial.test_axis) ... ok
+test_chart_pixels (test_financial_document_lab.TestFinancial.test_chart_pixels) ... ok
+test_conflict (test_financial_document_lab.TestFinancial.test_conflict) ... ok
+test_mapping (test_financial_document_lab.TestFinancial.test_mapping) ... ok
+test_missing_unit (test_financial_document_lab.TestFinancial.test_missing_unit) ... ok
+test_parse (test_financial_document_lab.TestFinancial.test_parse) ... ok
+test_swap (test_financial_document_lab.TestFinancial.test_swap) ... ok
+test_unknown_mode (test_financial_document_lab.TestFinancial.test_unknown_mode) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.057s
+
+OK

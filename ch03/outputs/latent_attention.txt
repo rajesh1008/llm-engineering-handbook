@@ -1,0 +1,21 @@
+# ch03 latent_attention.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+d=1024, 16 heads x 64, latent r=128
+absorbed path equals naive path: True (max diff 1.96e-08)
+cached numbers per token per layer: MHA 2,048 | GQA-4 512 | MQA 128 | MLA 128
+attention parameters: MLA 2,490,368 vs MHA 4,194,304
+
+DeepSeek-V3 config: num_hidden_layers=61, num_attention_heads=128, kv_lora_rank=512, q_lora_rank=1536, qk_nope_head_dim=128, qk_rope_head_dim=64, v_head_dim=128
+per token per layer: MLA caches 576 numbers; the same heads as plain MHA would cache 40,960 (1.41%)
+
+GPT-2 small, 537 eval tokens; latent fitted on 856 separate calibration tokens (our text + GPT-2 samples); no retraining
+original (caches 1,536 numbers/token/layer): perplexity 51.39
+latent r | cache vs MHA | weight SVD | activation SVD | equal-budget GQA (mean-pooled)
+     768 |         0.50 |      51.39 |          51.39 | 6 KV heads
+     512 |         0.33 |      61.20 |          51.64 | 
+     384 |         0.25 |      74.62 |          55.08 | 3 KV heads
+     256 |         0.17 |     129.38 |          62.20 | 2 KV heads
+     128 |         0.08 |     389.93 |          83.01 | 1 KV head
+      64 |         0.04 |     372.83 |         125.09 | 
+(GQA perplexities at the same budgets are in gqa.py's output)

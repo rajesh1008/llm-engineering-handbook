@@ -1,0 +1,15 @@
+# ch08 multi_adapter.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.24.1 | numpy 2.5.5 | x86_64 CPU
+
+1-2. Agreement on a batch of 32 decode tokens, each from a different tenant
+   max |looped - merged| = 2.0e-06, max |gathered - merged| = 2.0e-06
+
+3. Milliseconds per batch of 32 decode tokens on one 1024x1024 layer (2 CPU threads, median of 21), by distinct adapters in the batch
+   distinct  merge/request     loop  gathered  base only
+          1         350.75     1.03      3.65       0.50
+          4         402.94     1.13      4.93      11.35
+         32         289.32     1.44      0.90       0.37
+
+4. Memory for 100 tenants of an 8B model (bf16), LoRA r=16 on all projections
+   one base + 100 adapters:    24.4 GB   (84 MB per adapter)
+   100 merged copies      :  1606.0 GB

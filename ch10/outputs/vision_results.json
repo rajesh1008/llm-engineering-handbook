@@ -1,0 +1,83 @@
+[
+  {
+    "patch": 8,
+    "mode": "pooled",
+    "n": 768,
+    "correct": 91,
+    "abstain": 677,
+    "wrong": 0,
+    "mae": 0.4920857747395833
+  },
+  {
+    "patch": 8,
+    "mode": "unpositioned",
+    "n": 768,
+    "correct": 91,
+    "abstain": 677,
+    "wrong": 0,
+    "mae": 0.4920857747395833
+  },
+  {
+    "patch": 8,
+    "mode": "positioned",
+    "n": 768,
+    "correct": 768,
+    "abstain": 0,
+    "wrong": 0,
+    "mae": 0.00019342781466845813
+  },
+  {
+    "patch": 16,
+    "mode": "pooled",
+    "n": 768,
+    "correct": 91,
+    "abstain": 677,
+    "wrong": 0,
+    "mae": 0.4920857747395833
+  },
+  {
+    "patch": 16,
+    "mode": "unpositioned",
+    "n": 768,
+    "correct": 91,
+    "abstain": 677,
+    "wrong": 0,
+    "mae": 0.4920857747395833
+  },
+  {
+    "patch": 16,
+    "mode": "positioned",
+    "n": 768,
+    "correct": 768,
+    "abstain": 0,
+    "wrong": 0,
+    "mae": 0.37501150933707966
+  },
+  {
+    "patch": 32,
+    "mode": "pooled",
+    "n": 768,
+    "correct": 91,
+    "abstain": 677,
+    "wrong": 0,
+    "mae": 0.4920857747395833
+  },
+  {
+    "patch": 32,
+    "mode": "unpositioned",
+    "n": 768,
+    "correct": 91,
+    "abstain": 677,
+    "wrong": 0,
+    "mae": 0.4920857747395833
+  },
+  {
+    "patch": 32,
+    "mode": "positioned",
+    "n": 768,
+    "correct": 768,
+    "abstain": 0,
+    "wrong": 0,
+    "mae": 0.4687505735092505
+  }
+]

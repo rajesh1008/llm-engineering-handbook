@@ -1,0 +1,82 @@
+# Deployable Kubernetes GPU Serving + KEDA Queue-Aware Autoscale + Canary Rollout
+# Reference manifest for Chapter 23 (Kestrel Sovereign LLM Platform)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kestrel-vllm-claims-72b
+  namespace: ai-platform
+  labels:
+    app: kestrel-vllm
+    tier: production
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: kestrel-vllm
+  template:
+    metadata:
+      labels:
+        app: kestrel-vllm
+      annotations:
+        prometheus.io/scrape: "true"
+        prometheus.io/port: "8000"
+        prometheus.io/path: "/metrics"
+    spec:
+      nodeSelector:
+        accelerator: nvidia-h100-80gb
+      tolerations:
+        - key: "nvidia.com/gpu"
+          operator: "Exists"
+          effect: "NoSchedule"
+      containers:
+        - name: vllm-engine
+          image: vllm/vllm-openai:v0.7.3@sha256:0000000000000000000000000000000000000000000000000000000000000000
+          args:
+            - "--model=/weights/kestrel-72b-fp8"
+            - "--tensor-parallel-size=4"
+            - "--enable-chunked-prefill"
+            - "--enable-prefix-caching"
+            - "--kv-cache-dtype=fp8"
+            - "--max-num-batched-tokens=4096"
+          ports:
+            - containerPort: 8000
+          resources:
+            limits:
+              nvidia.com/gpu: "4"
+              memory: "256Gi"
+            requests:
+              nvidia.com/gpu: "4"
+              cpu: "16"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 90
+            periodSeconds: 10
+          volumeMounts:
+            - name: model-weights
+              mountPath: /weights
+              readOnly: true
+      volumes:
+        - name: model-weights
+          persistentVolumeClaim:
+            claimName: kestrel-verified-weights-pvc
+---
+apiVersion: keda.sh/v1alpha1
+kind: ScaledObject
+metadata:
+  name: kestrel-vllm-queue-scaler
+  namespace: ai-platform
+spec:
+  scaleTargetRef:
+    name: kestrel-vllm-claims-72b
+  minReplicaCount: 2
+  maxReplicaCount: 8
+  cooldownPeriod: 300
+  triggers:
+    - type: prometheus
+      metadata:
+        serverAddress: http://prometheus.monitoring:9090
+        metricName: vllm_num_requests_waiting
+        query: avg(vllm:num_requests_waiting{app="kestrel-vllm"})
+        threshold: "6"

@@ -1,0 +1,25 @@
+# ch02 chat_templates.py
+# python 3.13.5 | torch 2.15.0+cpu | transformers 5.22.1 | numpy 2.5.5 | x86_64 CPU
+
+== HuggingFaceTB/SmolLM2-135M-Instruct
+<|im_start|>system
+You are Kestrel's claims assistant.<|im_end|>
+<|im_start|>user
+Is flood damage covered?<|im_end|>
+<|im_start|>assistant
+
+[28 tokens; special tokens used: ['<|im_end|>', '<|im_start|>']]
+
+== Qwen/Qwen2.5-0.5B-Instruct
+<|im_start|>system
+You are Kestrel's claims assistant.<|im_end|>
+<|im_start|>user
+Is flood damage covered?<|im_end|>
+<|im_start|>assistant
+
+[27 tokens; special tokens used: ['<|im_end|>', '<|im_start|>']]
+
+== greedy output WITH the template:
+'Yes, flood damage is typically covered under various insurance policies for homeowners and renters in the United States. The specific coverage terms can vary depending on your state'
+== greedy output WITHOUT the template (raw concatenation):
+" Yes, flood damage is typically covered under your homeowners' or renters' insurance policy. The extent of coverage will depend on the specific terms and conditions of"
